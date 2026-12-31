@@ -1,0 +1,402 @@
+{
+  "info": {
+    "_postman_id": "c7a82c9e-9b4a-4e2f-9a21-cloudkitchenx01",
+    "name": "CloudKitchenX — Multi-Tenant REST API",
+    "description": "Complete Postman v2.1 collection for the 12-outlet CloudKitchenX multi-tenant REST API with automatic JWT token capture, Accept-Language localization (en/hi/gu), RBAC, pagination, and tenant isolation test requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "lang", "value": "en" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "menuItemId", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "inventoryId", "value": "" },
+    { "key": "staffId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check (with DB ping)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept-Language", "value": "{{lang}}" }],
+            "url": "{{baseUrl}}/api/v1/health?checkDb=true"
+          }
+        },
+        {
+          "name": "OpenAPI JSON Spec",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/openapi.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Outlet 1 Admin — auto-saves tokens)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.data && res.data.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', res.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', res.data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outletCode\": \"CKX-AMD-01\",\n  \"email\": \"admin@ckx-amd-01.cloudkitchenx.local\",\n  \"password\": \"CloudKitchen@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "Get Current User Profile (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outlet & Tenant Guard",
+      "item": [
+        {
+          "name": "Get Active Outlet (/outlet/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/outlet/me"
+          }
+        },
+        {
+          "name": "Test Cross-Tenant Override Block (Expect 403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" },
+              { "key": "X-Outlet-Id", "value": "000000000000000000000000" }
+            ],
+            "url": "{{baseUrl}}/api/v1/outlet/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff (OUTLET_ADMIN)",
+      "item": [
+        {
+          "name": "List Outlet Staff (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/staff?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Create Staff User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meera Joshi\",\n  \"email\": \"meera@ckx-amd-01.cloudkitchenx.local\",\n  \"password\": \"CloudKitchen@123\",\n  \"role\": \"CASHIER\",\n  \"preferredLocale\": \"gu\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/staff"
+          }
+        },
+        {
+          "name": "Update Staff User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"KITCHEN_STAFF\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/staff/{{staffId}}"
+          }
+        },
+        {
+          "name": "Delete Staff User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/staff/{{staffId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu Categories",
+      "item": [
+        {
+          "name": "List Categories (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/categories?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"desserts\",\n  \"sortOrder\": 3,\n  \"nameI18n\": {\n    \"en\": \"Desserts\",\n    \"hi\": \"मिठाई\",\n    \"gu\": \"મીઠાઈ\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"sortOrder\": 4\n}" },
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu Items",
+      "item": [
+        {
+          "name": "List Menu Items (Filtered & Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/menu-items?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Menu Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{categoryId}}\",\n  \"sku\": \"THALI-GUJ-01\",\n  \"pricePaise\": 29900,\n  \"dietaryType\": \"VEG\",\n  \"prepTimeMins\": 20,\n  \"nameI18n\": {\n    \"en\": \"Gujarati Mini Thali\",\n    \"hi\": \"गुजराती मिनी थाली\",\n    \"gu\": \"ગુજરાતી મિની થાળી\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/menu-items"
+          }
+        },
+        {
+          "name": "Update Menu Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"pricePaise\": 31900\n}" },
+            "url": "{{baseUrl}}/api/v1/menu-items/{{menuItemId}}"
+          }
+        },
+        {
+          "name": "Delete Menu Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/menu-items/{{menuItemId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "List Outlet Orders (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/orders?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel\": \"ZOMATO\",\n  \"customerName\": \"Aarav Patel\",\n  \"customerPhone\": \"+91-9876543210\",\n  \"items\": [\n    {\n      \"menuItemId\": \"{{menuItemId}}\",\n      \"quantity\": 2,\n      \"specialInstructions\": \"Less spicy\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Transition Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CONFIRMED\"\n}" },
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "List Inventory (Low Stock Filter Supported)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/inventory?page=1&limit=20&lowStockOnly=false"
+          }
+        },
+        {
+          "name": "Create Inventory Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"INV-OIL-01\",\n  \"unit\": \"LITER\",\n  \"stockQty\": 12,\n  \"reorderLevel\": 5,\n  \"nameI18n\": {\n    \"en\": \"Groundnut Oil\",\n    \"hi\": \"मूंगफली का तेल\",\n    \"gu\": \"સીંગતેલ\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/inventory"
+          }
+        },
+        {
+          "name": "Update Inventory Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"stockQty\": 18\n}" },
+            "url": "{{baseUrl}}/api/v1/inventory/{{inventoryId}}"
+          }
+        },
+        {
+          "name": "Delete Inventory Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{lang}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/inventory/{{inventoryId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

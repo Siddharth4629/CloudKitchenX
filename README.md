@@ -3,10 +3,11 @@
 A production-ready multi-tenant REST API for a **12-outlet cloud-kitchen network** sharing a single MongoDB database where branches can **never** view, modify, or reference each other's data. Built with JWT role-based access control (RBAC), pagination, validation, consistent error formatting, OpenAPI 3.0 / Swagger documentation, a visual demo dashboard, and **English (`en`), Hindi (`hi`), and Gujarati (`gu`) localization from day one**.
 
 ## Live Local URLs (when running `npm run dev`)
-- **Visual Web Dashboard:** http://localhost:4000/ui
+- **Landing Page:** http://localhost:4000/
+- **Visual Operations Dashboard:** http://localhost:4000/ui
 - **Interactive Swagger / OpenAPI UI:** http://localhost:4000/docs
 - **OpenAPI Spec (JSON / YAML):** http://localhost:4000/openapi.json | http://localhost:4000/openapi.yaml
-- **API Overview:** http://localhost:4000/
+- **Postman Collection v2.1:** `postman/CloudKitchenX.postman_collection.json`
 - **Health Check (DB + i18n):** http://localhost:4000/api/v1/health?checkDb=true&lang=en
 
 ## Tech Stack
@@ -66,6 +67,13 @@ npm run typecheck
 npm run build
 npm test
 ```
+
+Test suites included (35 automated tests):
+- `tests/day1-foundation.test.ts` — i18n dictionary parity (`en`/`hi`/`gu`), locale resolution, consistent error envelope
+- `tests/day2-auth-rbac-tenant.test.ts` — JWT auth/refresh/expiry, 4-role RBAC enforcement, `TenantRepository` & cross-tenant guards
+- `tests/day3-crud-pagination-i18n.test.ts` — Paginated CRUD, filters, server-side order totals & status transitions, cross-tenant reference guards
+- `tests/day4-openapi-isolation-audit.test.ts` — OpenAPI/Swagger/UI/landing verification, 12-outlet isolation sweep, zero hard-coded `AppError` audit
+- `tests/day4-edge-cases.test.ts` — Body `outletId` spoofing, cross-tenant `PATCH`/`DELETE` safety, per-outlet unique key scoping, unavailable item orders, pagination boundaries, and OpenAPI/Postman artifact parity
 
 ## Localization Examples (`en`, `hi`, `gu`)
 Pass `Accept-Language: en`, `hi`, or `gu` (or `?lang=hi` / `?lang=gu`):
