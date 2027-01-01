@@ -30,11 +30,7 @@ const UI_STRINGS = {
     loginTitle: 'Sign in to branch console',
     loginHint: 'Select an outlet and role preset below — demo credentials populate automatically.',
     signInTab: 'Sign In',
-    signUpTab: 'Sign Up',
     branchTab: 'New Branch',
-    signUpTitle: 'Create branch account',
-    signUpHint: 'Register a new team member under any of the 12 isolated outlets.',
-    signUpBtn: 'Create Account',
     registerBranchTitle: 'Register as a new branch',
     registerBranchHint: 'Launch a new isolated cloud-kitchen outlet with its own Outlet Admin workspace.',
     branchCodeLabel: 'Branch Code',
@@ -137,11 +133,7 @@ const UI_STRINGS = {
     loginTitle: 'शाखा कंसोल में साइन इन करें',
     loginHint: 'नीचे आउटलेट और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
     signInTab: 'साइन इन',
-    signUpTab: 'साइन अप',
     branchTab: 'नई शाखा',
-    signUpTitle: 'शाखा खाता बनाएं',
-    signUpHint: '12 आइसोलेटेड आउटलेट्स में से किसी के अंतर्गत नया सदस्य पंजीकृत करें।',
-    signUpBtn: 'खाता बनाएं',
     registerBranchTitle: 'नई शाखा के रूप में पंजीकरण करें',
     registerBranchHint: 'अपने अलग आउटलेट एडमिन वर्कस्पेस के साथ एक नई क्लाउड-किचन शाखा शुरू करें।',
     branchCodeLabel: 'शाखा कोड',
@@ -244,11 +236,7 @@ const UI_STRINGS = {
     loginTitle: 'શાખા કન્સોલમાં સાઇન ઇન કરો',
     loginHint: 'નીચે આઉટલેટ અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
     signInTab: 'સાઇન ઇન',
-    signUpTab: 'સાઇન અપ',
     branchTab: 'નવી શાખા',
-    signUpTitle: 'શાખા ખાતું બનાવો',
-    signUpHint: '12 આઇસોલેટેડ આઉટલેટ્સમાંથી કોઈપણ હેઠળ નવો સભ્ય નોંધાવો.',
-    signUpBtn: 'ખાતું બનાવો',
     registerBranchTitle: 'નવી શાખા તરીકે નોંધણી કરો',
     registerBranchHint: 'પોતાના અલગ આઉટલેટ એડમિન વર્કસ્પેસ સાથે નવી ક્લાઉડ-કિચન શાખા શરૂ કરો.',
     branchCodeLabel: 'શાખા કોડ',
@@ -349,6 +337,7 @@ const state = {
   locale: 'en',
   theme: localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light',
   sidebarCollapsed: localStorage.getItem('ckx-sidebar-collapsed') === 'true',
+  allowPublicBranchRegistration: false,
   activeTab: 'orders',
   selectedRolePreset: 'admin',
   selectedCategoryId: '',
@@ -362,6 +351,17 @@ const state = {
 };
 
 let toastTimer = null;
+
+function createEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function renderEmptyBox(container, message) {
+  container.replaceChildren(createEl('div', 'empty-box', message));
+}
 
 function t(key) {
   return (UI_STRINGS[state.locale] && UI_STRINGS[state.locale][key]) || UI_STRINGS.en[key] || key;
@@ -427,33 +427,49 @@ function applyTheme() {
   });
 }
 
+function applyAuthConfig() {
+  const tabsEl = document.getElementById('authModeTabs');
+  if (tabsEl) {
+    tabsEl.classList.toggle('hidden', !state.allowPublicBranchRegistration);
+  }
+  if (!state.allowPublicBranchRegistration) {
+    setAuthMode('signin');
+  }
+}
+
 function populateOutletSelects(preferredCode) {
   const outletSelect = document.getElementById('outletSelect');
-  const regOutletSelect = document.getElementById('regOutletSelect');
   const prevLogin = preferredCode || outletSelect.value;
-  const prevReg = preferredCode || regOutletSelect.value;
 
-  [outletSelect, regOutletSelect].forEach((sel) => {
-    sel.innerHTML = '';
-    state.outlets.forEach((o) => {
-      const opt = document.createElement('option');
-      opt.value = o.code;
-      opt.textContent = o.label;
-      sel.appendChild(opt);
-    });
-    const addOpt = document.createElement('option');
-    addOpt.value = '__NEW_BRANCH__';
-    addOpt.textContent = t('registerNewBranchOption');
-    sel.appendChild(addOpt);
+  outletSelect.replaceChildren();
+  state.outlets.forEach((o) => {
+    const opt = createEl('option', '', o.label);
+    opt.value = o.code;
+    outletSelect.appendChild(opt);
   });
+
+  if (state.allowPublicBranchRegistration) {
+    const addOpt = createEl('option', '', t('registerNewBranchOption'));
+    addOpt.value = '__NEW_BRANCH__';
+    outletSelect.appendChild(addOpt);
+  }
 
   if (prevLogin && state.outlets.some((o) => o.code === prevLogin)) {
     outletSelect.value = prevLogin;
   }
-  if (prevReg && state.outlets.some((o) => o.code === prevReg)) {
-    regOutletSelect.value = prevReg;
-  }
   syncPresetEmail();
+}
+
+async function fetchAuthConfig() {
+  try {
+    const res = await apiFetch('/api/v1/auth/config');
+    state.allowPublicBranchRegistration = Boolean(
+      res.data && res.data.allowPublicBranchRegistration
+    );
+  } catch {
+    state.allowPublicBranchRegistration = false;
+  }
+  applyAuthConfig();
 }
 
 async function fetchLiveOutlets(preferredCode) {
@@ -472,12 +488,13 @@ async function fetchLiveOutlets(preferredCode) {
 }
 
 function setAuthMode(mode) {
+  const effectiveMode =
+    mode === 'branch' && state.allowPublicBranchRegistration ? 'branch' : 'signin';
   document.querySelectorAll('.auth-tab').forEach((tBtn) => {
-    tBtn.classList.toggle('active', tBtn.getAttribute('data-auth-mode') === mode);
+    tBtn.classList.toggle('active', tBtn.getAttribute('data-auth-mode') === effectiveMode);
   });
-  document.getElementById('signInPane').classList.toggle('hidden', mode !== 'signin');
-  document.getElementById('signUpPane').classList.toggle('hidden', mode !== 'signup');
-  document.getElementById('branchPane').classList.toggle('hidden', mode !== 'branch');
+  document.getElementById('signInPane').classList.toggle('hidden', effectiveMode !== 'signin');
+  document.getElementById('branchPane').classList.toggle('hidden', effectiveMode !== 'branch');
 }
 
 function applyTranslations() {
@@ -519,6 +536,7 @@ async function apiFetch(path, options = {}) {
 
 function syncPresetEmail() {
   const code = document.getElementById('outletSelect').value.toLowerCase();
+  if (!code || code === '__new_branch__') return;
   document.getElementById('emailInput').value =
     `${state.selectedRolePreset}@${code}.cloudkitchenx.local`;
 }
@@ -534,12 +552,14 @@ function updateOrderPreview() {
 
 function renderCategoryChips() {
   const container = document.getElementById('categoryChips');
-  container.innerHTML = '';
+  container.replaceChildren();
 
-  const allBtn = document.createElement('button');
+  const allBtn = createEl(
+    'button',
+    `filter-chip ${state.selectedCategoryId === '' ? 'active' : ''}`,
+    t('allCategories')
+  );
   allBtn.type = 'button';
-  allBtn.className = `filter-chip ${state.selectedCategoryId === '' ? 'active' : ''}`;
-  allBtn.textContent = t('allCategories');
   allBtn.addEventListener('click', () => {
     state.selectedCategoryId = '';
     void loadMenu();
@@ -547,10 +567,12 @@ function renderCategoryChips() {
   container.appendChild(allBtn);
 
   state.categories.forEach((cat) => {
-    const btn = document.createElement('button');
+    const btn = createEl(
+      'button',
+      `filter-chip ${state.selectedCategoryId === cat.id ? 'active' : ''}`,
+      cat.name
+    );
     btn.type = 'button';
-    btn.className = `filter-chip ${state.selectedCategoryId === cat.id ? 'active' : ''}`;
-    btn.textContent = cat.name;
     btn.addEventListener('click', () => {
       state.selectedCategoryId = cat.id;
       void loadMenu();
@@ -560,11 +582,10 @@ function renderCategoryChips() {
 
   const newItemCatSelect = document.getElementById('newItemCategory');
   const prevVal = newItemCatSelect.value;
-  newItemCatSelect.innerHTML = '';
+  newItemCatSelect.replaceChildren();
   state.categories.forEach((cat) => {
-    const opt = document.createElement('option');
+    const opt = createEl('option', '', cat.name);
     opt.value = cat.id;
-    opt.textContent = cat.name;
     newItemCatSelect.appendChild(opt);
   });
   if (prevVal) newItemCatSelect.value = prevVal;
@@ -591,14 +612,14 @@ async function loadMenu() {
   document.getElementById('badgeMenu').textContent = String(itemRes.meta.total);
 
   const listEl = document.getElementById('menuItemsList');
-  listEl.innerHTML = '';
+  listEl.replaceChildren();
 
   const orderSelect = document.getElementById('orderMenuItemSelect');
   const prevSelected = orderSelect.value;
-  orderSelect.innerHTML = '';
+  orderSelect.replaceChildren();
 
   if (itemRes.data.length === 0) {
-    listEl.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+    renderEmptyBox(listEl, t('emptyState'));
     updateOrderPreview();
     return;
   }
@@ -607,30 +628,32 @@ async function loadMenu() {
     state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
 
   itemRes.data.forEach((item) => {
-    const card = document.createElement('div');
-    card.className = 'entity-card';
-    card.innerHTML = `
-      <div class="row-between">
-        <strong>${item.name}</strong>
-        <span class="price-tag tabular">${formatRupees(item.pricePaise)}</span>
-      </div>
-      <div class="meta-line">${item.description || ''}</div>
-      <div class="row-between">
-        <span class="tag tag-info">${item.dietaryLabel}</span>
-        <span class="tag ${item.isAvailable ? 'tag-ok' : 'tag-danger'}">
-          ${item.isAvailable ? t('available') : t('unavailable')}
-        </span>
-      </div>
-      <div class="row-between">
-        <span class="mono">${item.sku} · ${item.prepTimeMins}m</span>
-      </div>
-    `;
+    const card = createEl('div', 'entity-card');
+
+    const titleRow = createEl('div', 'row-between');
+    titleRow.appendChild(createEl('strong', '', item.name));
+    titleRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(item.pricePaise)));
+    card.appendChild(titleRow);
+
+    card.appendChild(createEl('div', 'meta-line', item.description || ''));
+
+    const badgesRow = createEl('div', 'row-between');
+    badgesRow.appendChild(createEl('span', 'tag tag-info', item.dietaryLabel));
+    badgesRow.appendChild(
+      createEl(
+        'span',
+        `tag ${item.isAvailable ? 'tag-ok' : 'tag-danger'}`,
+        item.isAvailable ? t('available') : t('unavailable')
+      )
+    );
+    card.appendChild(badgesRow);
+
+    const footerRow = createEl('div', 'row-between');
+    footerRow.appendChild(createEl('span', 'mono', `${item.sku} · ${item.prepTimeMins}m`));
 
     if (canManageMenu) {
-      const toggleBtn = document.createElement('button');
+      const toggleBtn = createEl('button', 'btn btn-secondary btn-sm', t('toggleAvailability'));
       toggleBtn.type = 'button';
-      toggleBtn.className = 'btn btn-secondary btn-sm';
-      toggleBtn.textContent = t('toggleAvailability');
       toggleBtn.addEventListener('click', async () => {
         try {
           const updated = await apiFetch(`/api/v1/menu-items/${item.id}`, {
@@ -643,15 +666,15 @@ async function loadMenu() {
           showToast(err.message, true);
         }
       });
-      card.querySelector('.row-between:last-child').appendChild(toggleBtn);
+      footerRow.appendChild(toggleBtn);
     }
 
+    card.appendChild(footerRow);
     listEl.appendChild(card);
 
     if (item.isAvailable) {
-      const opt = document.createElement('option');
+      const opt = createEl('option', '', `${item.name} — ${formatRupees(item.pricePaise)}`);
       opt.value = item.id;
-      opt.textContent = `${item.name} — ${formatRupees(item.pricePaise)}`;
       orderSelect.appendChild(opt);
     }
   });
@@ -671,10 +694,10 @@ async function loadOrders() {
   document.getElementById('badgeOrders').textContent = String(res.meta.total);
 
   const listEl = document.getElementById('ordersList');
-  listEl.innerHTML = '';
+  listEl.replaceChildren();
 
   if (res.data.length === 0) {
-    listEl.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+    renderEmptyBox(listEl, t('emptyState'));
     return;
   }
 
@@ -682,8 +705,7 @@ async function loadOrders() {
     state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER', 'KITCHEN_STAFF'].includes(state.user.role);
 
   res.data.forEach((order) => {
-    const card = document.createElement('div');
-    card.className = 'entity-card';
+    const card = createEl('div', 'entity-card');
     const nextStep = NEXT_ORDER_STEP[order.status];
     const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
     const tagClass =
@@ -693,44 +715,46 @@ async function loadOrders() {
           ? 'tag-danger'
           : 'tag-warn';
 
+    const topRow = createEl('div', 'row-between');
+    const idGroup = createEl('div');
+    idGroup.appendChild(createEl('strong', 'mono', order.orderNumber));
+    idGroup.appendChild(
+      createEl('span', 'meta-line', ` · ${order.customerName} · ${order.channel}`)
+    );
+    topRow.appendChild(idGroup);
+    topRow.appendChild(createEl('span', `tag ${tagClass}`, order.statusLabel));
+    card.appendChild(topRow);
+
     const stepIndex = ORDER_STEPS.indexOf(order.status);
-    const stepBars = ORDER_STEPS.map((_s, idx) => {
-      if (order.status === 'CANCELLED') return '<span class="step-seg cancel"></span>';
-      if (order.status === 'COMPLETED') return '<span class="step-seg complete"></span>';
-      return `<span class="step-seg ${idx <= stepIndex ? 'done' : ''}"></span>`;
-    }).join('');
+    const stepsEl = createEl('div', 'order-steps');
+    ORDER_STEPS.forEach((_s, idx) => {
+      let cls = 'step-seg';
+      if (order.status === 'CANCELLED') cls = 'step-seg cancel';
+      else if (order.status === 'COMPLETED') cls = 'step-seg complete';
+      else if (idx <= stepIndex) cls = 'step-seg done';
+      stepsEl.appendChild(createEl('span', cls));
+    });
+    card.appendChild(stepsEl);
 
-    card.innerHTML = `
-      <div class="row-between">
-        <div>
-          <strong class="mono">${order.orderNumber}</strong>
-          <span class="meta-line"> · ${order.customerName} · ${order.channel}</span>
-        </div>
-        <span class="tag ${tagClass}">${order.statusLabel}</span>
-      </div>
-      <div class="order-steps">${stepBars}</div>
-      <div class="row-between">
-        <span class="meta-line">${itemsText}</span>
-        <span class="price-tag tabular">${formatRupees(order.totalPaise)}</span>
-      </div>
-    `;
+    const bottomRow = createEl('div', 'row-between');
+    bottomRow.appendChild(createEl('span', 'meta-line', itemsText));
+    bottomRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(order.totalPaise)));
+    card.appendChild(bottomRow);
 
-    if (canUpdateStatus && (nextStep || ['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status))) {
-      const actions = document.createElement('div');
-      actions.className = 'head-actions';
+    if (
+      canUpdateStatus &&
+      (nextStep || ['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status))
+    ) {
+      const actions = createEl('div', 'head-actions');
       if (nextStep) {
-        const nextBtn = document.createElement('button');
+        const nextBtn = createEl('button', 'btn btn-primary btn-sm', `${t('nextStatus')}: ${nextStep}`);
         nextBtn.type = 'button';
-        nextBtn.className = 'btn btn-primary btn-sm';
-        nextBtn.textContent = `${t('nextStatus')}: ${nextStep}`;
         nextBtn.addEventListener('click', () => transitionOrder(order.id, nextStep));
         actions.appendChild(nextBtn);
       }
       if (['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status)) {
-        const cancelBtn = document.createElement('button');
+        const cancelBtn = createEl('button', 'btn btn-danger-soft btn-sm', t('cancelOrder'));
         cancelBtn.type = 'button';
-        cancelBtn.className = 'btn btn-danger-soft btn-sm';
-        cancelBtn.textContent = t('cancelOrder');
         cancelBtn.addEventListener('click', () => transitionOrder(order.id, 'CANCELLED'));
         actions.appendChild(cancelBtn);
       }
@@ -756,7 +780,7 @@ async function transitionOrder(orderId, status) {
 
 async function loadInventory() {
   const container = document.getElementById('inventoryContainer');
-  container.innerHTML = '';
+  container.replaceChildren();
   const lowOnly = document.getElementById('lowStockFilter').checked;
   const params = new URLSearchParams({ limit: '50' });
   if (lowOnly) params.set('lowStockOnly', 'true');
@@ -769,69 +793,75 @@ async function loadInventory() {
     document.getElementById('badgeLowStock').textContent = String(lowCount);
 
     if (res.data.length === 0) {
-      container.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+      renderEmptyBox(container, t('emptyState'));
       return;
     }
 
     const canManage =
       state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
 
-    const table = document.createElement('table');
-    table.className = 'data-table';
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th>${t('colSku')}</th>
-          <th>${t('colItem')}</th>
-          <th>${t('colStock')}</th>
-          <th>${t('colReorder')}</th>
-          <th>${t('colStatus')}</th>
-          ${canManage ? `<th>${t('colActions')}</th>` : ''}
-        </tr>
-      </thead>
-      <tbody></tbody>
-    `;
+    const table = createEl('table', 'data-table');
+    const thead = createEl('thead');
+    const headRow = createEl('tr');
+    const headers = [t('colSku'), t('colItem'), t('colStock'), t('colReorder'), t('colStatus')];
+    if (canManage) headers.push(t('colActions'));
+    headers.forEach((label) => headRow.appendChild(createEl('th', '', label)));
+    thead.appendChild(headRow);
+    table.appendChild(thead);
 
-    const tbody = table.querySelector('tbody');
+    const tbody = createEl('tbody');
     res.data.forEach((item) => {
-      const ratio = Math.min(100, Math.round((item.stockQty / Math.max(item.reorderLevel * 3, 1)) * 100));
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="mono">${item.sku}</td>
-        <td><strong>${item.name}</strong></td>
-        <td>
-          <div class="stock-meter">
-            <span class="tabular"><strong>${item.stockQty}</strong> ${item.unit}</span>
-            <div class="progress-track">
-              <div class="progress-fill ${item.isLowStock ? 'low' : 'ok'}" style="width:${ratio}%"></div>
-            </div>
-          </div>
-        </td>
-        <td class="tabular meta-line">${item.reorderLevel} ${item.unit}</td>
-        <td>
-          <span class="tag ${item.isLowStock ? 'tag-danger' : 'tag-ok'}">
-            ${item.isLowStock ? t('lowStock') : t('inStock')}
-          </span>
-        </td>
-      `;
+      const ratio = Math.min(
+        100,
+        Math.round((item.stockQty / Math.max(item.reorderLevel * 3, 1)) * 100)
+      );
+      const tr = createEl('tr');
+
+      tr.appendChild(createEl('td', 'mono', item.sku));
+
+      const nameTd = createEl('td');
+      nameTd.appendChild(createEl('strong', '', item.name));
+      tr.appendChild(nameTd);
+
+      const stockTd = createEl('td');
+      const meter = createEl('div', 'stock-meter');
+      const qtySpan = createEl('span', 'tabular');
+      qtySpan.appendChild(createEl('strong', '', String(item.stockQty)));
+      qtySpan.appendChild(document.createTextNode(` ${item.unit}`));
+      meter.appendChild(qtySpan);
+
+      const track = createEl('div', 'progress-track');
+      const fill = createEl('div', `progress-fill ${item.isLowStock ? 'low' : 'ok'}`);
+      fill.style.width = `${ratio}%`;
+      track.appendChild(fill);
+      meter.appendChild(track);
+      stockTd.appendChild(meter);
+      tr.appendChild(stockTd);
+
+      tr.appendChild(createEl('td', 'tabular meta-line', `${item.reorderLevel} ${item.unit}`));
+
+      const statusTd = createEl('td');
+      statusTd.appendChild(
+        createEl(
+          'span',
+          `tag ${item.isLowStock ? 'tag-danger' : 'tag-ok'}`,
+          item.isLowStock ? t('lowStock') : t('inStock')
+        )
+      );
+      tr.appendChild(statusTd);
 
       if (canManage) {
-        const td = document.createElement('td');
-        const actions = document.createElement('div');
-        actions.className = 'head-actions';
+        const td = createEl('td');
+        const actions = createEl('div', 'head-actions');
 
-        const minusBtn = document.createElement('button');
+        const minusBtn = createEl('button', 'btn btn-secondary btn-sm tabular', '-1');
         minusBtn.type = 'button';
-        minusBtn.className = 'btn btn-secondary btn-sm tabular';
-        minusBtn.textContent = '-1';
         minusBtn.addEventListener('click', () =>
           adjustStock(item.id, Math.max(0, Number((item.stockQty - 1).toFixed(2))))
         );
 
-        const plusBtn = document.createElement('button');
+        const plusBtn = createEl('button', 'btn btn-primary btn-sm tabular', '+5');
         plusBtn.type = 'button';
-        plusBtn.className = 'btn btn-primary btn-sm tabular';
-        plusBtn.textContent = '+5';
         plusBtn.addEventListener('click', () =>
           adjustStock(item.id, Number((item.stockQty + 5).toFixed(2)))
         );
@@ -841,14 +871,16 @@ async function loadInventory() {
         td.appendChild(actions);
         tr.appendChild(td);
       }
+
       tbody.appendChild(tr);
     });
 
+    table.appendChild(tbody);
     container.appendChild(table);
   } catch (err) {
     document.getElementById('kpiLowStockVal').textContent = '—';
     document.getElementById('badgeLowStock').textContent = '—';
-    container.innerHTML = `<div class="empty-box">${err.message}</div>`;
+    renderEmptyBox(container, err.message);
   }
 }
 
@@ -867,7 +899,7 @@ async function adjustStock(itemId, nextQty) {
 
 async function loadStaff() {
   const container = document.getElementById('staffContainer');
-  container.innerHTML = '';
+  container.replaceChildren();
   const isAdmin = state.user && state.user.role === 'OUTLET_ADMIN';
   document.getElementById('toggleAddStaffBtn').classList.toggle('hidden', !isAdmin);
 
@@ -877,48 +909,43 @@ async function loadStaff() {
   try {
     const res = await apiFetch(`/api/v1/staff?${params.toString()}`);
     if (res.data.length === 0) {
-      container.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+      renderEmptyBox(container, t('emptyState'));
       return;
     }
 
-    const table = document.createElement('table');
-    table.className = 'data-table';
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th>${t('colMember')}</th>
-          <th>${t('colRole')}</th>
-          <th>${t('colLocale')}</th>
-          <th>${t('colActions')}</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    `;
+    const table = createEl('table', 'data-table');
+    const thead = createEl('thead');
+    const headRow = createEl('tr');
+    [t('colMember'), t('colRole'), t('colLocale'), t('colActions')].forEach((label) => {
+      headRow.appendChild(createEl('th', '', label));
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
 
-    const tbody = table.querySelector('tbody');
+    const tbody = createEl('tbody');
     res.data.forEach((member) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>
-          <div class="cell-member">
-            <div class="avatar light">${initialsOf(member.name)}</div>
-            <div>
-              <strong>${member.name}</strong>
-              <div class="meta-line">${member.email}</div>
-            </div>
-          </div>
-        </td>
-        <td><span class="tag tag-info">${member.role}</span></td>
-        <td class="mono">${member.preferredLocale.toUpperCase()}</td>
-        <td></td>
-      `;
+      const tr = createEl('tr');
 
-      const actionTd = tr.querySelector('td:last-child');
+      const memberTd = createEl('td');
+      const cellMember = createEl('div', 'cell-member');
+      cellMember.appendChild(createEl('div', 'avatar light', initialsOf(member.name)));
+      const infoDiv = createEl('div');
+      infoDiv.appendChild(createEl('strong', '', member.name));
+      infoDiv.appendChild(createEl('div', 'meta-line', member.email));
+      cellMember.appendChild(infoDiv);
+      memberTd.appendChild(cellMember);
+      tr.appendChild(memberTd);
+
+      const roleTd = createEl('td');
+      roleTd.appendChild(createEl('span', 'tag tag-info', member.role));
+      tr.appendChild(roleTd);
+
+      tr.appendChild(createEl('td', 'mono', String(member.preferredLocale || 'en').toUpperCase()));
+
+      const actionTd = createEl('td');
       if (isAdmin && member.id !== state.user.id) {
-        const delBtn = document.createElement('button');
+        const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', t('deleteStaff'));
         delBtn.type = 'button';
-        delBtn.className = 'btn btn-danger-soft btn-sm';
-        delBtn.textContent = t('deleteStaff');
         delBtn.addEventListener('click', async () => {
           try {
             const deleted = await apiFetch(`/api/v1/staff/${member.id}`, { method: 'DELETE' });
@@ -930,14 +957,16 @@ async function loadStaff() {
         });
         actionTd.appendChild(delBtn);
       } else {
-        actionTd.innerHTML = '<span class="meta-line">—</span>';
+        actionTd.appendChild(createEl('span', 'meta-line', '—'));
       }
+      tr.appendChild(actionTd);
       tbody.appendChild(tr);
     });
 
+    table.appendChild(tbody);
     container.appendChild(table);
   } catch (err) {
-    container.innerHTML = `<div class="empty-box">${err.message}</div>`;
+    renderEmptyBox(container, err.message);
   }
 }
 
@@ -977,25 +1006,22 @@ function setLoggedIn(loggedIn) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const outletSelect = document.getElementById('outletSelect');
-  const regOutletSelect = document.getElementById('regOutletSelect');
   const preselectedOutlet = new URLSearchParams(window.location.search).get('outlet');
-  populateOutletSelects(preselectedOutlet);
-  void fetchLiveOutlets(preselectedOutlet);
+
+  void (async () => {
+    await fetchAuthConfig();
+    await fetchLiveOutlets(preselectedOutlet);
+  })();
 
   outletSelect.addEventListener('change', () => {
     if (outletSelect.value === '__NEW_BRANCH__') {
       outletSelect.value = state.outlets[0] ? state.outlets[0].code : '';
-      setAuthMode('branch');
+      if (state.allowPublicBranchRegistration) {
+        setAuthMode('branch');
+      }
       return;
     }
     syncPresetEmail();
-  });
-
-  regOutletSelect.addEventListener('change', () => {
-    if (regOutletSelect.value === '__NEW_BRANCH__') {
-      regOutletSelect.value = state.outlets[0] ? state.outlets[0].code : '';
-      setAuthMode('branch');
-    }
   });
 
   document.querySelectorAll('.auth-tab').forEach((tab) => {
@@ -1039,36 +1065,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.getElementById('registerForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      const res = await apiFetch('/api/v1/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({
-          outletCode: regOutletSelect.value,
-          name: document.getElementById('regNameInput').value,
-          email: document.getElementById('regEmailInput').value,
-          password: document.getElementById('regPasswordInput').value,
-          role: document.getElementById('regRoleSelect').value,
-          preferredLocale: state.locale,
-        }),
-      });
-      state.token = res.data.accessToken;
-      state.user = res.data.user;
-      state.outlet = res.data.outlet;
-      state.selectedCategoryId = '';
-      state.searchQuery = '';
-      document.getElementById('globalSearchInput').value = '';
-      e.target.reset();
-      setLoggedIn(true);
-      switchTab('orders');
-      showToast(res.message);
-      await refreshDashboard();
-    } catch (err) {
-      showToast(err.message, true);
-    }
-  });
-
   const roleSelect = document.getElementById('roleSelect');
   if (roleSelect) {
     roleSelect.addEventListener('change', () => {
@@ -1077,7 +1073,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  syncPresetEmail();
+  applyAuthConfig();
+  populateOutletSelects(preselectedOutlet);
   applySidebarState();
   applyTranslations();
 

@@ -1,13 +1,14 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
+import { isPublicBranchRegistrationEnabled } from '../config/env';
 import { createTenantContext } from '../db/tenantScope';
 import { AppError } from '../errors/AppError';
+import { SUPPORTED_LOCALES } from '../i18n/types';
 import { authenticateMiddleware } from '../middleware/auth';
 import { ROLE_PERMISSIONS } from '../middleware/rbac';
 import { validateBody } from '../middleware/validate';
-import { OutletDocument, OutletModel, USER_ROLES, UserDocument } from '../models';
-import { SUPPORTED_LOCALES } from '../i18n/types';
+import { OutletDocument, OutletModel, UserDocument } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../utils/jwt';
 
@@ -17,15 +18,6 @@ const loginSchema = z.object({
   outletCode: z.string().trim().min(2).max(32),
   email: z.string().trim().email().max(160),
   password: z.string().min(6).max(128),
-});
-
-const registerSchema = z.object({
-  outletCode: z.string().trim().min(2).max(32),
-  name: z.string().trim().min(2).max(120),
-  email: z.string().trim().email().max(160),
-  password: z.string().min(8).max(128),
-  role: z.enum(USER_ROLES).default('CASHIER'),
-  preferredLocale: z.enum(SUPPORTED_LOCALES).default('en'),
 });
 
 const registerBranchSchema = z.object({
@@ -76,6 +68,20 @@ function formatOutlet(outlet: OutletDocument) {
     isActive: outlet.isActive,
   };
 }
+
+authRouter.get('/config', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: req.t('common.fetched'),
+    data: {
+      allowPublicBranchRegistration: isPublicBranchRegistrationEnabled(),
+    },
+    meta: {
+      locale: req.locale,
+      requestId: req.requestId,
+    },
+  });
+});
 
 authRouter.post(
   '/login',
@@ -154,70 +160,10 @@ authRouter.post(
   })
 );
 
-authRouter.post(
-  '/register',
-  validateBody(registerSchema),
-  asyncHandler(async (req, res) => {
-    const input = req.body as z.infer<typeof registerSchema>;
-
-    const outlet = await OutletModel.findOne({ code: input.outletCode.toUpperCase() }).exec();
-    if (!outlet) {
-      throw new AppError({
-        statusCode: 404,
-        code: 'NOT_FOUND',
-        messageKey: 'error.notFound',
-      });
-    }
-
-    if (!outlet.isActive) {
-      throw new AppError({
-        statusCode: 403,
-        code: 'OUTLET_INACTIVE',
-        messageKey: 'error.outletInactive',
-      });
-    }
-
-    const tenant = createTenantContext(outlet._id);
-    const passwordHash = await bcrypt.hash(input.password, 10);
-
-    const user = await tenant.users.create({
-      name: input.name,
-      email: input.email.toLowerCase(),
-      passwordHash,
-      role: input.role,
-      preferredLocale: input.preferredLocale,
-      isActive: true,
-    });
-
-    const claims = {
-      userId: user._id.toString(),
-      outletId: outlet._id.toString(),
-      role: user.role,
-    };
-
-    res.status(201).json({
-      success: true,
-      message: req.t('auth.registerSuccess'),
-      data: {
-        accessToken: signAccessToken(claims),
-        refreshToken: signRefreshToken(claims),
-        user: formatUser(user),
-        outlet: formatOutlet(outlet),
-      },
-      meta: {
-        locale: req.locale,
-        requestId: req.requestId,
-      },
-    });
-  })
-);
-
 authRouter.get(
   '/outlets',
   asyncHandler(async (req, res) => {
-    const outlets = await OutletModel.find({ isActive: true })
-      .sort({ code: 1 })
-      .exec();
+    const outlets = await OutletModel.find({ isActive: true }).sort({ code: 1 }).exec();
 
     res.status(200).json({
       success: true,
@@ -234,6 +180,19 @@ authRouter.get(
 
 authRouter.post(
   '/register-branch',
+  (req, _res, next) => {
+    if (!isPublicBranchRegistrationEnabled()) {
+      next(
+        new AppError({
+          statusCode: 403,
+          code: 'BRANCH_REGISTRATION_DISABLED',
+          messageKey: 'error.branchRegistrationDisabled',
+        })
+      );
+      return;
+    }
+    next();
+  },
   validateBody(registerBranchSchema),
   asyncHandler(async (req, res) => {
     const input = req.body as z.infer<typeof registerBranchSchema>;

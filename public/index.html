@@ -81,9 +81,8 @@
 
       <div class="auth-panel">
         <div class="auth-card">
-          <div class="auth-mode-tabs cols-3" role="tablist">
+          <div id="authModeTabs" class="auth-mode-tabs hidden" role="tablist">
             <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signInTab">Sign In</button>
-            <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="signUpTab">Sign Up</button>
             <button type="button" class="auth-tab" data-auth-mode="branch" data-i18n="branchTab">New Branch</button>
           </div>
 
@@ -95,7 +94,7 @@
 
             <form id="loginForm" class="auth-form">
               <label class="field">
-                <span data-i18n="outletLabel">Cloud Kitchen Outlet</span>
+                <span data-i18n="outletLabel">Restaurant / Branch</span>
                 <select id="outletSelect" required></select>
               </label>
 
@@ -121,50 +120,6 @@
 
               <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signInBtn">
                 Sign In
-              </button>
-            </form>
-          </div>
-
-          <div id="signUpPane" class="hidden">
-            <h2 data-i18n="signUpTitle">Create branch account</h2>
-            <p class="subcopy" data-i18n="signUpHint">
-              Register a new team member under any of the 12 isolated outlets.
-            </p>
-
-            <form id="registerForm" class="auth-form">
-              <label class="field">
-                <span data-i18n="outletLabel">Cloud Kitchen Outlet</span>
-                <select id="regOutletSelect" required></select>
-              </label>
-
-              <label class="field">
-                <span data-i18n="staffNameLabel">Full Name</span>
-                <input id="regNameInput" type="text" required placeholder="Rohan Patel" />
-              </label>
-
-              <label class="field">
-                <span data-i18n="emailLabel">Work Email</span>
-                <input id="regEmailInput" type="email" required placeholder="rohan@cloudkitchenx.local" />
-              </label>
-
-              <div class="grid-2">
-                <label class="field">
-                  <span data-i18n="passwordLabel">Password</span>
-                  <input id="regPasswordInput" type="password" minlength="8" required placeholder="Min 8 chars" />
-                </label>
-                <label class="field">
-                  <span data-i18n="roleLabel">Role</span>
-                  <select id="regRoleSelect">
-                    <option value="CASHIER">CASHIER</option>
-                    <option value="KITCHEN_STAFF">KITCHEN_STAFF</option>
-                    <option value="KITCHEN_MANAGER">KITCHEN_MANAGER</option>
-                    <option value="OUTLET_ADMIN">OUTLET_ADMIN</option>
-                  </select>
-                </label>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signUpBtn">
-                Create Account
               </button>
             </form>
           </div>

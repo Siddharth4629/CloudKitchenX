@@ -21,14 +21,14 @@ const LANDING_STRINGS = {
     navOutlets: '12 Branches',
     navLiveApi: 'Live API',
     navDocs: 'API Reference',
-    launchConsole: 'Sign In / Sign Up',
+    launchConsole: 'Sign In',
     themeDark: 'Dark',
     themeLight: 'Light',
     checkingStatus: 'Checking live database and API status...',
     heroTitle: 'Multi-tenant cloud kitchen infrastructure, isolated by design.',
     heroDesc:
       'A production-grade Food & Beverage REST API serving 12 cloud-kitchen outlets on a shared MongoDB database — with strict per-branch query scoping, JWT role-based permissions, OpenAPI 3.0 documentation, and native English, Hindi, and Gujarati localization.',
-    ctaConsole: 'Sign In / Sign Up',
+    ctaConsole: 'Sign In',
     ctaSwagger: 'View OpenAPI / Swagger',
     statOutlets: 'Isolated Outlets',
     statTests: 'Automated Tests',
@@ -89,14 +89,14 @@ const LANDING_STRINGS = {
     navOutlets: '12 शाखाएँ',
     navLiveApi: 'लाइव API',
     navDocs: 'API संदर्भ',
-    launchConsole: 'साइन इन / साइन अप',
+    launchConsole: 'साइन इन',
     themeDark: 'डार्क',
     themeLight: 'लाइट',
     checkingStatus: 'लाइव डेटाबेस और API स्थिति जांची जा रही है...',
     heroTitle: 'मल्टी-टेनेंट क्लाउड किचन इन्फ्रास्ट्रक्चर, पूरी तरह आइसोलेटेड।',
     heroDesc:
       'साझा MongoDB डेटाबेस पर 12 क्लाउड-किचन आउटलेट्स के लिए प्रोडक्शन-ग्रेड REST API — सख्त ब्रांच स्कोपिंग, JWT भूमिका अनुमतियाँ, OpenAPI 3.0 डॉक्यूमेंटेशन और अंग्रेज़ी, हिन्दी व गुजराती सपोर्ट के साथ।',
-    ctaConsole: 'साइन इन / साइन अप',
+    ctaConsole: 'साइन इन',
     ctaSwagger: 'OpenAPI / स्वैगर देखें',
     statOutlets: 'आइसोलेटेड आउटलेट्स',
     statTests: 'ऑटोमेटेड टेस्ट',
@@ -149,14 +149,14 @@ const LANDING_STRINGS = {
     navOutlets: '12 શાખાઓ',
     navLiveApi: 'લાઇવ API',
     navDocs: 'API રેફરન્સ',
-    launchConsole: 'સાઇન ઇન / સાઇન અપ',
+    launchConsole: 'સાઇન ઇન',
     themeDark: 'ડાર્ક',
     themeLight: 'લાઇટ',
     checkingStatus: 'લાઇવ ડેટાબેઝ અને API સ્થિતિ તપાસી રહ્યા છીએ...',
     heroTitle: 'મલ્ટી-ટેનન્ટ ક્લાઉડ કિચન ઇન્ફ્રાસ્ટ્રક્ચર, સંપૂર્ણપણે આઇસોલેટેડ.',
     heroDesc:
       'સહિયારા MongoDB ડેટાબેઝ પર 12 ક્લાઉડ-કિચન આઉટલેટ્સ માટે પ્રોડક્શન-ગ્રેડ REST API — સખત શાખા સ્કોપિંગ, JWT રોલ-આધારિત પરવાનગીઓ, OpenAPI 3.0 ડોક્સ અને અંગ્રેજી, હિન્દી અને ગુજરાતી સપોર્ટ સાથે.',
-    ctaConsole: 'સાઇન ઇન / સાઇન અપ',
+    ctaConsole: 'સાઇન ઇન',
     ctaSwagger: 'OpenAPI / સ્વેગર જુઓ',
     statOutlets: 'આઇસોલેટેડ આઉટલેટ્સ',
     statTests: 'ઓટોમેટેડ ટેસ્ટ',
@@ -248,27 +248,33 @@ function t(key) {
   );
 }
 
+function createEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
 function renderOutlets() {
   const grid = document.getElementById('outletsGrid');
-  grid.innerHTML = '';
+  grid.replaceChildren();
   const list =
     activeOutletFilter === 'ALL'
       ? liveOutlets
       : liveOutlets.filter((o) => o.locale === activeOutletFilter);
 
   list.forEach((o) => {
-    const a = document.createElement('a');
-    a.className = 'outlet-tile';
+    const a = createEl('a', 'outlet-tile');
     a.href = `/ui?outlet=${encodeURIComponent(o.code)}`;
-    a.innerHTML = `
-      <div class="outlet-top">
-        <span class="outlet-code">${o.code}</span>
-        <span class="outlet-locale">${o.locale}</span>
-      </div>
-      <strong>${o.name}</strong>
-      <span class="outlet-city">${o.city}</span>
-      <span class="outlet-cta">${t('openBranch')}</span>
-    `;
+
+    const top = createEl('div', 'outlet-top');
+    top.appendChild(createEl('span', 'outlet-code', o.code));
+    top.appendChild(createEl('span', 'outlet-locale', o.locale));
+
+    a.appendChild(top);
+    a.appendChild(createEl('strong', '', o.name));
+    a.appendChild(createEl('span', 'outlet-city', o.city));
+    a.appendChild(createEl('span', 'outlet-cta', t('openBranch')));
     grid.appendChild(a);
   });
 }

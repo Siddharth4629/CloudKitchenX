@@ -230,30 +230,34 @@ describe('Day 4 Final Audit: Edge Cases, Cross-Tenant Mutations, Pagination & Ar
     });
   });
 
-  it('registers a brand-new branch with its own isolated OUTLET_ADMIN workspace and blocks cross-branch access', async () => {
-    const regRes = await request(app)
-      .post('/api/v1/auth/register-branch')
-      .set('Accept-Language', 'gu')
-      .send({
-        code: 'CKX-RJT-99',
-        name: 'CloudKitchenX Rajkot Test',
-        city: 'Rajkot',
-        state: 'Gujarat',
-        address: '150 Feet Ring Road, Rajkot 360005',
-        phone: '+91-281-4001-0199',
-        defaultLocale: 'gu',
-        adminName: 'Rajkot Test Admin',
-        adminEmail: 'admin@ckx-rjt-99.cloudkitchenx.local',
-        adminPassword: 'CloudKitchen@123',
-      });
-
-    expect(regRes.status).toBe(201);
-    expect(regRes.body.data.outlet.code).toBe('CKX-RJT-99');
-    expect(regRes.body.data.user.role).toBe('OUTLET_ADMIN');
-    const newBranchToken = regRes.body.data.accessToken as string;
-    const newBranchId = regRes.body.data.outlet.id as string;
+  it('registers a brand-new branch when ALLOW_PUBLIC_BRANCH_REGISTRATION=true and blocks cross-branch access', async () => {
+    const prevFlag = process.env.ALLOW_PUBLIC_BRANCH_REGISTRATION;
+    process.env.ALLOW_PUBLIC_BRANCH_REGISTRATION = 'true';
+    let newBranchId = '';
 
     try {
+      const regRes = await request(app)
+        .post('/api/v1/auth/register-branch')
+        .set('Accept-Language', 'gu')
+        .send({
+          code: 'CKX-RJT-99',
+          name: 'CloudKitchenX Rajkot Test',
+          city: 'Rajkot',
+          state: 'Gujarat',
+          address: '150 Feet Ring Road, Rajkot 360005',
+          phone: '+91-281-4001-0199',
+          defaultLocale: 'gu',
+          adminName: 'Rajkot Test Admin',
+          adminEmail: 'admin@ckx-rjt-99.cloudkitchenx.local',
+          adminPassword: 'CloudKitchen@123',
+        });
+
+      expect(regRes.status).toBe(201);
+      expect(regRes.body.data.outlet.code).toBe('CKX-RJT-99');
+      expect(regRes.body.data.user.role).toBe('OUTLET_ADMIN');
+      const newBranchToken = regRes.body.data.accessToken as string;
+      newBranchId = regRes.body.data.outlet.id as string;
+
       // New branch must see zero categories/items from the other 12 outlets
       const catsRes = await request(app)
         .get('/api/v1/categories')
@@ -267,8 +271,15 @@ describe('Day 4 Final Audit: Edge Cases, Cross-Tenant Mutations, Pagination & Ar
         .set('Authorization', `Bearer ${newBranchToken}`);
       expect(foreignItem.status).toBe(404);
     } finally {
-      await UserModel.deleteMany({ outletId: newBranchId });
-      await OutletModel.deleteOne({ _id: newBranchId });
+      if (prevFlag === undefined) {
+        delete process.env.ALLOW_PUBLIC_BRANCH_REGISTRATION;
+      } else {
+        process.env.ALLOW_PUBLIC_BRANCH_REGISTRATION = prevFlag;
+      }
+      if (newBranchId) {
+        await UserModel.deleteMany({ outletId: newBranchId });
+        await OutletModel.deleteOne({ _id: newBranchId });
+      }
     }
   });
 

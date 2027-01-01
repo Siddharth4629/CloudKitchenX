@@ -374,47 +374,20 @@ export const openApiSpec = {
         },
       },
     },
-    '/api/v1/auth/register': {
-      post: {
+    '/api/v1/auth/config': {
+      get: {
         tags: ['Auth'],
-        summary: 'Register a new user account under a specific cloud-kitchen outlet',
+        summary: 'Public authentication UI feature flags',
         parameters: commonLocaleParams,
-        requestBody: {
-          required: true,
-          content: {
-            'application/json': {
-              schema: {
-                type: 'object',
-                required: ['outletCode', 'name', 'email', 'password'],
-                properties: {
-                  outletCode: { type: 'string', example: 'CKX-AMD-01' },
-                  name: { type: 'string', example: 'Rohan Patel' },
-                  email: { type: 'string', format: 'email' },
-                  password: { type: 'string', minLength: 8 },
-                  role: {
-                    type: 'string',
-                    enum: ['OUTLET_ADMIN', 'KITCHEN_MANAGER', 'KITCHEN_STAFF', 'CASHIER'],
-                    default: 'CASHIER',
-                  },
-                  preferredLocale: { type: 'string', enum: ['en', 'hi', 'gu'], default: 'en' },
-                },
-              },
-            },
-          },
-        },
         responses: {
-          '201': { description: 'Account created with JWT access and refresh tokens' },
-          '400': { $ref: '#/components/responses/BadRequestError' },
-          '403': { $ref: '#/components/responses/ForbiddenError' },
-          '404': { $ref: '#/components/responses/NotFoundError' },
-          '409': { $ref: '#/components/responses/ConflictError' },
+          '200': { description: 'Safe auth feature flags (e.g. allowPublicBranchRegistration)' },
         },
       },
     },
     '/api/v1/auth/outlets': {
       get: {
         tags: ['Auth'],
-        summary: 'List active cloud-kitchen outlets available for sign-in and sign-up',
+        summary: 'List active cloud-kitchen outlets available for sign-in',
         parameters: commonLocaleParams,
         responses: {
           '200': { description: 'Active outlet directory' },
@@ -424,7 +397,8 @@ export const openApiSpec = {
     '/api/v1/auth/register-branch': {
       post: {
         tags: ['Auth'],
-        summary: 'Register a new isolated cloud-kitchen branch along with its initial OUTLET_ADMIN account',
+        summary:
+          'Register a new isolated cloud-kitchen branch with its initial OUTLET_ADMIN (disabled by default; requires ALLOW_PUBLIC_BRANCH_REGISTRATION=true)',
         parameters: commonLocaleParams,
         requestBody: {
           required: true,
@@ -462,6 +436,7 @@ export const openApiSpec = {
         responses: {
           '201': { description: 'New branch and OUTLET_ADMIN created with JWT tokens' },
           '400': { $ref: '#/components/responses/BadRequestError' },
+          '403': { $ref: '#/components/responses/ForbiddenError' },
           '409': { $ref: '#/components/responses/ConflictError' },
         },
       },
