@@ -24,21 +24,18 @@
           </span>
         </a>
 
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
-          <a href="#rbac" data-i18n="navRbac">RBAC Matrix</a>
-          <a href="#outlets" data-i18n="navOutlets">12 Branches</a>
-          <a href="#diagnostics" data-i18n="navLiveApi">Live API</a>
-          <a href="/docs" target="_blank" rel="noopener" data-i18n="navDocs">API Reference</a>
-        </nav>
-
         <div class="nav-actions">
-          <div class="segmented-control" role="group" aria-label="Language">
-            <button type="button" class="seg-btn active" data-lang="en">EN</button>
-            <button type="button" class="seg-btn" data-lang="hi">हिन्दी</button>
-            <button type="button" class="seg-btn" data-lang="gu">ગુજરાતી</button>
+          <div class="lang-select-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select id="langSelect" class="lang-select" aria-label="Select Language">
+              <option value="en">Select Language: English</option>
+              <option value="hi">भाषा: हिन्दी</option>
+              <option value="gu">ભાષા: ગુજરાતી</option>
+            </select>
           </div>
-          <a href="/ui" class="btn btn-primary" data-i18n="launchConsole">Open Console</a>
+          <a href="/ui" class="btn btn-primary" data-i18n="launchConsole">Sign In / Sign Up</a>
         </div>
       </div>
     </header>
@@ -59,7 +56,7 @@
 
           <div class="hero-actions">
             <a href="/ui" class="btn btn-primary btn-lg">
-              <span data-i18n="ctaConsole">Launch Operations Console</span>
+              <span data-i18n="ctaConsole">Sign In / Sign Up</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline btn-lg" data-i18n="ctaSwagger">

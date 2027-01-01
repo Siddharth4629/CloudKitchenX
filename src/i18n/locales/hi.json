@@ -34,6 +34,7 @@
   "validation.generic": "{{field}} अमान्य है।",
 
   "auth.loginSuccess": "लॉग इन सफल रहा।",
+  "auth.registerSuccess": "खाता सफलतापूर्वक बनाया गया।",
   "auth.refreshSuccess": "एक्सेस टोकन सफलतापूर्वक रीफ्रेश हो गया।",
   "auth.profileFetched": "प्रमाणित उपयोगकर्ता प्रोफ़ाइल प्राप्त हुई।",
 

@@ -21,12 +21,12 @@ const LANDING_STRINGS = {
     navOutlets: '12 Branches',
     navLiveApi: 'Live API',
     navDocs: 'API Reference',
-    launchConsole: 'Open Console',
+    launchConsole: 'Sign In / Sign Up',
     checkingStatus: 'Checking live database and API status...',
     heroTitle: 'Multi-tenant cloud kitchen infrastructure, isolated by design.',
     heroDesc:
       'A production-grade Food & Beverage REST API serving 12 cloud-kitchen outlets on a shared MongoDB database — with strict per-branch query scoping, JWT role-based permissions, OpenAPI 3.0 documentation, and native English, Hindi, and Gujarati localization.',
-    ctaConsole: 'Launch Operations Console',
+    ctaConsole: 'Sign In / Sign Up',
     ctaSwagger: 'View OpenAPI / Swagger',
     statOutlets: 'Isolated Outlets',
     statTests: 'Automated Tests',
@@ -87,12 +87,12 @@ const LANDING_STRINGS = {
     navOutlets: '12 शाखाएँ',
     navLiveApi: 'लाइव API',
     navDocs: 'API संदर्भ',
-    launchConsole: 'कंसोल खोलें',
+    launchConsole: 'साइन इन / साइन अप',
     checkingStatus: 'लाइव डेटाबेस और API स्थिति जांची जा रही है...',
     heroTitle: 'मल्टी-टेनेंट क्लाउड किचन इन्फ्रास्ट्रक्चर, पूरी तरह आइसोलेटेड।',
     heroDesc:
       'साझा MongoDB डेटाबेस पर 12 क्लाउड-किचन आउटलेट्स के लिए प्रोडक्शन-ग्रेड REST API — सख्त ब्रांच स्कोपिंग, JWT भूमिका अनुमतियाँ, OpenAPI 3.0 डॉक्यूमेंटेशन और अंग्रेज़ी, हिन्दी व गुजराती सपोर्ट के साथ।',
-    ctaConsole: 'ऑपरेशंस कंसोल खोलें',
+    ctaConsole: 'साइन इन / साइन अप',
     ctaSwagger: 'OpenAPI / स्वैगर देखें',
     statOutlets: 'आइसोलेटेड आउटलेट्स',
     statTests: 'ऑटोमेटेड टेस्ट',
@@ -145,12 +145,12 @@ const LANDING_STRINGS = {
     navOutlets: '12 શાખાઓ',
     navLiveApi: 'લાઇવ API',
     navDocs: 'API રેફરન્સ',
-    launchConsole: 'કન્સોલ ખોલો',
+    launchConsole: 'સાઇન ઇન / સાઇન અપ',
     checkingStatus: 'લાઇવ ડેટાબેઝ અને API સ્થિતિ તપાસી રહ્યા છીએ...',
     heroTitle: 'મલ્ટી-ટેનન્ટ ક્લાઉડ કિચન ઇન્ફ્રાસ્ટ્રક્ચર, સંપૂર્ણપણે આઇસોલેટેડ.',
     heroDesc:
       'સહિયારા MongoDB ડેટાબેઝ પર 12 ક્લાઉડ-કિચન આઉટલેટ્સ માટે પ્રોડક્શન-ગ્રેડ REST API — સખત શાખા સ્કોપિંગ, JWT રોલ-આધારિત પરવાનગીઓ, OpenAPI 3.0 ડોક્સ અને અંગ્રેજી, હિન્દી અને ગુજરાતી સપોર્ટ સાથે.',
-    ctaConsole: 'ઓપરેશન્સ કન્સોલ ખોલો',
+    ctaConsole: 'સાઇન ઇન / સાઇન અપ',
     ctaSwagger: 'OpenAPI / સ્વેગર જુઓ',
     statOutlets: 'આઇસોલેટેડ આઉટલેટ્સ',
     statTests: 'ઓટોમેટેડ ટેસ્ટ',
@@ -239,9 +239,10 @@ function applyLocale() {
     const key = el.getAttribute('data-i18n');
     if (key) el.textContent = t(key);
   });
-  document.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLocale);
-  });
+  const langSelect = document.getElementById('langSelect');
+  if (langSelect) {
+    langSelect.value = currentLocale;
+  }
   renderOutlets();
   void checkLiveHealth();
 }
@@ -293,13 +294,14 @@ async function runProbe(mode) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentLocale = btn.getAttribute('data-lang') || 'en';
+  const langSelect = document.getElementById('langSelect');
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      currentLocale = langSelect.value || 'en';
       applyLocale();
       void runProbe(currentLocale);
     });
-  });
+  }
 
   document.querySelectorAll('.filter-pill').forEach((pill) => {
     pill.addEventListener('click', () => {

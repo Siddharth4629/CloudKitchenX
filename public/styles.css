@@ -72,48 +72,73 @@ body {
   color: var(--danger);
 }
 
-/* ==================== LANG SWITCH ==================== */
-.lang-switch {
+/* ==================== LANG SELECT & AUTH TABS ==================== */
+.lang-select-wrap {
   display: inline-flex;
-  padding: 2px;
+  align-items: center;
+  gap: 0.4rem;
   border-radius: 8px;
-  gap: 2px;
+  padding: 0 0.6rem;
 }
 
-.lang-switch.dark {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.lang-select-wrap.dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
 }
 
-.lang-switch.light {
+.lang-select-wrap.light {
   background: var(--canvas);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
 }
 
-.lang-btn {
+.lang-select {
   border: none;
   background: transparent;
-  padding: 0.28rem 0.56rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.15rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.lang-select.dark {
+  color: #f8fafc;
+}
+
+.lang-select.dark option {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.lang-select.light {
+  color: var(--ink);
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0.48rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.lang-switch.dark .lang-btn {
-  color: #cbd5e1;
-}
-
-.lang-switch.light .lang-btn {
-  color: var(--ink-secondary);
-}
-
-.lang-switch.dark .lang-btn.active {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.lang-switch.light .lang-btn.active {
+.auth-tab.active {
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-xs);

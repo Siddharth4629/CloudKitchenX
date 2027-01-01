@@ -34,6 +34,7 @@
   "validation.generic": "{{field}} અમાન્ય છે.",
 
   "auth.loginSuccess": "સફળતાપૂર્વક લોગ ઇન થયું.",
+  "auth.registerSuccess": "ખાતું સફળતાપૂર્વક બનાવવામાં આવ્યું.",
   "auth.refreshSuccess": "ઍક્સેસ ટોકન સફળતાપૂર્વક રિફ્રેશ થયું.",
   "auth.profileFetched": "પ્રમાણિત વપરાશકર્તા પ્રોફાઇલ પ્રાપ્ત થઈ.",
 

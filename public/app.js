@@ -29,6 +29,11 @@ const UI_STRINGS = {
     openDocsShort: 'OpenAPI / Swagger',
     loginTitle: 'Sign in to branch console',
     loginHint: 'Select an outlet and role preset below — demo credentials populate automatically.',
+    signInTab: 'Sign In',
+    signUpTab: 'Sign Up',
+    signUpTitle: 'Create branch account',
+    signUpHint: 'Register a new team member under any of the 12 isolated outlets.',
+    signUpBtn: 'Create Account',
     outletLabel: 'Cloud Kitchen Outlet',
     quickRoleLabel: 'Role Preset',
     roleAdmin: 'Admin',
@@ -114,6 +119,11 @@ const UI_STRINGS = {
     openDocsShort: 'OpenAPI / स्वैगर',
     loginTitle: 'शाखा कंसोल में साइन इन करें',
     loginHint: 'नीचे आउटलेट और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
+    signInTab: 'साइन इन',
+    signUpTab: 'साइन अप',
+    signUpTitle: 'शाखा खाता बनाएं',
+    signUpHint: '12 आइसोलेटेड आउटलेट्स में से किसी के अंतर्गत नया सदस्य पंजीकृत करें।',
+    signUpBtn: 'खाता बनाएं',
     outletLabel: 'क्लाउड किचन आउटलेट',
     quickRoleLabel: 'भूमिका प्रीसेट',
     roleAdmin: 'एडमिन',
@@ -199,6 +209,11 @@ const UI_STRINGS = {
     openDocsShort: 'OpenAPI / સ્વેગર',
     loginTitle: 'શાખા કન્સોલમાં સાઇન ઇન કરો',
     loginHint: 'નીચે આઉટલેટ અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
+    signInTab: 'સાઇન ઇન',
+    signUpTab: 'સાઇન અપ',
+    signUpTitle: 'શાખા ખાતું બનાવો',
+    signUpHint: '12 આઇસોલેટેડ આઉટલેટ્સમાંથી કોઈપણ હેઠળ નવો સભ્ય નોંધાવો.',
+    signUpBtn: 'ખાતું બનાવો',
     outletLabel: 'ક્લાઉડ કિચન આઉટલેટ',
     quickRoleLabel: 'ભૂમિકા પ્રીસેટ',
     roleAdmin: 'એડમિન',
@@ -339,8 +354,8 @@ function applyTranslations() {
     const key = el.getAttribute('data-i18n');
     if (key) el.textContent = t(key);
   });
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === state.locale);
+  document.querySelectorAll('[data-lang-select]').forEach((sel) => {
+    sel.value = state.locale;
   });
   const searchInput = document.getElementById('globalSearchInput');
   if (searchInput) searchInput.placeholder = t('searchPlaceholder');
@@ -827,17 +842,64 @@ function setLoggedIn(loggedIn) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const outletSelect = document.getElementById('outletSelect');
+  const regOutletSelect = document.getElementById('regOutletSelect');
   OUTLETS.forEach((o) => {
-    const opt = document.createElement('option');
-    opt.value = o.code;
-    opt.textContent = o.label;
-    outletSelect.appendChild(opt);
+    const opt1 = document.createElement('option');
+    opt1.value = o.code;
+    opt1.textContent = o.label;
+    outletSelect.appendChild(opt1);
+
+    const opt2 = document.createElement('option');
+    opt2.value = o.code;
+    opt2.textContent = o.label;
+    regOutletSelect.appendChild(opt2);
   });
   const preselectedOutlet = new URLSearchParams(window.location.search).get('outlet');
   if (preselectedOutlet && OUTLETS.some((o) => o.code === preselectedOutlet)) {
     outletSelect.value = preselectedOutlet;
+    regOutletSelect.value = preselectedOutlet;
   }
   outletSelect.addEventListener('change', syncPresetEmail);
+
+  document.querySelectorAll('.auth-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-auth-mode');
+      document.querySelectorAll('.auth-tab').forEach((tBtn) => tBtn.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('signInPane').classList.toggle('hidden', mode !== 'signin');
+      document.getElementById('signUpPane').classList.toggle('hidden', mode !== 'signup');
+    });
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch('/api/v1/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({
+          outletCode: regOutletSelect.value,
+          name: document.getElementById('regNameInput').value,
+          email: document.getElementById('regEmailInput').value,
+          password: document.getElementById('regPasswordInput').value,
+          role: document.getElementById('regRoleSelect').value,
+          preferredLocale: state.locale,
+        }),
+      });
+      state.token = res.data.accessToken;
+      state.user = res.data.user;
+      state.outlet = res.data.outlet;
+      state.selectedCategoryId = '';
+      state.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      e.target.reset();
+      setLoggedIn(true);
+      switchTab('orders');
+      showToast(res.message);
+      await refreshDashboard();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
 
   document.querySelectorAll('.role-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -851,9 +913,9 @@ document.addEventListener('DOMContentLoaded', () => {
   syncPresetEmail();
   applyTranslations();
 
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      state.locale = btn.getAttribute('data-lang') || 'en';
+  document.querySelectorAll('[data-lang-select]').forEach((sel) => {
+    sel.addEventListener('change', async () => {
+      state.locale = sel.value || 'en';
       applyTranslations();
       if (state.token) {
         await refreshDashboard();

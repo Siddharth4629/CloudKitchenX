@@ -25,10 +25,15 @@
             </span>
           </a>
 
-          <div class="lang-switch dark" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
-            <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+          <div class="lang-select-wrap dark">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select class="lang-select dark" data-lang-select aria-label="Select Language">
+              <option value="en">Select Language: English</option>
+              <option value="hi">भाषा: हिन्दी</option>
+              <option value="gu">ભાષા: ગુજરાતી</option>
+            </select>
           </div>
         </div>
 
@@ -69,41 +74,92 @@
 
       <div class="auth-panel">
         <div class="auth-card">
-          <h2 data-i18n="loginTitle">Sign in to branch console</h2>
-          <p class="subcopy" data-i18n="loginHint">
-            Select an outlet and role preset below — demo credentials populate automatically.
-          </p>
+          <div class="auth-mode-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signInTab">Sign In</button>
+            <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="signUpTab">Sign Up</button>
+          </div>
 
-          <form id="loginForm" class="auth-form">
-            <label class="field">
-              <span data-i18n="outletLabel">Cloud Kitchen Outlet</span>
-              <select id="outletSelect" required></select>
-            </label>
+          <div id="signInPane">
+            <h2 data-i18n="loginTitle">Sign in to branch console</h2>
+            <p class="subcopy" data-i18n="loginHint">
+              Select an outlet and role preset below — demo credentials populate automatically.
+            </p>
 
-            <div class="field">
-              <span data-i18n="quickRoleLabel">Role Preset</span>
-              <div class="role-pills" id="rolePills">
-                <button type="button" class="role-pill active" data-role="admin" data-i18n="roleAdmin">Admin</button>
-                <button type="button" class="role-pill" data-role="manager" data-i18n="roleManager">Manager</button>
-                <button type="button" class="role-pill" data-role="chef" data-i18n="roleChef">Kitchen</button>
-                <button type="button" class="role-pill" data-role="cashier" data-i18n="roleCashier">Cashier</button>
+            <form id="loginForm" class="auth-form">
+              <label class="field">
+                <span data-i18n="outletLabel">Cloud Kitchen Outlet</span>
+                <select id="outletSelect" required></select>
+              </label>
+
+              <div class="field">
+                <span data-i18n="quickRoleLabel">Role Preset</span>
+                <div class="role-pills" id="rolePills">
+                  <button type="button" class="role-pill active" data-role="admin" data-i18n="roleAdmin">Admin</button>
+                  <button type="button" class="role-pill" data-role="manager" data-i18n="roleManager">Manager</button>
+                  <button type="button" class="role-pill" data-role="chef" data-i18n="roleChef">Kitchen</button>
+                  <button type="button" class="role-pill" data-role="cashier" data-i18n="roleCashier">Cashier</button>
+                </div>
               </div>
-            </div>
 
-            <label class="field">
-              <span data-i18n="emailLabel">Work Email</span>
-              <input id="emailInput" type="email" required autocomplete="username" />
-            </label>
+              <label class="field">
+                <span data-i18n="emailLabel">Work Email</span>
+                <input id="emailInput" type="email" required autocomplete="username" />
+              </label>
 
-            <label class="field">
-              <span data-i18n="passwordLabel">Password</span>
-              <input id="passwordInput" type="password" value="CloudKitchen@123" required autocomplete="current-password" />
-            </label>
+              <label class="field">
+                <span data-i18n="passwordLabel">Password</span>
+                <input id="passwordInput" type="password" value="CloudKitchen@123" required autocomplete="current-password" />
+              </label>
 
-            <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signInBtn">
-              Sign In
-            </button>
-          </form>
+              <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signInBtn">
+                Sign In
+              </button>
+            </form>
+          </div>
+
+          <div id="signUpPane" class="hidden">
+            <h2 data-i18n="signUpTitle">Create branch account</h2>
+            <p class="subcopy" data-i18n="signUpHint">
+              Register a new team member under any of the 12 isolated outlets.
+            </p>
+
+            <form id="registerForm" class="auth-form">
+              <label class="field">
+                <span data-i18n="outletLabel">Cloud Kitchen Outlet</span>
+                <select id="regOutletSelect" required></select>
+              </label>
+
+              <label class="field">
+                <span data-i18n="staffNameLabel">Full Name</span>
+                <input id="regNameInput" type="text" required placeholder="Rohan Patel" />
+              </label>
+
+              <label class="field">
+                <span data-i18n="emailLabel">Work Email</span>
+                <input id="regEmailInput" type="email" required placeholder="rohan@cloudkitchenx.local" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="passwordLabel">Password</span>
+                  <input id="regPasswordInput" type="password" minlength="8" required placeholder="Min 8 chars" />
+                </label>
+                <label class="field">
+                  <span data-i18n="roleLabel">Role</span>
+                  <select id="regRoleSelect">
+                    <option value="CASHIER">CASHIER</option>
+                    <option value="KITCHEN_STAFF">KITCHEN_STAFF</option>
+                    <option value="KITCHEN_MANAGER">KITCHEN_MANAGER</option>
+                    <option value="OUTLET_ADMIN">OUTLET_ADMIN</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signUpBtn">
+                Create Account
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -196,10 +252,15 @@
               <input id="globalSearchInput" type="search" placeholder="Search..." />
             </div>
 
-            <div class="lang-switch light" role="group" aria-label="Language">
-              <button type="button" class="lang-btn active" data-lang="en">EN</button>
-              <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
-              <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+            <div class="lang-select-wrap light">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <select class="lang-select light" data-lang-select aria-label="Select Language">
+                <option value="en">Select Language: English</option>
+                <option value="hi">भाषा: हिन्दी</option>
+                <option value="gu">ભાષા: ગુજરાતી</option>
+              </select>
             </div>
 
             <button type="button" id="testIsolationBtn" class="btn btn-secondary btn-sm">

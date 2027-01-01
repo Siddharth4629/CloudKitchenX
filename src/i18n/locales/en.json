@@ -34,6 +34,7 @@
   "validation.generic": "{{field}} is invalid.",
 
   "auth.loginSuccess": "Logged in successfully.",
+  "auth.registerSuccess": "Account created successfully.",
   "auth.refreshSuccess": "Access token refreshed successfully.",
   "auth.profileFetched": "Authenticated user profile retrieved.",
 
