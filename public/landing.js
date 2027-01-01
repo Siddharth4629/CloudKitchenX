@@ -1,16 +1,16 @@
 const OUTLETS = [
-  { code: 'CKX-AMD-01', name: 'Navrangpura', city: 'Ahmedabad, Gujarat', locale: 'GU' },
-  { code: 'CKX-AMD-02', name: 'SG Highway', city: 'Ahmedabad, Gujarat', locale: 'GU' },
-  { code: 'CKX-SRT-03', name: 'Vesu', city: 'Surat, Gujarat', locale: 'GU' },
-  { code: 'CKX-VAD-04', name: 'Alkapuri', city: 'Vadodara, Gujarat', locale: 'GU' },
-  { code: 'CKX-MUM-05', name: 'Andheri West', city: 'Mumbai, Maharashtra', locale: 'EN' },
-  { code: 'CKX-MUM-06', name: 'Powai', city: 'Mumbai, Maharashtra', locale: 'EN' },
-  { code: 'CKX-PUN-07', name: 'Baner', city: 'Pune, Maharashtra', locale: 'EN' },
-  { code: 'CKX-DEL-08', name: 'Hauz Khas', city: 'New Delhi, Delhi', locale: 'HI' },
-  { code: 'CKX-GUR-09', name: 'Cyber City', city: 'Gurugram, Haryana', locale: 'HI' },
-  { code: 'CKX-JAI-10', name: 'Malviya Nagar', city: 'Jaipur, Rajasthan', locale: 'HI' },
-  { code: 'CKX-BLR-11', name: 'Indiranagar', city: 'Bengaluru, Karnataka', locale: 'EN' },
-  { code: 'CKX-HYD-12', name: 'Hitech City', city: 'Hyderabad, Telangana', locale: 'EN' },
+  { code: 'CKX-AMD-01', name: 'Kathiyawadi Spice Kitchen', city: 'Ahmedabad, Gujarat', locale: 'GU' },
+  { code: 'CKX-AMD-02', name: 'Saffron Tandoor House', city: 'Ahmedabad, Gujarat', locale: 'GU' },
+  { code: 'CKX-SRT-03', name: 'Surti Zayka Cloud Kitchen', city: 'Surat, Gujarat', locale: 'GU' },
+  { code: 'CKX-VAD-04', name: 'Royal Thali Express', city: 'Vadodara, Gujarat', locale: 'GU' },
+  { code: 'CKX-MUM-05', name: 'Bombay Curry Co.', city: 'Mumbai, Maharashtra', locale: 'EN' },
+  { code: 'CKX-MUM-06', name: 'Coastal Flame Bistro', city: 'Mumbai, Maharashtra', locale: 'EN' },
+  { code: 'CKX-PUN-07', name: 'Deccan Bowl Kitchen', city: 'Pune, Maharashtra', locale: 'EN' },
+  { code: 'CKX-DEL-08', name: 'Dilli Darbar Kitchens', city: 'New Delhi, Delhi', locale: 'HI' },
+  { code: 'CKX-GUR-09', name: 'Urban Kebabs & Bowls', city: 'Gurugram, Haryana', locale: 'HI' },
+  { code: 'CKX-JAI-10', name: 'Rajwada Spice Trail', city: 'Jaipur, Rajasthan', locale: 'HI' },
+  { code: 'CKX-BLR-11', name: 'Filter Kaapi & Dosa Lab', city: 'Bengaluru, Karnataka', locale: 'EN' },
+  { code: 'CKX-HYD-12', name: 'Nizam Biryani House', city: 'Hyderabad, Telangana', locale: 'EN' },
 ];
 
 const LANDING_STRINGS = {
@@ -216,7 +216,7 @@ async function loadLiveOutlets() {
     if (res.ok && Array.isArray(body.data) && body.data.length > 0) {
       liveOutlets = body.data.map((o) => ({
         code: o.code,
-        name: o.name.replace(/^CloudKitchenX\s*/i, ''),
+        name: o.name,
         city: `${o.city}, ${o.state}`,
         locale: String(o.defaultLocale || 'en').toUpperCase(),
       }));
@@ -265,7 +265,7 @@ function renderOutlets() {
         <span class="outlet-code">${o.code}</span>
         <span class="outlet-locale">${o.locale}</span>
       </div>
-      <strong>CloudKitchenX ${o.name}</strong>
+      <strong>${o.name}</strong>
       <span class="outlet-city">${o.city}</span>
       <span class="outlet-cta">${t('openBranch')}</span>
     `;

@@ -1,16 +1,16 @@
 const OUTLETS = [
-  { code: 'CKX-AMD-01', label: 'CKX-AMD-01 · Ahmedabad — Navrangpura' },
-  { code: 'CKX-AMD-02', label: 'CKX-AMD-02 · Ahmedabad — SG Highway' },
-  { code: 'CKX-SRT-03', label: 'CKX-SRT-03 · Surat — Vesu' },
-  { code: 'CKX-VAD-04', label: 'CKX-VAD-04 · Vadodara — Alkapuri' },
-  { code: 'CKX-MUM-05', label: 'CKX-MUM-05 · Mumbai — Andheri West' },
-  { code: 'CKX-MUM-06', label: 'CKX-MUM-06 · Mumbai — Powai' },
-  { code: 'CKX-PUN-07', label: 'CKX-PUN-07 · Pune — Baner' },
-  { code: 'CKX-DEL-08', label: 'CKX-DEL-08 · New Delhi — Hauz Khas' },
-  { code: 'CKX-GUR-09', label: 'CKX-GUR-09 · Gurugram — Cyber City' },
-  { code: 'CKX-JAI-10', label: 'CKX-JAI-10 · Jaipur — Malviya Nagar' },
-  { code: 'CKX-BLR-11', label: 'CKX-BLR-11 · Bengaluru — Indiranagar' },
-  { code: 'CKX-HYD-12', label: 'CKX-HYD-12 · Hyderabad — Hitech City' },
+  { code: 'CKX-AMD-01', label: 'Kathiyawadi Spice Kitchen (Ahmedabad)' },
+  { code: 'CKX-AMD-02', label: 'Saffron Tandoor House (Ahmedabad)' },
+  { code: 'CKX-SRT-03', label: 'Surti Zayka Cloud Kitchen (Surat)' },
+  { code: 'CKX-VAD-04', label: 'Royal Thali Express (Vadodara)' },
+  { code: 'CKX-MUM-05', label: 'Bombay Curry Co. (Mumbai)' },
+  { code: 'CKX-MUM-06', label: 'Coastal Flame Bistro (Mumbai)' },
+  { code: 'CKX-PUN-07', label: 'Deccan Bowl Kitchen (Pune)' },
+  { code: 'CKX-DEL-08', label: 'Dilli Darbar Kitchens (New Delhi)' },
+  { code: 'CKX-GUR-09', label: 'Urban Kebabs & Bowls (Gurugram)' },
+  { code: 'CKX-JAI-10', label: 'Rajwada Spice Trail (Jaipur)' },
+  { code: 'CKX-BLR-11', label: 'Filter Kaapi & Dosa Lab (Bengaluru)' },
+  { code: 'CKX-HYD-12', label: 'Nizam Biryani House (Hyderabad)' },
 ];
 
 const UI_STRINGS = {
@@ -49,7 +49,7 @@ const UI_STRINGS = {
     adminEmailLabel: 'Admin Email',
     registerBranchBtn: 'Register Branch & Sign In',
     registerNewBranchOption: '+ Register as a new branch...',
-    outletLabel: 'Cloud Kitchen Outlet',
+    outletLabel: 'Restaurant / Branch',
     quickRoleLabel: 'Select Role',
     roleAdminFull: 'Outlet Admin (OUTLET_ADMIN)',
     roleManagerFull: 'Kitchen Manager (KITCHEN_MANAGER)',
@@ -156,7 +156,7 @@ const UI_STRINGS = {
     adminEmailLabel: 'एडमिन ईमेल',
     registerBranchBtn: 'शाखा पंजीकृत करें और साइन इन करें',
     registerNewBranchOption: '+ नई शाखा के रूप में पंजीकरण करें...',
-    outletLabel: 'क्लाउड किचन आउटलेट',
+    outletLabel: 'रेस्टोरेंट / शाखा',
     quickRoleLabel: 'भूमिका चुनें',
     roleAdminFull: 'आउटलेट एडमिन (OUTLET_ADMIN)',
     roleManagerFull: 'किचन मैनेजर (KITCHEN_MANAGER)',
@@ -263,7 +263,7 @@ const UI_STRINGS = {
     adminEmailLabel: 'એડમિન ઇમેઇલ',
     registerBranchBtn: 'શાખા નોંધો અને સાઇન ઇન કરો',
     registerNewBranchOption: '+ નવી શાખા તરીકે નોંધણી કરો...',
-    outletLabel: 'ક્લાઉડ કિચન આઉટલેટ',
+    outletLabel: 'રેસ્ટોરન્ટ / શાખા',
     quickRoleLabel: 'ભૂમિકા પસંદ કરો',
     roleAdminFull: 'આઉટલેટ એડમિન (OUTLET_ADMIN)',
     roleManagerFull: 'કિચન મેનેજર (KITCHEN_MANAGER)',
@@ -449,7 +449,7 @@ async function fetchLiveOutlets(preferredCode) {
     if (Array.isArray(res.data) && res.data.length > 0) {
       state.outlets = res.data.map((o) => ({
         code: o.code,
-        label: `${o.code} · ${o.city} — ${o.name.replace(/^CloudKitchenX\s*/i, '')}`,
+        label: `${o.name} (${o.city})`,
       }));
     }
   } catch {

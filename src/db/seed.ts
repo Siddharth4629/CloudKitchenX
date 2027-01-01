@@ -23,7 +23,7 @@ interface SeedOutlet {
 const TWELVE_OUTLETS: SeedOutlet[] = [
   {
     code: 'CKX-AMD-01',
-    name: 'CloudKitchenX Navrangpura',
+    name: 'Kathiyawadi Spice Kitchen',
     city: 'Ahmedabad',
     state: 'Gujarat',
     address: 'Plot 14, CG Road, Navrangpura, Ahmedabad 380009',
@@ -32,7 +32,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-AMD-02',
-    name: 'CloudKitchenX SG Highway',
+    name: 'Saffron Tandoor House',
     city: 'Ahmedabad',
     state: 'Gujarat',
     address: 'Unit 5, Prahlad Nagar, SG Highway, Ahmedabad 380015',
@@ -41,7 +41,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-SRT-03',
-    name: 'CloudKitchenX Vesu',
+    name: 'Surti Zayka Cloud Kitchen',
     city: 'Surat',
     state: 'Gujarat',
     address: 'Shop 9, VIP Road, Vesu, Surat 395007',
@@ -50,7 +50,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-VAD-04',
-    name: 'CloudKitchenX Alkapuri',
+    name: 'Royal Thali Express',
     city: 'Vadodara',
     state: 'Gujarat',
     address: '21 RC Dutt Road, Alkapuri, Vadodara 390007',
@@ -59,7 +59,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-MUM-05',
-    name: 'CloudKitchenX Andheri West',
+    name: 'Bombay Curry Co.',
     city: 'Mumbai',
     state: 'Maharashtra',
     address: 'Unit 12, Link Road, Andheri West, Mumbai 400053',
@@ -68,7 +68,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-MUM-06',
-    name: 'CloudKitchenX Powai',
+    name: 'Coastal Flame Bistro',
     city: 'Mumbai',
     state: 'Maharashtra',
     address: 'G-4, Hiranandani Gardens, Powai, Mumbai 400076',
@@ -77,7 +77,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-PUN-07',
-    name: 'CloudKitchenX Baner',
+    name: 'Deccan Bowl Kitchen',
     city: 'Pune',
     state: 'Maharashtra',
     address: '108 Baner High Street, Pune 411045',
@@ -86,7 +86,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-DEL-08',
-    name: 'CloudKitchenX Hauz Khas',
+    name: 'Dilli Darbar Kitchens',
     city: 'New Delhi',
     state: 'Delhi',
     address: 'B-18, Hauz Khas Enclave, New Delhi 110016',
@@ -95,7 +95,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-GUR-09',
-    name: 'CloudKitchenX Cyber City',
+    name: 'Urban Kebabs & Bowls',
     city: 'Gurugram',
     state: 'Haryana',
     address: 'Unit 3, DLF Phase 2, Gurugram 122002',
@@ -104,7 +104,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-JAI-10',
-    name: 'CloudKitchenX Malviya Nagar',
+    name: 'Rajwada Spice Trail',
     city: 'Jaipur',
     state: 'Rajasthan',
     address: 'Plot 72, Gaurav Tower Marg, Malviya Nagar, Jaipur 302017',
@@ -113,7 +113,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-BLR-11',
-    name: 'CloudKitchenX Indiranagar',
+    name: 'Filter Kaapi & Dosa Lab',
     city: 'Bengaluru',
     state: 'Karnataka',
     address: '45 100 Feet Road, Indiranagar, Bengaluru 560038',
@@ -122,7 +122,7 @@ const TWELVE_OUTLETS: SeedOutlet[] = [
   },
   {
     code: 'CKX-HYD-12',
-    name: 'CloudKitchenX Hitech City',
+    name: 'Nizam Biryani House',
     city: 'Hyderabad',
     state: 'Telangana',
     address: 'Plot 8, Madhapur, Hitech City, Hyderabad 500081',
