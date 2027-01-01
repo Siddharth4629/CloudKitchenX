@@ -214,6 +214,7 @@ export const openApiSpec = {
           dietaryLabel: { type: 'string', example: 'Vegetarian' },
           prepTimeMins: { type: 'integer', example: 15 },
           isAvailable: { type: 'boolean' },
+          imageUrl: { type: 'string', nullable: true, example: '/ui/images/dish-bowl.svg' },
           createdAt: { type: 'string', format: 'date-time' },
           updatedAt: { type: 'string', format: 'date-time' },
         },
@@ -352,9 +353,13 @@ export const openApiSpec = {
             'application/json': {
               schema: {
                 type: 'object',
-                required: ['outletCode', 'email', 'password'],
+                required: ['email', 'password'],
                 properties: {
-                  outletCode: { type: 'string', example: 'CKX-AMD-01' },
+                  outletCode: {
+                    type: 'string',
+                    example: 'CKX-AMD-01',
+                    description: 'Optional unless the same email exists in multiple outlets.',
+                  },
                   email: {
                     type: 'string',
                     format: 'email',
@@ -380,7 +385,70 @@ export const openApiSpec = {
         summary: 'Public authentication UI feature flags',
         parameters: commonLocaleParams,
         responses: {
-          '200': { description: 'Safe auth feature flags (e.g. allowPublicBranchRegistration)' },
+          '200': { description: 'Safe auth feature flags (allowPublicBranchRegistration, demoMode)' },
+        },
+      },
+    },
+    '/api/v1/auth/customer-signup': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Create a least-privilege customer account (no restaurant selection required)',
+        parameters: commonLocaleParams,
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['name', 'email', 'password'],
+                additionalProperties: false,
+                properties: {
+                  outletCode: {
+                    type: 'string',
+                    example: 'CKX-AMD-01',
+                    description: 'Optional initial restaurant to browse; defaults to first active outlet.',
+                  },
+                  name: { type: 'string', example: 'Aarav Patel' },
+                  email: { type: 'string', format: 'email', example: 'aarav@example.com' },
+                  password: { type: 'string', minLength: 8, example: 'Customer@123' },
+                  preferredLocale: { type: 'string', enum: ['en', 'hi', 'gu'], default: 'en' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          '201': { description: 'Customer account created with JWT tokens (role fixed to CUSTOMER)' },
+          '400': { $ref: '#/components/responses/BadRequestError' },
+          '403': { $ref: '#/components/responses/ForbiddenError' },
+          '404': { $ref: '#/components/responses/NotFoundError' },
+          '409': { $ref: '#/components/responses/ConflictError' },
+        },
+      },
+    },
+    '/api/v1/auth/switch-outlet': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Switch active browsing restaurant (CUSTOMER role only; 403 for staff)',
+        security: bearerSecurity,
+        parameters: commonLocaleParams,
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['outletCode'],
+                properties: {
+                  outletCode: { type: 'string', example: 'CKX-MUM-05' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          '200': { description: 'Updated JWT tokens and selected outlet' },
+          ...standardAuthErrorResponses,
         },
       },
     },
@@ -763,6 +831,12 @@ export const openApiSpec = {
                   },
                   prepTimeMins: { type: 'integer', default: 15 },
                   isAvailable: { type: 'boolean', default: true },
+                  imageUrl: {
+                    type: 'string',
+                    nullable: true,
+                    example: '/ui/images/dish-bowl.svg',
+                    description: 'Optional http(s) URL or /ui/images/<file> path',
+                  },
                 },
               },
             },

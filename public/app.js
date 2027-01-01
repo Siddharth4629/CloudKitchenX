@@ -1,4 +1,4 @@
-const OUTLETS = [
+const FALLBACK_OUTLETS = [
   { code: 'CKX-AMD-01', label: 'Kathiyawadi Spice Kitchen (Ahmedabad)' },
   { code: 'CKX-AMD-02', label: 'Saffron Tandoor House (Ahmedabad)' },
   { code: 'CKX-SRT-03', label: 'Surti Zayka Cloud Kitchen (Surat)' },
@@ -15,342 +15,541 @@ const OUTLETS = [
 
 const UI_STRINGS = {
   en: {
-    heroBadge: 'Enterprise Operations Console',
-    heroEyebrow: '12 OUTLETS · STRICT TENANT ISOLATION',
-    heroHeadline: 'Branch-scoped kitchen operations, secured by JWT.',
+    heroBadge: 'Kitchen Dashboard',
+    heroEyebrow: 'FOR BUSY CLOUD KITCHENS',
+    heroHeadline: 'Simple tools for every shift.',
     heroCopy:
-      'Sign in to any of the 12 cloud-kitchen outlets across India. Every session enforces strict tenant boundaries, role-based permissions, and live English, Hindi, and Gujarati localization.',
-    pillar1: 'Zero cross-branch reads, mutations, or ID leaks (HTTP 403 / 404)',
-    pillar2: '4-role RBAC across Admin, Manager, Kitchen Staff, and Cashier',
-    pillar3: 'Full Accept-Language localization in English, Hindi, and Gujarati',
-    checkHealthBtn: 'Verify API & MongoDB',
-    backHome: '← Overview',
-    openDocs: 'Swagger Docs →',
-    openDocsShort: 'OpenAPI / Swagger',
-    loginTitle: 'Sign in to branch console',
-    loginHint: 'Select an outlet and role preset below — demo credentials populate automatically.',
+      'Take counter orders, track dishes from cooking to pickup, and keep stock updated — all in your preferred language.',
+    pillar1: 'Fast order entry at the counter with automatic totals',
+    pillar2: 'Clear step-by-step kitchen board with new-order chime alerts',
+    pillar3: 'Switch anytime between English, Hindi, and Gujarati',
+    backHome: '← Back to Home',
     signInTab: 'Sign In',
-    branchTab: 'New Branch',
-    registerBranchTitle: 'Register as a new branch',
-    registerBranchHint: 'Launch a new isolated cloud-kitchen outlet with its own Outlet Admin workspace.',
-    branchCodeLabel: 'Branch Code',
-    branchNameLabel: 'Branch Name',
-    cityLabel: 'City',
-    stateLabel: 'State',
-    addressLabel: 'Branch Address',
-    phoneLabel: 'Phone',
-    defaultLangLabel: 'Default Language',
-    branchAdminSection: 'Initial Outlet Admin',
-    adminNameLabel: 'Admin Full Name',
-    adminEmailLabel: 'Admin Email',
-    registerBranchBtn: 'Register Branch & Sign In',
-    registerNewBranchOption: '+ Register as a new branch...',
-    outletLabel: 'Restaurant / Branch',
-    quickRoleLabel: 'Select Role',
-    roleAdminFull: 'Outlet Admin (OUTLET_ADMIN)',
-    roleManagerFull: 'Kitchen Manager (KITCHEN_MANAGER)',
-    roleChefFull: 'Kitchen Staff (KITCHEN_STAFF)',
-    roleCashierFull: 'Cashier (CASHIER)',
+    customerTab: 'Sign Up',
+    branchTab: 'Register Outlet',
+    loginTitle: 'Sign in to your kitchen',
+    loginHint: 'Enter your work email and password to start your shift.',
+    staffAccountNote: "Need a staff account? Ask your outlet's Owner / Admin to add you under Team.",
+    customerSignUpTitle: 'Customer Sign Up',
+    customerSignUpHint: 'Create a customer account to browse dishes, order food, and track your delivery live.',
+    customerEmailLabel: 'Email',
+    customerSignUpBtn: 'Sign Up to Order',
+    switchRestaurantLabel: 'Order From',
+    partnerPrompt: 'Own a cloud kitchen or restaurant?',
+    registerOutletAction: 'Register Outlet →',
+    backToSignIn: '← Back to Sign In',
     emailLabel: 'Work Email',
     passwordLabel: 'Password',
+    outletLabel: 'Restaurant',
+    chooseRestaurantLink: 'Need to pick a restaurant?',
+    hideRestaurantLink: 'Hide restaurant list',
     signInBtn: 'Sign In',
+    signingInBtn: 'Signing in...',
+    demoTitle: 'Quick Demo Sign-In',
+    demoBadge: 'Demo Mode',
+    roleAdmin: 'Owner / Admin',
+    roleManager: 'Manager',
+    roleChef: 'Kitchen Staff',
+    roleCashier: 'Cashier',
+    roleCustomer: 'Customer',
+    registerBranchTitle: 'Register Outlet & Owner Account',
+    registerBranchHint: 'Create a new kitchen outlet along with its Owner / Admin account.',
+    branchCodeLabel: 'Short Code',
+    branchNameLabel: 'Restaurant Name',
+    cityLabel: 'City',
+    stateLabel: 'State',
+    addressLabel: 'Address',
+    phoneLabel: 'Phone',
+    defaultLangLabel: 'Default Language',
+    branchAdminSection: 'Owner Account',
+    adminNameLabel: 'Owner Full Name',
+    adminEmailLabel: 'Owner Email',
+    registerBranchBtn: 'Register Outlet & Create Account',
     themeDark: 'Dark',
     themeLight: 'Light',
-    activeBranchLabel: 'ACTIVE TENANT',
+    soundOn: 'Sound On',
+    soundOff: 'Muted',
+    activeBranchLabel: 'YOUR KITCHEN',
     logout: 'Sign Out',
-    tabOrders: 'Orders & Kitchen',
-    tabMenu: 'Menu Catalog',
-    tabInventory: 'Inventory',
-    tabStaff: 'Team & Roles',
-    testIsolationBtn: 'Verify Isolation',
+    tabOverview: 'Overview',
+    tabNewOrder: 'New Order',
+    tabKitchenBoard: 'Kitchen Board',
+    tabMenu: 'Menu',
+    tabInventory: 'Stock',
+    tabStaff: 'Team',
     refreshBtn: 'Refresh',
-    isolationVerifiedTitle: 'Tenant Isolation Verified (HTTP 403)',
-    kpiOrders: 'Branch Orders',
-    kpiMenuItems: 'Menu Items',
-    kpiCategories: 'Categories',
-    kpiLowStock: 'Low Stock Alerts',
-    placeOrderTitle: 'Create Order (POS)',
-    posTag: 'Server-Priced',
+    kpiActiveOrders: 'Active Orders',
+    kpiReadyOrders: 'Ready for Pickup',
+    kpiMenuItems: 'Menu Dishes',
+    kpiLowStock: 'Running Low',
+    overviewActiveTitle: 'Orders in Progress',
+    openKitchenBoardBtn: 'Open Kitchen Board',
+    overviewLowStockTitle: 'Ingredients Running Low',
+    viewAllStockBtn: 'View All Stock',
+    allStockHealthy: 'All stock levels look good right now.',
+    placeOrderTitle: 'Take a New Order',
+    posTag: 'Auto Total',
     customerNameLabel: 'Customer Name',
-    channelLabel: 'Channel',
+    channelLabel: 'Order Source',
+    channelDirect: 'Walk-in / Direct',
+    channelPhone: 'Phone Call',
     quantityLabel: 'Quantity',
-    selectItemLabel: 'Menu Item',
-    notesLabel: 'Kitchen Notes',
-    estimatedTotal: 'Estimated Total',
-    createOrderBtn: 'Submit Order',
-    ordersListTitle: 'Kitchen Order Queue',
+    selectItemLabel: 'Choose Dish',
+    notesLabel: 'Note for Kitchen (Optional)',
+    estimatedTotal: 'Order Total',
+    createOrderBtn: 'Send Order to Kitchen',
+    recentOrdersTitle: 'Recent Orders',
+    myOrdersTitle: 'My Orders',
     allStatuses: 'All Statuses',
-    menuItemsTitle: 'Branch Menu Catalog',
+    statusNew: 'New',
+    statusConfirmed: 'Confirmed',
+    statusCooking: 'Cooking',
+    statusReady: 'Ready',
+    statusDone: 'Completed',
+    statusCancelled: 'Cancelled',
+    kitchenBoardHint: 'Tap a button on any ticket to move it to the next stage.',
+    showHistoryLabel: 'Show completed & cancelled',
+    colNewOrders: 'New Orders',
+    colConfirmed: 'Confirmed',
+    colCooking: 'Cooking',
+    colReady: 'Ready for Pickup',
+    completedCancelledTitle: 'Completed & Cancelled Orders',
+    actAccept: 'Accept Order',
+    actStartCooking: 'Start Cooking',
+    actMarkReady: 'Mark Ready',
+    actComplete: 'Handed Over',
+    cancelOrder: 'Cancel Order',
+    menuItemsTitle: 'Kitchen Menu',
     allCategories: 'All Categories',
-    allDietary: 'All Dietary',
-    addItemBtn: '+ Add Item',
+    allDietary: 'All Food Types',
+    dietVeg: 'Veg',
+    dietJain: 'Jain',
+    dietVegan: 'Vegan',
+    dietEgg: 'Egg',
+    dietNonVeg: 'Non-Veg',
+    addItemBtn: '+ Add Dish',
     categoryLabel: 'Category',
     priceRupeesLabel: 'Price (₹)',
-    dietaryLabel: 'Dietary',
-    prepMinsLabel: 'Prep Time (min)',
-    saveItemBtn: 'Save Item',
-    inventoryTitle: 'Branch Inventory',
-    lowStockOnlyLabel: 'Low Stock Only',
-    staffTitle: 'Branch Team & Roles',
-    addStaffBtn: '+ Add Member',
+    dietaryLabel: 'Food Type',
+    prepMinsLabel: 'Cooking Time (min)',
+    imageUrlLabel: 'Food Photo URL (Optional)',
+    orderNowBtn: 'Order This Dish',
+    saveItemBtn: 'Save Dish',
+    inventoryTitle: 'Kitchen Stock',
+    lowStockOnlyLabel: 'Show Running Low Only',
+    staffTitle: 'Kitchen Team',
+    addStaffBtn: '+ Add Staff',
     staffNameLabel: 'Full Name',
     roleLabel: 'Role',
     preferredLangLabel: 'Preferred Language',
-    saveStaffBtn: 'Create Member',
-    emptyState: 'No matching records found for this branch.',
+    saveStaffBtn: 'Add to Team',
+    loadingText: 'Loading...',
+    retryBtn: 'Try Again',
+    errorLoadFailed: 'Could not load this section right now.',
+    emptyOrders: 'No orders waiting right now.',
+    emptyColumn: 'No tickets here.',
+    emptyMenu: 'No dishes match your filter.',
+    emptyStock: 'No stock items found.',
+    emptyStaff: 'No team members found.',
+    newOrderArrived: 'New order arrived in the kitchen!',
     available: 'Available',
-    unavailable: 'Unavailable',
-    toggleAvailability: 'Toggle Availability',
-    lowStock: 'Low Stock',
-    inStock: 'Healthy',
-    nextStatus: 'Move to',
-    cancelOrder: 'Cancel',
+    unavailable: 'Sold Out',
+    toggleAvailability: 'Mark Sold Out / Available',
+    lowStock: 'Running Low',
+    inStock: 'In Stock',
     deleteStaff: 'Remove',
-    colSku: 'SKU',
-    colItem: 'Item',
-    colStock: 'Stock Level',
-    colReorder: 'Reorder At',
+    colSku: 'Item Code',
+    colItem: 'Ingredient',
+    colStock: 'On Hand',
+    colReorder: 'Alert Below',
     colStatus: 'Status',
-    colActions: 'Actions',
-    colMember: 'Member',
+    colActions: 'Update Stock',
+    colMember: 'Team Member',
     colRole: 'Role',
-    colLocale: 'Locale',
-    searchPlaceholder: 'Search current view...',
+    colLocale: 'Language',
+    searchPlaceholder: 'Search...',
+    expandSidebar: 'Expand sidebar',
+    minimizeSidebar: 'Minimize sidebar',
+    noDishesAvailable: 'No available dishes to order',
   },
   hi: {
-    heroBadge: 'एंटरप्राइज ऑपरेशंस कंसोल',
-    heroEyebrow: '12 आउटलेट्स · सख्त टेनेंट आइसोलेशन',
-    heroHeadline: 'JWT से सुरक्षित शाखा-आधारित किचन संचालन।',
+    heroBadge: 'किचन डैशबोर्ड',
+    heroEyebrow: 'व्यस्त क्लाउड किचन के लिए',
+    heroHeadline: 'हर शिफ्ट के लिए आसान टूल्स।',
     heroCopy:
-      'भारत के किसी भी 12 क्लाउड-किचन आउटलेट में साइन इन करें। प्रत्येक सत्र सख्त टेनेंट सीमा, भूमिका अनुमतियाँ और अंग्रेज़ी, हिन्दी व गुजराती सपोर्ट लागू करता है।',
-    pillar1: 'अन्य शाखा का डेटा पढ़ना या बदलना पूरी तरह अवरुद्ध (HTTP 403 / 404)',
-    pillar2: 'एडमिन, मैनेजर, किचन स्टाफ और कैशियर के लिए 4-रोल RBAC',
-    pillar3: 'अंग्रेज़ी, हिन्दी और गुजराती में पूर्ण Accept-Language लोकलाइज़ेशन',
-    checkHealthBtn: 'API और MongoDB जांचें',
-    backHome: '← होम',
-    openDocs: 'स्वैगर डॉक्स →',
-    openDocsShort: 'OpenAPI / स्वैगर',
-    loginTitle: 'शाखा कंसोल में साइन इन करें',
-    loginHint: 'नीचे आउटलेट और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
+      'काउंटर पर जल्दी ऑर्डर लें, पकाने से पिकअप तक हर डिश ट्रैक करें और स्टॉक अपडेट रखें — अपनी पसंदीदा भाषा में।',
+    pillar1: 'काउंटर पर तेज़ ऑर्डर एंट्री और अपने आप कुल हिसाब',
+    pillar2: 'नए ऑर्डर की घंटी और आसान स्टेप-बाय-स्टेप किचन बोर्ड',
+    pillar3: 'कभी भी अंग्रेज़ी, हिन्दी या गुजराती में बदलें',
+    backHome: '← होम पर वापस जाएं',
     signInTab: 'साइन इन',
-    branchTab: 'नई शाखा',
-    registerBranchTitle: 'नई शाखा के रूप में पंजीकरण करें',
-    registerBranchHint: 'अपने अलग आउटलेट एडमिन वर्कस्पेस के साथ एक नई क्लाउड-किचन शाखा शुरू करें।',
-    branchCodeLabel: 'शाखा कोड',
-    branchNameLabel: 'शाखा का नाम',
-    cityLabel: 'शहर',
-    stateLabel: 'राज्य',
-    addressLabel: 'शाखा का पता',
-    phoneLabel: 'फ़ोन नंबर',
-    defaultLangLabel: 'डिफ़ॉल्ट भाषा',
-    branchAdminSection: 'प्रारंभिक आउटलेट एडमिन',
-    adminNameLabel: 'एडमिन का पूरा नाम',
-    adminEmailLabel: 'एडमिन ईमेल',
-    registerBranchBtn: 'शाखा पंजीकृत करें और साइन इन करें',
-    registerNewBranchOption: '+ नई शाखा के रूप में पंजीकरण करें...',
-    outletLabel: 'रेस्टोरेंट / शाखा',
-    quickRoleLabel: 'भूमिका चुनें',
-    roleAdminFull: 'आउटलेट एडमिन (OUTLET_ADMIN)',
-    roleManagerFull: 'किचन मैनेजर (KITCHEN_MANAGER)',
-    roleChefFull: 'किचन स्टाफ (KITCHEN_STAFF)',
-    roleCashierFull: 'कैशियर (CASHIER)',
+    customerTab: 'साइन अप',
+    branchTab: 'आउटलेट रजिस्टर करें',
+    loginTitle: 'अपने किचन में साइन इन करें',
+    loginHint: 'अपनी शिफ्ट शुरू करने के लिए ईमेल और पासवर्ड दर्ज करें।',
+    staffAccountNote: 'स्टाफ अकाउंट चाहिए? अपने आउटलेट के मालिक / एडमिन से टीम सेक्शन में जोड़ने के लिए कहें।',
+    customerSignUpTitle: 'ग्राहक साइन अप',
+    customerSignUpHint: 'खाना ऑर्डर करने और अपना ऑर्डर लाइव ट्रैक करने के लिए ग्राहक खाता बनाएं।',
+    customerEmailLabel: 'ईमेल',
+    customerSignUpBtn: 'ऑर्डर करने के लिए साइन अप करें',
+    switchRestaurantLabel: 'रेस्टोरेंट चुनें',
+    partnerPrompt: 'क्या आपका क्लाउड किचन या रेस्टोरेंट है?',
+    registerOutletAction: 'आउटलेट रजिस्टर करें →',
+    backToSignIn: '← साइन इन पर वापस जाएं',
     emailLabel: 'कार्य ईमेल',
     passwordLabel: 'पासवर्ड',
+    outletLabel: 'रेस्टोरेंट',
+    chooseRestaurantLink: 'क्या रेस्टोरेंट चुनना है?',
+    hideRestaurantLink: 'रेस्टोरेंट सूची छिपाएं',
     signInBtn: 'साइन इन करें',
+    signingInBtn: 'साइन इन हो रहा है...',
+    demoTitle: 'त्वरित डेमो साइन-इन',
+    demoBadge: 'डेमो मोड',
+    roleAdmin: 'मालिक / एडमिन',
+    roleManager: 'मैनेजर',
+    roleChef: 'किचन स्टाफ',
+    roleCashier: 'कैशियर',
+    roleCustomer: 'ग्राहक',
+    registerBranchTitle: 'नया आउटलेट और मालिक खाता बनाएं',
+    registerBranchHint: 'अपने मालिक / एडमिन खाते के साथ नया किचन आउटलेट पंजीकृत करें।',
+    branchCodeLabel: 'छोटा कोड',
+    branchNameLabel: 'रेस्टोरेंट का नाम',
+    cityLabel: 'शहर',
+    stateLabel: 'राज्य',
+    addressLabel: 'पता',
+    phoneLabel: 'फ़ोन नंबर',
+    defaultLangLabel: 'डिफ़ॉल्ट भाषा',
+    branchAdminSection: 'मालिक का खाता',
+    adminNameLabel: 'मालिक का पूरा नाम',
+    adminEmailLabel: 'मालिक ईमेल',
+    registerBranchBtn: 'आउटलेट रजिस्टर करें और खाता बनाएं',
     themeDark: 'डार्क',
     themeLight: 'लाइट',
-    activeBranchLabel: 'सक्रिय टेनेंट',
+    soundOn: 'आवाज़ चालू',
+    soundOff: 'म्यूट',
+    activeBranchLabel: 'आपका किचन',
     logout: 'साइन आउट',
-    tabOrders: 'ऑर्डर और किचन',
-    tabMenu: 'मेन्यू कैटलॉग',
-    tabInventory: 'इन्वेंट्री',
-    tabStaff: 'टीम और भूमिकाएँ',
-    testIsolationBtn: 'आइसोलेशन जांचें',
+    tabOverview: 'सारांश',
+    tabNewOrder: 'नया ऑर्डर',
+    tabKitchenBoard: 'किचन बोर्ड',
+    tabMenu: 'मेन्यू',
+    tabInventory: 'स्टॉक',
+    tabStaff: 'टीम',
     refreshBtn: 'रीफ्रेश',
-    isolationVerifiedTitle: 'टेनेंट आइसोलेशन सत्यापित (HTTP 403)',
-    kpiOrders: 'शाखा ऑर्डर',
-    kpiMenuItems: 'मेन्यू आइटम',
-    kpiCategories: 'श्रेणियाँ',
-    kpiLowStock: 'कम स्टॉक अलर्ट',
-    placeOrderTitle: 'ऑर्डर बनाएं (POS)',
-    posTag: 'सर्वर-गणित',
+    kpiActiveOrders: 'सक्रिय ऑर्डर',
+    kpiReadyOrders: 'पिकअप के लिए तैयार',
+    kpiMenuItems: 'मेन्यू डिश',
+    kpiLowStock: 'कम स्टॉक',
+    overviewActiveTitle: 'चल रहे ऑर्डर',
+    openKitchenBoardBtn: 'किचन बोर्ड खोलें',
+    overviewLowStockTitle: 'कम हो रही सामग्री',
+    viewAllStockBtn: 'सारा स्टॉक देखें',
+    allStockHealthy: 'अभी सारा स्टॉक पर्याप्त है।',
+    placeOrderTitle: 'नया ऑर्डर लें',
+    posTag: 'अपने आप कुल',
     customerNameLabel: 'ग्राहक का नाम',
-    channelLabel: 'चैनल',
+    channelLabel: 'ऑर्डर माध्यम',
+    channelDirect: 'वॉक-इन / सीधा',
+    channelPhone: 'फ़ोन कॉल',
     quantityLabel: 'मात्रा',
-    selectItemLabel: 'मेन्यू आइटम',
-    notesLabel: 'किचन नोट्स',
-    estimatedTotal: 'अनुमानित कुल',
-    createOrderBtn: 'ऑर्डर सबमिट करें',
-    ordersListTitle: 'किचन ऑर्डर कतार',
+    selectItemLabel: 'डिश चुनें',
+    notesLabel: 'किचन के लिए नोट (वैकल्पिक)',
+    estimatedTotal: 'कुल राशि',
+    createOrderBtn: 'किचन में ऑर्डर भेजें',
+    recentOrdersTitle: 'हाल के ऑर्डर',
+    myOrdersTitle: 'मेरे ऑर्डर',
     allStatuses: 'सभी स्थितियाँ',
-    menuItemsTitle: 'शाखा मेन्यू कैटलॉग',
+    statusNew: 'नया',
+    statusConfirmed: 'पुष्ट',
+    statusCooking: 'पक रहा है',
+    statusReady: 'तैयार',
+    statusDone: 'पूर्ण',
+    statusCancelled: 'रद्द',
+    kitchenBoardHint: 'ऑर्डर को अगले चरण में ले जाने के लिए टिकट पर बटन दबाएं।',
+    showHistoryLabel: 'पूर्ण और रद्द ऑर्डर दिखाएं',
+    colNewOrders: 'नए ऑर्डर',
+    colConfirmed: 'पुष्ट',
+    colCooking: 'पक रहा है',
+    colReady: 'पिकअप के लिए तैयार',
+    completedCancelledTitle: 'पूर्ण और रद्द ऑर्डर',
+    actAccept: 'ऑर्डर स्वीकार करें',
+    actStartCooking: 'पकाना शुरू करें',
+    actMarkReady: 'तैयार चिह्नित करें',
+    actComplete: 'सौंप दिया गया',
+    cancelOrder: 'ऑर्डर रद्द करें',
+    menuItemsTitle: 'किचन मेन्यू',
     allCategories: 'सभी श्रेणियाँ',
-    allDietary: 'सभी आहार',
-    addItemBtn: '+ आइटम जोड़ें',
+    allDietary: 'सभी प्रकार',
+    dietVeg: 'शाकाहारी',
+    dietJain: 'जैन',
+    dietVegan: 'वीगन',
+    dietEgg: 'अंडा',
+    dietNonVeg: 'मांसाहारी',
+    addItemBtn: '+ डिश जोड़ें',
     categoryLabel: 'श्रेणी',
     priceRupeesLabel: 'मूल्य (₹)',
-    dietaryLabel: 'आहार प्रकार',
-    prepMinsLabel: 'तैयारी समय (मिनट)',
-    saveItemBtn: 'आइटम सहेजें',
-    inventoryTitle: 'शाखा इन्वेंट्री',
-    lowStockOnlyLabel: 'केवल कम स्टॉक',
-    staffTitle: 'शाखा टीम और भूमिकाएँ',
-    addStaffBtn: '+ सदस्य जोड़ें',
+    dietaryLabel: 'भोजन प्रकार',
+    prepMinsLabel: 'पकने का समय (मिनट)',
+    imageUrlLabel: 'डिश फ़ोटो लिंक (वैकल्पिक)',
+    orderNowBtn: 'यह डिश ऑर्डर करें',
+    saveItemBtn: 'डिश सहेजें',
+    inventoryTitle: 'किचन स्टॉक',
+    lowStockOnlyLabel: 'केवल कम स्टॉक दिखाएं',
+    staffTitle: 'किचन टीम',
+    addStaffBtn: '+ स्टाफ जोड़ें',
     staffNameLabel: 'पूरा नाम',
     roleLabel: 'भूमिका',
     preferredLangLabel: 'पसंदीदा भाषा',
-    saveStaffBtn: 'सदस्य बनाएं',
-    emptyState: 'इस शाखा के लिए कोई रिकॉर्ड नहीं मिला।',
+    saveStaffBtn: 'टीम में जोड़ें',
+    loadingText: 'लोड हो रहा है...',
+    retryBtn: 'फिर कोशिश करें',
+    errorLoadFailed: 'यह भाग अभी लोड नहीं हो सका।',
+    emptyOrders: 'अभी कोई ऑर्डर प्रतीक्षा में नहीं है।',
+    emptyColumn: 'यहाँ कोई टिकट नहीं है।',
+    emptyMenu: 'फ़िल्टर के अनुसार कोई डिश नहीं मिली।',
+    emptyStock: 'कोई स्टॉक आइटम नहीं मिला।',
+    emptyStaff: 'कोई टीम सदस्य नहीं मिला।',
+    newOrderArrived: 'किचन में नया ऑर्डर आया है!',
     available: 'उपलब्ध',
-    unavailable: 'अनुपलब्ध',
+    unavailable: 'खत्म',
     toggleAvailability: 'उपलब्धता बदलें',
     lowStock: 'कम स्टॉक',
     inStock: 'पर्याप्त',
-    nextStatus: 'आगे बढ़ाएं',
-    cancelOrder: 'रद्द करें',
     deleteStaff: 'हटाएं',
-    colSku: 'SKU',
-    colItem: 'आइटम',
-    colStock: 'स्टॉक स्तर',
-    colReorder: 'रीऑर्डर स्तर',
+    colSku: 'कोड',
+    colItem: 'सामग्री',
+    colStock: 'उपलब्ध मात्रा',
+    colReorder: 'न्यूनतम स्तर',
     colStatus: 'स्थिति',
-    colActions: 'क्रियाएँ',
-    colMember: 'सदस्य',
+    colActions: 'स्टॉक बदलें',
+    colMember: 'टीम सदस्य',
     colRole: 'भूमिका',
     colLocale: 'भाषा',
     searchPlaceholder: 'खोजें...',
+    expandSidebar: 'साइडबार खोलें',
+    minimizeSidebar: 'साइडबार छोटा करें',
+    noDishesAvailable: 'ऑर्डर के लिए कोई उपलब्ध डिश नहीं है',
   },
   gu: {
-    heroBadge: 'એન્ટરપ્રાઇઝ ઓપરેશન્સ કન્સોલ',
-    heroEyebrow: '12 આઉટલેટ્સ · સખત ટેનન્ટ આઇસોલેશન',
-    heroHeadline: 'JWT થી સુરક્ષિત શાખા-આધારિત કિચન સંચાલન.',
+    heroBadge: 'કિચન ડેશબોર્ડ',
+    heroEyebrow: 'વ્યસ્ત ક્લાઉડ કિચન માટે',
+    heroHeadline: 'દરેક શિફ્ટ માટે સરળ સાધનો.',
     heroCopy:
-      'ભારતના કોઈપણ 12 ક્લાઉડ-કિચન આઉટલેટમાં સાઇન ઇન કરો. દરેક સત્ર સખત ટેનન્ટ સીમા, રોલ-આધારિત પરવાનગીઓ અને અંગ્રેજી, હિન્દી તથા ગુજરાતી સપોર્ટ લાગુ કરે છે.',
-    pillar1: 'અન્ય શાખાનો ડેટા વાંચવો કે બદલવો સંપૂર્ણ અવરોધિત (HTTP 403 / 404)',
-    pillar2: 'એડમિન, મેનેજર, કિચન સ્ટાફ અને કેશિયર માટે 4-રોલ RBAC',
-    pillar3: 'અંગ્રેજી, હિન્દી અને ગુજરાતીમાં સંપૂર્ણ Accept-Language સપોર્ટ',
-    checkHealthBtn: 'API અને MongoDB તપાસો',
-    backHome: '← હોમ',
-    openDocs: 'સ્વેગર ડોક્સ →',
-    openDocsShort: 'OpenAPI / સ્વેગર',
-    loginTitle: 'શાખા કન્સોલમાં સાઇન ઇન કરો',
-    loginHint: 'નીચે આઉટલેટ અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
+      'કાઉન્ટર પર ઝડપથી ઓર્ડર લો, રસોઈથી પિકઅપ સુધી દરેક વાનગી ટ્રૅક કરો અને સ્ટોક અપડેટ રાખો — તમારી પસંદગીની ભાષામાં.',
+    pillar1: 'કાઉન્ટર પર ઝડપી ઓર્ડર એન્ટ્રી અને આપમેળે કુલ રકમ',
+    pillar2: 'નવા ઓર્ડરની ઘંટડી અને સરળ સ્ટેપ-બાય-સ્ટેપ કિચન બોર્ડ',
+    pillar3: 'કોઈપણ સમયે અંગ્રેજી, હિન્દી કે ગુજરાતીમાં બદલો',
+    backHome: '← હોમ પર પાછા જાઓ',
     signInTab: 'સાઇન ઇન',
-    branchTab: 'નવી શાખા',
-    registerBranchTitle: 'નવી શાખા તરીકે નોંધણી કરો',
-    registerBranchHint: 'પોતાના અલગ આઉટલેટ એડમિન વર્કસ્પેસ સાથે નવી ક્લાઉડ-કિચન શાખા શરૂ કરો.',
-    branchCodeLabel: 'શાખા કોડ',
-    branchNameLabel: 'શાખાનું નામ',
-    cityLabel: 'શહેર',
-    stateLabel: 'રાજ્ય',
-    addressLabel: 'શાખાનું સરનામું',
-    phoneLabel: 'ફોન નંબર',
-    defaultLangLabel: 'ડિફોલ્ટ ભાષા',
-    branchAdminSection: 'પ્રારંભિક આઉટલેટ એડમિન',
-    adminNameLabel: 'એડમિનનું પૂરું નામ',
-    adminEmailLabel: 'એડમિન ઇમેઇલ',
-    registerBranchBtn: 'શાખા નોંધો અને સાઇન ઇન કરો',
-    registerNewBranchOption: '+ નવી શાખા તરીકે નોંધણી કરો...',
-    outletLabel: 'રેસ્ટોરન્ટ / શાખા',
-    quickRoleLabel: 'ભૂમિકા પસંદ કરો',
-    roleAdminFull: 'આઉટલેટ એડમિન (OUTLET_ADMIN)',
-    roleManagerFull: 'કિચન મેનેજર (KITCHEN_MANAGER)',
-    roleChefFull: 'કિચન સ્ટાફ (KITCHEN_STAFF)',
-    roleCashierFull: 'કેશિયર (CASHIER)',
+    customerTab: 'સાઇન અપ',
+    branchTab: 'આઉટલેટ રજીસ્ટર કરો',
+    loginTitle: 'તમારા કિચનમાં સાઇન ઇન કરો',
+    loginHint: 'તમારી શિફ્ટ શરૂ કરવા માટે ઇમેઇલ અને પાસવર્ડ દાખલ કરો.',
+    staffAccountNote: 'સ્ટાફ એકાઉન્ટ જોઈએ છે? તમારા આઉટલેટના માલિક / એડમિનને ટીમ વિભાગમાં ઉમેરવા કહો.',
+    customerSignUpTitle: 'ગ્રાહક સાઇન અપ',
+    customerSignUpHint: 'વાનગીઓ જોવા, ઓર્ડર આપવા અને લાઇવ ટ્રૅક કરવા માટે ગ્રાહક ખાતું બનાવો.',
+    customerEmailLabel: 'ઇમેઇલ',
+    customerSignUpBtn: 'ઓર્ડર માટે સાઇન અપ કરો',
+    switchRestaurantLabel: 'રેસ્ટોરન્ટ પસંદ કરો',
+    partnerPrompt: 'શું તમારું ક્લાઉડ કિચન કે રેસ્ટોરન્ટ છે?',
+    registerOutletAction: 'આઉટલેટ રજીસ્ટર કરો →',
+    backToSignIn: '← સાઇન ઇન પર પાછા જાઓ',
     emailLabel: 'કાર્ય ઇમેઇલ',
     passwordLabel: 'પાસવર્ડ',
+    outletLabel: 'રેસ્ટોરન્ટ',
+    chooseRestaurantLink: 'શું રેસ્ટોરન્ટ પસંદ કરવું છે?',
+    hideRestaurantLink: 'રેસ્ટોરન્ટ યાદી છુપાવો',
     signInBtn: 'સાઇન ઇન કરો',
+    signingInBtn: 'સાઇન ઇન થઈ રહ્યું છે...',
+    demoTitle: 'ઝડપી ડેમો સાઇન-ઇન',
+    demoBadge: 'ડેમો મોડ',
+    roleAdmin: 'માલિક / એડમિન',
+    roleManager: 'મેનેજર',
+    roleChef: 'કિચન સ્ટાફ',
+    roleCashier: 'કેશિયર',
+    roleCustomer: 'ગ્રાહક',
+    registerBranchTitle: 'નવું આઉટલેટ અને માલિક એકાઉન્ટ બનાવો',
+    registerBranchHint: 'પોતાના માલિક / એડમિન ખાતા સાથે નવું કિચન આઉટલેટ નોંધાવો.',
+    branchCodeLabel: 'ટૂંકો કોડ',
+    branchNameLabel: 'રેસ્ટોરન્ટનું નામ',
+    cityLabel: 'શહેર',
+    stateLabel: 'રાજ્ય',
+    addressLabel: 'સરનામું',
+    phoneLabel: 'ફોન નંબર',
+    defaultLangLabel: 'ડિફોલ્ટ ભાષા',
+    branchAdminSection: 'માલિકનું ખાતું',
+    adminNameLabel: 'માલિકનું પૂરું નામ',
+    adminEmailLabel: 'માલિક ઇમેઇલ',
+    registerBranchBtn: 'આઉટલેટ રજીસ્ટર કરો અને એકાઉન્ટ બનાવો',
     themeDark: 'ડાર્ક',
     themeLight: 'લાઇટ',
-    activeBranchLabel: 'સક્રિય ટેનન્ટ',
+    soundOn: 'અવાજ ચાલુ',
+    soundOff: 'મ્યૂટ',
+    activeBranchLabel: 'તમારું કિચન',
     logout: 'સાઇન આઉટ',
-    tabOrders: 'ઓર્ડર્સ અને કિચન',
-    tabMenu: 'મેનુ કેટલોગ',
-    tabInventory: 'ઇન્વેન્ટરી',
-    tabStaff: 'ટીમ અને ભૂમિકાઓ',
-    testIsolationBtn: 'આઇસોલેશન તપાસો',
+    tabOverview: 'સારાંશ',
+    tabNewOrder: 'નવો ઓર્ડર',
+    tabKitchenBoard: 'કિચન બોર્ડ',
+    tabMenu: 'મેનુ',
+    tabInventory: 'સ્ટોક',
+    tabStaff: 'ટીમ',
     refreshBtn: 'રિફ્રેશ',
-    isolationVerifiedTitle: 'ટેનન્ટ આઇસોલેશન ચકાસાયેલ (HTTP 403)',
-    kpiOrders: 'શાખા ઓર્ડર્સ',
-    kpiMenuItems: 'મેનુ આઇટમ્સ',
-    kpiCategories: 'કેટેગરીઝ',
-    kpiLowStock: 'ઓછા સ્ટોક એલર્ટ',
-    placeOrderTitle: 'નવો ઓર્ડર (POS)',
-    posTag: 'સર્વર-ગણતરી',
+    kpiActiveOrders: 'સક્રિય ઓર્ડર્સ',
+    kpiReadyOrders: 'પિકઅપ માટે તૈયાર',
+    kpiMenuItems: 'મેનુ વાનગીઓ',
+    kpiLowStock: 'ઓછો સ્ટોક',
+    overviewActiveTitle: 'ચાલુ ઓર્ડર્સ',
+    openKitchenBoardBtn: 'કિચન બોર્ડ ખોલો',
+    overviewLowStockTitle: 'ઓછી થઈ રહેલી સામગ્રી',
+    viewAllStockBtn: 'બધો સ્ટોક જુઓ',
+    allStockHealthy: 'હાલમાં બધો સ્ટોક પૂરતો છે.',
+    placeOrderTitle: 'નવો ઓર્ડર લો',
+    posTag: 'આપમેળે કુલ',
     customerNameLabel: 'ગ્રાહકનું નામ',
-    channelLabel: 'ચેનલ',
+    channelLabel: 'ઓર્ડર સ્ત્રોત',
+    channelDirect: 'વોક-ઇન / સીધો',
+    channelPhone: 'ફોન કોલ',
     quantityLabel: 'જથ્થો',
-    selectItemLabel: 'મેનુ આઇટમ',
-    notesLabel: 'કિચન નોંધ',
-    estimatedTotal: 'અંદાજિત કુલ',
-    createOrderBtn: 'ઓર્ડર સબમિટ કરો',
-    ordersListTitle: 'કિચન ઓર્ડર કતાર',
+    selectItemLabel: 'વાનગી પસંદ કરો',
+    notesLabel: 'કિચન માટે નોંધ (વૈકલ્પિક)',
+    estimatedTotal: 'કુલ રકમ',
+    createOrderBtn: 'કિચનમાં ઓર્ડર મોકલો',
+    recentOrdersTitle: 'તાજેતરના ઓર્ડર્સ',
+    myOrdersTitle: 'મારા ઓર્ડર્સ',
     allStatuses: 'બધી સ્થિતિઓ',
-    menuItemsTitle: 'શાખા મેનુ કેટલોગ',
+    statusNew: 'નવો',
+    statusConfirmed: 'પુષ્ટિ',
+    statusCooking: 'રંધાઈ રહ્યું છે',
+    statusReady: 'તૈયાર',
+    statusDone: 'પૂર્ણ',
+    statusCancelled: 'રદ',
+    kitchenBoardHint: 'ઓર્ડરને આગલા તબક્કામાં લઈ જવા ટિકિટ પરનું બટન દબાવો.',
+    showHistoryLabel: 'પૂર્ણ અને રદ ઓર્ડર્સ બતાવો',
+    colNewOrders: 'નવા ઓર્ડર્સ',
+    colConfirmed: 'પુષ્ટિ થયેલ',
+    colCooking: 'રંધાઈ રહ્યું છે',
+    colReady: 'પિકઅપ માટે તૈયાર',
+    completedCancelledTitle: 'પૂર્ણ અને રદ થયેલા ઓર્ડર્સ',
+    actAccept: 'ઓર્ડર સ્વીકારો',
+    actStartCooking: 'રસોઈ શરૂ કરો',
+    actMarkReady: 'તૈયાર માર્ક કરો',
+    actComplete: 'સોંપી દીધો',
+    cancelOrder: 'ઓર્ડર રદ કરો',
+    menuItemsTitle: 'કિચન મેનુ',
     allCategories: 'બધી કેટેગરીઝ',
-    allDietary: 'બધા આહાર',
-    addItemBtn: '+ આઇટમ ઉમેરો',
+    allDietary: 'બધા પ્રકાર',
+    dietVeg: 'શાકાહારી',
+    dietJain: 'જૈન',
+    dietVegan: 'વીગન',
+    dietEgg: 'ઈંડા',
+    dietNonVeg: 'માંસાહારી',
+    addItemBtn: '+ વાનગી ઉમેરો',
     categoryLabel: 'કેટેગરી',
     priceRupeesLabel: 'કિંમત (₹)',
     dietaryLabel: 'આહાર પ્રકાર',
-    prepMinsLabel: 'તૈયારી સમય (મિનિટ)',
-    saveItemBtn: 'આઇટમ સાચવો',
-    inventoryTitle: 'શાખા ઇન્વેન્ટરી',
-    lowStockOnlyLabel: 'ફક્ત ઓછો સ્ટોક',
-    staffTitle: 'શાખા ટીમ અને ભૂમિકાઓ',
-    addStaffBtn: '+ સભ્ય ઉમેરો',
+    prepMinsLabel: 'રસોઈ સમય (મિનિટ)',
+    imageUrlLabel: 'વાનગી ફોટો લિંક (વૈકલ્પિક)',
+    orderNowBtn: 'આ વાનગી ઓર્ડર કરો',
+    saveItemBtn: 'વાનગી સાચવો',
+    inventoryTitle: 'કિચન સ્ટોક',
+    lowStockOnlyLabel: 'ફક્ત ઓછો સ્ટોક બતાવો',
+    staffTitle: 'કિચન ટીમ',
+    addStaffBtn: '+ સ્ટાફ ઉમેરો',
     staffNameLabel: 'પૂરું નામ',
     roleLabel: 'ભૂમિકા',
     preferredLangLabel: 'પસંદગીની ભાષા',
-    saveStaffBtn: 'સભ્ય બનાવો',
-    emptyState: 'આ શાખા માટે કોઈ રેકોર્ડ મળ્યો નથી.',
+    saveStaffBtn: 'ટીમમાં ઉમેરો',
+    loadingText: 'લોડ થઈ રહ્યું છે...',
+    retryBtn: 'ફરી પ્રયાસ કરો',
+    errorLoadFailed: 'આ વિભાગ હાલમાં લોડ થઈ શક્યો નથી.',
+    emptyOrders: 'હાલમાં કોઈ ઓર્ડર રાહ જોઈ રહ્યો નથી.',
+    emptyColumn: 'અહીં કોઈ ટિકિટ નથી.',
+    emptyMenu: 'ફિલ્ટર મુજબ કોઈ વાનગી મળી નથી.',
+    emptyStock: 'કોઈ સ્ટોક આઇટમ મળી નથી.',
+    emptyStaff: 'કોઈ ટીમ સભ્ય મળ્યો નથી.',
+    newOrderArrived: 'કિચનમાં નવો ઓર્ડર આવ્યો છે!',
     available: 'ઉપલબ્ધ',
-    unavailable: 'અનુપલબ્ધ',
+    unavailable: 'ખૂટી ગયું',
     toggleAvailability: 'ઉપલબ્ધતા બદલો',
     lowStock: 'ઓછો સ્ટોક',
-    inStock: 'પૂરતો સ્ટોક',
-    nextStatus: 'આગળ વધારો',
-    cancelOrder: 'રદ કરો',
+    inStock: 'સ્ટોકમાં છે',
     deleteStaff: 'દૂર કરો',
-    colSku: 'SKU',
-    colItem: 'આઇટમ',
-    colStock: 'સ્ટોક સ્તર',
-    colReorder: 'રીઓર્ડર સ્તર',
+    colSku: 'કોડ',
+    colItem: 'સામગ્રી',
+    colStock: 'ઉપલબ્ધ જથ્થો',
+    colReorder: 'ઓછા સ્ટોક મર્યાદા',
     colStatus: 'સ્થિતિ',
-    colActions: 'ક્રિયાઓ',
-    colMember: 'સભ્ય',
+    colActions: 'સ્ટોક અપડેટ',
+    colMember: 'ટીમ સભ્ય',
     colRole: 'ભૂમિકા',
     colLocale: 'ભાષા',
     searchPlaceholder: 'શોધો...',
+    expandSidebar: 'સાઇડબાર ખોલો',
+    minimizeSidebar: 'સાઇડબાર નાનું કરો',
+    noDishesAvailable: 'ઓર્ડર માટે કોઈ ઉપલબ્ધ વાનગી નથી',
   },
 };
 
-const ORDER_STEPS = ['PENDING', 'CONFIRMED', 'PREPARING', 'READY', 'COMPLETED'];
-const NEXT_ORDER_STEP = {
-  PENDING: 'CONFIRMED',
-  CONFIRMED: 'PREPARING',
-  PREPARING: 'READY',
-  READY: 'COMPLETED',
+const ROLE_LABEL_KEYS = {
+  OUTLET_ADMIN: 'roleAdmin',
+  KITCHEN_MANAGER: 'roleManager',
+  KITCHEN_STAFF: 'roleChef',
+  CASHIER: 'roleCashier',
+  CUSTOMER: 'roleCustomer',
+};
+
+const ROLE_NAV_ACCESS = {
+  OUTLET_ADMIN: ['overview', 'new-order', 'kitchen-board', 'menu', 'inventory', 'staff'],
+  KITCHEN_MANAGER: ['overview', 'kitchen-board', 'menu', 'inventory'],
+  KITCHEN_STAFF: ['kitchen-board', 'menu', 'inventory'],
+  CASHIER: ['new-order', 'kitchen-board', 'menu'],
+  CUSTOMER: ['new-order', 'menu'],
+};
+
+const ROLE_DEFAULT_HOME = {
+  OUTLET_ADMIN: 'overview',
+  KITCHEN_MANAGER: 'overview',
+  KITCHEN_STAFF: 'kitchen-board',
+  CASHIER: 'new-order',
+  CUSTOMER: 'new-order',
+};
+
+const NEXT_STEP_CONFIG = {
+  PENDING: { next: 'CONFIRMED', labelKey: 'actAccept' },
+  CONFIRMED: { next: 'PREPARING', labelKey: 'actStartCooking' },
+  PREPARING: { next: 'READY', labelKey: 'actMarkReady' },
+  READY: { next: 'COMPLETED', labelKey: 'actComplete' },
 };
 
 const state = {
   locale: 'en',
   theme: localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light',
   sidebarCollapsed: localStorage.getItem('ckx-sidebar-collapsed') === 'true',
+  soundMuted: localStorage.getItem('ckx-sound-muted') === 'true',
   allowPublicBranchRegistration: false,
-  activeTab: 'orders',
-  selectedRolePreset: 'admin',
+  demoMode: false,
+  authMode: 'signin',
+  outletPickerOpen: false,
+  activeTab: 'overview',
   selectedCategoryId: '',
   searchQuery: '',
   token: null,
   user: null,
   outlet: null,
-  outlets: OUTLETS.slice(),
+  outlets: FALLBACK_OUTLETS.slice(),
   categories: [],
   menuItems: [],
+  orders: [],
+  inventory: [],
+  knownOrderIds: new Set(),
+  ordersInitialized: false,
+  highlightedOrderIds: new Set(),
+  pollTimer: null,
 };
 
 let toastTimer = null;
+
+const DISH_PLACEHOLDER_IMG = '/ui/images/dish-placeholder.svg';
 
 function createEl(tag, className, text) {
   const node = document.createElement(tag);
@@ -359,12 +558,44 @@ function createEl(tag, className, text) {
   return node;
 }
 
-function renderEmptyBox(container, message) {
-  container.replaceChildren(createEl('div', 'empty-box', message));
+function buildStatusBadge(variant, label) {
+  const badge = createEl('span', `tag tag-${variant}`);
+  const dot = createEl('span', 'badge-dot');
+  dot.setAttribute('aria-hidden', 'true');
+  badge.appendChild(dot);
+  badge.appendChild(createEl('span', '', label));
+  return badge;
+}
+
+function orderStatusVariant(status) {
+  if (status === 'PENDING') return 'warn';
+  if (status === 'CONFIRMED') return 'info';
+  if (status === 'PREPARING') return 'cooking';
+  if (status === 'READY' || status === 'COMPLETED') return 'ok';
+  if (status === 'CANCELLED') return 'danger';
+  return 'info';
+}
+
+function dietaryVariant(dietaryType) {
+  if (dietaryType === 'VEG' || dietaryType === 'VEGAN' || dietaryType === 'JAIN') return 'ok';
+  if (dietaryType === 'EGG') return 'warn';
+  if (dietaryType === 'NON_VEG') return 'danger';
+  return 'info';
 }
 
 function t(key) {
   return (UI_STRINGS[state.locale] && UI_STRINGS[state.locale][key]) || UI_STRINGS.en[key] || key;
+}
+
+function friendlyRole(role) {
+  const key = ROLE_LABEL_KEYS[role];
+  return key ? t(key) : role;
+}
+
+function friendlyChannel(channel) {
+  if (channel === 'DIRECT') return t('channelDirect');
+  if (channel === 'PHONE') return t('channelPhone');
+  return channel;
 }
 
 function showToast(message, isError = false) {
@@ -374,6 +605,66 @@ function showToast(message, isError = false) {
   el.classList.remove('hidden');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+}
+
+function renderLoadingBox(container) {
+  const box = createEl('div', 'state-box');
+  box.appendChild(createEl('div', 'spinner'));
+  box.appendChild(createEl('span', '', t('loadingText')));
+  container.replaceChildren(box);
+}
+
+function renderEmptyBox(container, message) {
+  container.replaceChildren(createEl('div', 'state-box', message));
+}
+
+function renderErrorBox(container, message, onRetry) {
+  const box = createEl('div', 'state-box error');
+  box.appendChild(createEl('span', '', message || t('errorLoadFailed')));
+  if (typeof onRetry === 'function') {
+    const btn = createEl('button', 'btn btn-secondary btn-sm', t('retryBtn'));
+    btn.type = 'button';
+    btn.addEventListener('click', () => void onRetry());
+    box.appendChild(btn);
+  }
+  container.replaceChildren(box);
+}
+
+function playNewOrderChime() {
+  if (state.soundMuted) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const notes = [659.25, 880];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.3);
+    });
+    setTimeout(() => void ctx.close(), 700);
+  } catch {
+    // Browser blocked autoplay audio before user gesture
+  }
+}
+
+function highlightNewOrder(orderId) {
+  state.highlightedOrderIds.add(orderId);
+  setTimeout(() => {
+    state.highlightedOrderIds.delete(orderId);
+    document.querySelectorAll(`[data-order-id="${orderId}"]`).forEach((node) => {
+      node.classList.remove('order-card-new');
+    });
+  }, 8000);
 }
 
 function formatRupees(paise) {
@@ -391,15 +682,17 @@ function initialsOf(name) {
 
 function updateHeaderTitle() {
   const titleMap = {
-    orders: 'tabOrders',
+    overview: 'tabOverview',
+    'new-order': 'tabNewOrder',
+    'kitchen-board': 'tabKitchenBoard',
     menu: 'tabMenu',
     inventory: 'tabInventory',
     staff: 'tabStaff',
   };
-  document.getElementById('pageTitle').textContent = t(titleMap[state.activeTab] || 'tabOrders');
+  document.getElementById('pageTitle').textContent = t(titleMap[state.activeTab] || 'tabOverview');
   if (state.outlet && state.user) {
     document.getElementById('breadcrumbText').textContent =
-      `CloudKitchenX / ${state.outlet.code} / ${state.user.role}`;
+      `${state.outlet.name} · ${friendlyRole(state.user.role)}`;
   }
 }
 
@@ -409,9 +702,20 @@ function applySidebarState() {
   if (!shell) return;
   shell.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
   if (btn) {
-    const label = state.sidebarCollapsed ? 'Expand sidebar' : 'Minimize sidebar';
+    const label = state.sidebarCollapsed ? t('expandSidebar') : t('minimizeSidebar');
     btn.setAttribute('aria-label', label);
     btn.setAttribute('title', label);
+  }
+}
+
+function applySoundState() {
+  const btn = document.getElementById('soundToggleBtn');
+  if (!btn) return;
+  btn.querySelector('.icon-sound-on').classList.toggle('hidden', state.soundMuted);
+  btn.querySelector('.icon-sound-off').classList.toggle('hidden', !state.soundMuted);
+  const label = document.getElementById('soundToggleLabel');
+  if (label) {
+    label.textContent = state.soundMuted ? t('soundOff') : t('soundOn');
   }
 }
 
@@ -427,37 +731,77 @@ function applyTheme() {
   });
 }
 
+function applyOutletPickerVisibility() {
+  const wrap = document.getElementById('outletFieldWrap');
+  const toggleBtn = document.getElementById('toggleOutletPickerBtn');
+  wrap.classList.toggle('hidden', !state.outletPickerOpen);
+  toggleBtn.textContent = state.outletPickerOpen
+    ? t('hideRestaurantLink')
+    : t('chooseRestaurantLink');
+}
+
 function applyAuthConfig() {
-  const tabsEl = document.getElementById('authModeTabs');
-  if (tabsEl) {
-    tabsEl.classList.toggle('hidden', !state.allowPublicBranchRegistration);
+  const demoBox = document.getElementById('demoModeBox');
+  if (demoBox) {
+    demoBox.classList.toggle('hidden', !state.demoMode);
   }
-  if (!state.allowPublicBranchRegistration) {
+  if (!state.allowPublicBranchRegistration && state.authMode === 'branch') {
     setAuthMode('signin');
+    return;
+  }
+  const banner = document.getElementById('registerOutletBanner');
+  if (banner) {
+    banner.classList.toggle(
+      'hidden',
+      !state.allowPublicBranchRegistration || state.authMode === 'branch'
+    );
   }
 }
 
 function populateOutletSelects(preferredCode) {
   const outletSelect = document.getElementById('outletSelect');
+  const demoOutletSelect = document.getElementById('demoOutletSelect');
+  const switchOutletSelect = document.getElementById('customerSwitchOutletSelect');
   const prevLogin = preferredCode || outletSelect.value;
+  const prevDemo = preferredCode || demoOutletSelect.value;
+  const prevSwitch =
+    (state.outlet && state.outlet.code) ||
+    preferredCode ||
+    (switchOutletSelect ? switchOutletSelect.value : '');
 
   outletSelect.replaceChildren();
-  state.outlets.forEach((o) => {
-    const opt = createEl('option', '', o.label);
-    opt.value = o.code;
-    outletSelect.appendChild(opt);
-  });
+  const autoOpt = createEl('option', '', '—');
+  autoOpt.value = '';
+  outletSelect.appendChild(autoOpt);
 
-  if (state.allowPublicBranchRegistration) {
-    const addOpt = createEl('option', '', t('registerNewBranchOption'));
-    addOpt.value = '__NEW_BRANCH__';
-    outletSelect.appendChild(addOpt);
-  }
+  demoOutletSelect.replaceChildren();
+  if (switchOutletSelect) switchOutletSelect.replaceChildren();
+
+  state.outlets.forEach((o) => {
+    const opt1 = createEl('option', '', o.label);
+    opt1.value = o.code;
+    outletSelect.appendChild(opt1);
+
+    const opt2 = createEl('option', '', o.label);
+    opt2.value = o.code;
+    demoOutletSelect.appendChild(opt2);
+
+    if (switchOutletSelect) {
+      const opt3 = createEl('option', '', o.label);
+      opt3.value = o.code;
+      switchOutletSelect.appendChild(opt3);
+    }
+  });
 
   if (prevLogin && state.outlets.some((o) => o.code === prevLogin)) {
     outletSelect.value = prevLogin;
   }
-  syncPresetEmail();
+  if (prevDemo && state.outlets.some((o) => o.code === prevDemo)) {
+    demoOutletSelect.value = prevDemo;
+  }
+  if (switchOutletSelect && prevSwitch && state.outlets.some((o) => o.code === prevSwitch)) {
+    switchOutletSelect.value = prevSwitch;
+  }
 }
 
 async function fetchAuthConfig() {
@@ -466,8 +810,10 @@ async function fetchAuthConfig() {
     state.allowPublicBranchRegistration = Boolean(
       res.data && res.data.allowPublicBranchRegistration
     );
+    state.demoMode = Boolean(res.data && res.data.demoMode);
   } catch {
     state.allowPublicBranchRegistration = false;
+    state.demoMode = false;
   }
   applyAuthConfig();
 }
@@ -488,13 +834,43 @@ async function fetchLiveOutlets(preferredCode) {
 }
 
 function setAuthMode(mode) {
-  const effectiveMode =
-    mode === 'branch' && state.allowPublicBranchRegistration ? 'branch' : 'signin';
+  let effectiveMode = 'signin';
+  if (mode === 'customer') {
+    effectiveMode = 'customer';
+  } else if (mode === 'branch' && state.allowPublicBranchRegistration) {
+    effectiveMode = 'branch';
+  }
+  state.authMode = effectiveMode;
+  const isBranch = effectiveMode === 'branch';
+
+  const tabsEl = document.getElementById('authModeTabs');
+  if (tabsEl) {
+    tabsEl.classList.toggle('hidden', isBranch);
+  }
   document.querySelectorAll('.auth-tab').forEach((tBtn) => {
     tBtn.classList.toggle('active', tBtn.getAttribute('data-auth-mode') === effectiveMode);
   });
   document.getElementById('signInPane').classList.toggle('hidden', effectiveMode !== 'signin');
-  document.getElementById('branchPane').classList.toggle('hidden', effectiveMode !== 'branch');
+  document.getElementById('customerPane').classList.toggle('hidden', effectiveMode !== 'customer');
+  document.getElementById('branchPane').classList.toggle('hidden', !isBranch);
+
+  const banner = document.getElementById('registerOutletBanner');
+  if (banner) {
+    banner.classList.toggle('hidden', !state.allowPublicBranchRegistration || isBranch);
+  }
+}
+
+function applyRoleNavigation() {
+  if (!state.user) return;
+  const allowedTabs = ROLE_NAV_ACCESS[state.user.role] || ['menu'];
+  document.querySelectorAll('.nav-item[data-nav]').forEach((btn) => {
+    const navKey = btn.getAttribute('data-nav');
+    btn.classList.toggle('hidden', !allowedTabs.includes(navKey));
+  });
+  document.querySelectorAll('.nav-item[data-tab]').forEach((btn) => {
+    const label = btn.querySelector('.nav-label');
+    if (label) btn.setAttribute('title', label.textContent || '');
+  });
 }
 
 function applyTranslations() {
@@ -507,10 +883,14 @@ function applyTranslations() {
   });
   const searchInput = document.getElementById('globalSearchInput');
   if (searchInput) searchInput.placeholder = t('searchPlaceholder');
-  document.querySelectorAll('option[value="__NEW_BRANCH__"]').forEach((opt) => {
-    opt.textContent = t('registerNewBranchOption');
-  });
+  applyOutletPickerVisibility();
+  applySidebarState();
+  applySoundState();
   applyTheme();
+  if (state.user) {
+    document.getElementById('userRole').textContent = friendlyRole(state.user.role);
+    applyRoleNavigation();
+  }
   updateHeaderTitle();
 }
 
@@ -525,20 +905,14 @@ async function apiFetch(path, options = {}) {
   const res = await fetch(path, { ...options, headers });
   const body = await res.json();
   if (!res.ok) {
-    const errMsg = (body && body.error && body.error.message) || `HTTP ${res.status}`;
+    const errMsg = (body && body.error && body.error.message) || t('errorLoadFailed');
     const errCode = (body && body.error && body.error.code) || 'ERROR';
-    const err = new Error(`[${errCode}] ${errMsg}`);
+    const err = new Error(errMsg);
     err.status = res.status;
+    err.code = errCode;
     throw err;
   }
   return body;
-}
-
-function syncPresetEmail() {
-  const code = document.getElementById('outletSelect').value.toLowerCase();
-  if (!code || code === '__new_branch__') return;
-  document.getElementById('emailInput').value =
-    `${state.selectedRolePreset}@${code}.cloudkitchenx.local`;
 }
 
 function updateOrderPreview() {
@@ -592,177 +966,377 @@ function renderCategoryChips() {
 }
 
 async function loadMenu() {
-  const dietary = document.getElementById('dietaryFilter').value;
-  const params = new URLSearchParams({ limit: '50' });
-  if (dietary) params.set('dietaryType', dietary);
-  if (state.selectedCategoryId) params.set('categoryId', state.selectedCategoryId);
-  if (state.searchQuery) params.set('search', state.searchQuery);
-
-  const [catRes, itemRes] = await Promise.all([
-    apiFetch('/api/v1/categories?limit=50'),
-    apiFetch(`/api/v1/menu-items?${params.toString()}`),
-  ]);
-
-  state.categories = catRes.data;
-  state.menuItems = itemRes.data;
-  renderCategoryChips();
-
-  document.getElementById('kpiCategoriesVal').textContent = String(catRes.meta.total);
-  document.getElementById('kpiMenuItemsVal').textContent = String(itemRes.meta.total);
-  document.getElementById('badgeMenu').textContent = String(itemRes.meta.total);
-
   const listEl = document.getElementById('menuItemsList');
-  listEl.replaceChildren();
+  renderLoadingBox(listEl);
 
-  const orderSelect = document.getElementById('orderMenuItemSelect');
-  const prevSelected = orderSelect.value;
-  orderSelect.replaceChildren();
+  try {
+    const dietary = document.getElementById('dietaryFilter').value;
+    const params = new URLSearchParams({ limit: '50' });
+    if (dietary) params.set('dietaryType', dietary);
+    if (state.selectedCategoryId) params.set('categoryId', state.selectedCategoryId);
+    if (state.searchQuery) params.set('search', state.searchQuery);
 
-  if (itemRes.data.length === 0) {
-    renderEmptyBox(listEl, t('emptyState'));
-    updateOrderPreview();
-    return;
-  }
+    const [catRes, itemRes] = await Promise.all([
+      apiFetch('/api/v1/categories?limit=50'),
+      apiFetch(`/api/v1/menu-items?${params.toString()}`),
+    ]);
 
-  const canManageMenu =
-    state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
+    state.categories = catRes.data;
+    state.menuItems = itemRes.data;
+    renderCategoryChips();
 
-  itemRes.data.forEach((item) => {
-    const card = createEl('div', 'entity-card');
+    document.getElementById('kpiMenuItemsVal').textContent = String(itemRes.meta.total);
+    document.getElementById('badgeMenu').textContent = String(itemRes.meta.total);
 
-    const titleRow = createEl('div', 'row-between');
-    titleRow.appendChild(createEl('strong', '', item.name));
-    titleRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(item.pricePaise)));
-    card.appendChild(titleRow);
+    listEl.replaceChildren();
 
-    card.appendChild(createEl('div', 'meta-line', item.description || ''));
+    const orderSelect = document.getElementById('orderMenuItemSelect');
+    const prevSelected = orderSelect.value;
+    orderSelect.replaceChildren();
 
-    const badgesRow = createEl('div', 'row-between');
-    badgesRow.appendChild(createEl('span', 'tag tag-info', item.dietaryLabel));
-    badgesRow.appendChild(
-      createEl(
-        'span',
-        `tag ${item.isAvailable ? 'tag-ok' : 'tag-danger'}`,
-        item.isAvailable ? t('available') : t('unavailable')
-      )
-    );
-    card.appendChild(badgesRow);
-
-    const footerRow = createEl('div', 'row-between');
-    footerRow.appendChild(createEl('span', 'mono', `${item.sku} · ${item.prepTimeMins}m`));
-
-    if (canManageMenu) {
-      const toggleBtn = createEl('button', 'btn btn-secondary btn-sm', t('toggleAvailability'));
-      toggleBtn.type = 'button';
-      toggleBtn.addEventListener('click', async () => {
-        try {
-          const updated = await apiFetch(`/api/v1/menu-items/${item.id}`, {
-            method: 'PATCH',
-            body: JSON.stringify({ isAvailable: !item.isAvailable }),
-          });
-          showToast(updated.message);
-          await loadMenu();
-        } catch (err) {
-          showToast(err.message, true);
-        }
-      });
-      footerRow.appendChild(toggleBtn);
-    }
-
-    card.appendChild(footerRow);
-    listEl.appendChild(card);
-
-    if (item.isAvailable) {
-      const opt = createEl('option', '', `${item.name} — ${formatRupees(item.pricePaise)}`);
-      opt.value = item.id;
+    const availableItems = itemRes.data.filter((item) => item.isAvailable);
+    if (availableItems.length === 0) {
+      const opt = createEl('option', '', t('noDishesAvailable'));
+      opt.value = '';
       orderSelect.appendChild(opt);
+    } else {
+      availableItems.forEach((item) => {
+        const opt = createEl('option', '', `${item.name} — ${formatRupees(item.pricePaise)}`);
+        opt.value = item.id;
+        orderSelect.appendChild(opt);
+      });
     }
-  });
+    if (prevSelected && availableItems.some((i) => i.id === prevSelected)) {
+      orderSelect.value = prevSelected;
+    }
+    updateOrderPreview();
 
-  if (prevSelected) orderSelect.value = prevSelected;
-  updateOrderPreview();
+    if (itemRes.data.length === 0) {
+      renderEmptyBox(listEl, t('emptyMenu'));
+      return;
+    }
+
+    const canManageMenu =
+      state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
+    const canPlaceOrders =
+      state.user && ['OUTLET_ADMIN', 'CASHIER', 'CUSTOMER'].includes(state.user.role);
+
+    itemRes.data.forEach((item) => {
+      const card = createEl('div', `entity-card menu-card${item.isAvailable ? '' : ' is-sold-out'}`);
+
+      const media = createEl('div', 'menu-card-media');
+      const img = document.createElement('img');
+      img.className = 'menu-card-img';
+      img.loading = 'lazy';
+      img.alt = item.name;
+      img.src = item.imageUrl || DISH_PLACEHOLDER_IMG;
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied === '1') return;
+        img.dataset.fallbackApplied = '1';
+        img.src = DISH_PLACEHOLDER_IMG;
+      });
+      media.appendChild(img);
+      card.appendChild(media);
+
+      const body = createEl('div', 'menu-card-body');
+
+      const titleRow = createEl('div', 'row-between');
+      titleRow.appendChild(createEl('strong', 'menu-card-title', item.name));
+      titleRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(item.pricePaise)));
+      body.appendChild(titleRow);
+
+      if (item.description) {
+        body.appendChild(createEl('div', 'meta-line', item.description));
+      }
+
+      const badgesRow = createEl('div', 'row-between');
+      badgesRow.appendChild(buildStatusBadge(dietaryVariant(item.dietaryType), item.dietaryLabel));
+      badgesRow.appendChild(
+        buildStatusBadge(
+          item.isAvailable ? 'ok' : 'danger',
+          item.isAvailable ? t('available') : t('unavailable')
+        )
+      );
+      body.appendChild(badgesRow);
+
+      const footerRow = createEl('div', 'row-between menu-card-footer');
+      footerRow.appendChild(createEl('span', 'mono', `${item.sku} · ${item.prepTimeMins}m`));
+
+      const actionsWrap = createEl('div', 'head-actions');
+      if (canPlaceOrders && item.isAvailable) {
+        const orderBtn = createEl('button', 'btn btn-primary btn-sm', t('orderNowBtn'));
+        orderBtn.type = 'button';
+        orderBtn.addEventListener('click', () => {
+          const sel = document.getElementById('orderMenuItemSelect');
+          if (sel) {
+            sel.value = item.id;
+            updateOrderPreview();
+          }
+          switchTab('new-order');
+        });
+        actionsWrap.appendChild(orderBtn);
+      }
+
+      if (canManageMenu) {
+        const toggleBtn = createEl('button', 'btn btn-secondary btn-sm', t('toggleAvailability'));
+        toggleBtn.type = 'button';
+        toggleBtn.addEventListener('click', async () => {
+          try {
+            const updated = await apiFetch(`/api/v1/menu-items/${item.id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ isAvailable: !item.isAvailable }),
+            });
+            showToast(updated.message);
+            await loadMenu();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+        actionsWrap.appendChild(toggleBtn);
+      }
+
+      footerRow.appendChild(actionsWrap);
+      body.appendChild(footerRow);
+      card.appendChild(body);
+      listEl.appendChild(card);
+    });
+  } catch (err) {
+    renderErrorBox(listEl, err.message, loadMenu);
+  }
 }
 
-async function loadOrders() {
-  const statusFilter = document.getElementById('orderStatusFilter').value;
-  const params = new URLSearchParams({ limit: '25' });
-  if (statusFilter) params.set('status', statusFilter);
-  if (state.searchQuery) params.set('search', state.searchQuery);
+function buildCompactOrderCard(order, allowActions) {
+  const card = createEl(
+    'div',
+    `entity-card${state.highlightedOrderIds.has(order.id) ? ' order-card-new' : ''}`
+  );
+  card.setAttribute('data-order-id', order.id);
 
-  const res = await apiFetch(`/api/v1/orders?${params.toString()}`);
-  document.getElementById('kpiOrdersVal').textContent = String(res.meta.total);
-  document.getElementById('badgeOrders').textContent = String(res.meta.total);
+  const topRow = createEl('div', 'row-between');
+  const titleGroup = createEl('div');
+  titleGroup.appendChild(createEl('strong', 'mono', order.orderNumber));
+  titleGroup.appendChild(
+    createEl('span', 'meta-line', ` · ${order.customerName} · ${friendlyChannel(order.channel)}`)
+  );
+  topRow.appendChild(titleGroup);
+  topRow.appendChild(buildStatusBadge(orderStatusVariant(order.status), order.statusLabel));
+  card.appendChild(topRow);
 
-  const listEl = document.getElementById('ordersList');
-  listEl.replaceChildren();
+  const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
+  const bottomRow = createEl('div', 'row-between');
+  bottomRow.appendChild(createEl('span', 'meta-line', itemsText));
+  bottomRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(order.totalPaise)));
+  card.appendChild(bottomRow);
 
-  if (res.data.length === 0) {
-    renderEmptyBox(listEl, t('emptyState'));
-    return;
+  if (order.notes) {
+    card.appendChild(createEl('div', 'ticket-note', order.notes));
   }
 
+  if (allowActions && NEXT_STEP_CONFIG[order.status]) {
+    const step = NEXT_STEP_CONFIG[order.status];
+    const actions = createEl('div', 'head-actions');
+    const nextBtn = createEl('button', 'btn btn-primary btn-sm', t(step.labelKey));
+    nextBtn.type = 'button';
+    nextBtn.addEventListener('click', () => void transitionOrder(order.id, step.next));
+    actions.appendChild(nextBtn);
+    card.appendChild(actions);
+  }
+
+  return card;
+}
+
+function buildKitchenTicket(order, canUpdateStatus) {
+  const card = createEl(
+    'div',
+    `ticket-card${state.highlightedOrderIds.has(order.id) ? ' order-card-new' : ''}`
+  );
+  card.setAttribute('data-order-id', order.id);
+
+  const header = createEl('div', 'row-between');
+  header.appendChild(createEl('strong', 'mono', order.orderNumber));
+  header.appendChild(createEl('span', 'tag tag-info', friendlyChannel(order.channel)));
+  card.appendChild(header);
+
+  card.appendChild(createEl('div', 'meta-line', order.customerName));
+
+  const itemsBox = createEl('div', 'ticket-items');
+  order.items.forEach((item) => {
+    itemsBox.appendChild(createEl('div', '', `${item.quantity}× ${item.name}`));
+  });
+  card.appendChild(itemsBox);
+
+  if (order.notes) {
+    card.appendChild(createEl('div', 'ticket-note', order.notes));
+  }
+
+  if (canUpdateStatus && NEXT_STEP_CONFIG[order.status]) {
+    const step = NEXT_STEP_CONFIG[order.status];
+    const actions = createEl('div', 'ticket-actions');
+    const mainBtn = createEl('button', 'btn btn-primary btn-kitchen-action', t(step.labelKey));
+    mainBtn.type = 'button';
+    mainBtn.addEventListener('click', () => void transitionOrder(order.id, step.next));
+    actions.appendChild(mainBtn);
+
+    if (['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status)) {
+      const cancelBtn = createEl('button', 'btn btn-danger-soft btn-sm full-btn', t('cancelOrder'));
+      cancelBtn.type = 'button';
+      cancelBtn.addEventListener('click', () => void transitionOrder(order.id, 'CANCELLED'));
+      actions.appendChild(cancelBtn);
+    }
+    card.appendChild(actions);
+  }
+
+  return card;
+}
+
+function renderOrderViews() {
+  const orders = state.orders;
   const canUpdateStatus =
     state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER', 'KITCHEN_STAFF'].includes(state.user.role);
 
-  res.data.forEach((order) => {
-    const card = createEl('div', 'entity-card');
-    const nextStep = NEXT_ORDER_STEP[order.status];
-    const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
-    const tagClass =
-      order.status === 'COMPLETED'
-        ? 'tag-ok'
-        : order.status === 'CANCELLED'
-          ? 'tag-danger'
-          : 'tag-warn';
+  const byStatus = {
+    PENDING: [],
+    CONFIRMED: [],
+    PREPARING: [],
+    READY: [],
+    HISTORY: [],
+  };
 
-    const topRow = createEl('div', 'row-between');
-    const idGroup = createEl('div');
-    idGroup.appendChild(createEl('strong', 'mono', order.orderNumber));
-    idGroup.appendChild(
-      createEl('span', 'meta-line', ` · ${order.customerName} · ${order.channel}`)
-    );
-    topRow.appendChild(idGroup);
-    topRow.appendChild(createEl('span', `tag ${tagClass}`, order.statusLabel));
-    card.appendChild(topRow);
-
-    const stepIndex = ORDER_STEPS.indexOf(order.status);
-    const stepsEl = createEl('div', 'order-steps');
-    ORDER_STEPS.forEach((_s, idx) => {
-      let cls = 'step-seg';
-      if (order.status === 'CANCELLED') cls = 'step-seg cancel';
-      else if (order.status === 'COMPLETED') cls = 'step-seg complete';
-      else if (idx <= stepIndex) cls = 'step-seg done';
-      stepsEl.appendChild(createEl('span', cls));
-    });
-    card.appendChild(stepsEl);
-
-    const bottomRow = createEl('div', 'row-between');
-    bottomRow.appendChild(createEl('span', 'meta-line', itemsText));
-    bottomRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(order.totalPaise)));
-    card.appendChild(bottomRow);
-
-    if (
-      canUpdateStatus &&
-      (nextStep || ['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status))
-    ) {
-      const actions = createEl('div', 'head-actions');
-      if (nextStep) {
-        const nextBtn = createEl('button', 'btn btn-primary btn-sm', `${t('nextStatus')}: ${nextStep}`);
-        nextBtn.type = 'button';
-        nextBtn.addEventListener('click', () => transitionOrder(order.id, nextStep));
-        actions.appendChild(nextBtn);
-      }
-      if (['PENDING', 'CONFIRMED', 'PREPARING'].includes(order.status)) {
-        const cancelBtn = createEl('button', 'btn btn-danger-soft btn-sm', t('cancelOrder'));
-        cancelBtn.type = 'button';
-        cancelBtn.addEventListener('click', () => transitionOrder(order.id, 'CANCELLED'));
-        actions.appendChild(cancelBtn);
-      }
-      card.appendChild(actions);
+  orders.forEach((order) => {
+    if (order.status in byStatus) {
+      byStatus[order.status].push(order);
+    } else {
+      byStatus.HISTORY.push(order);
     }
-
-    listEl.appendChild(card);
   });
+
+  const activeCount =
+    byStatus.PENDING.length +
+    byStatus.CONFIRMED.length +
+    byStatus.PREPARING.length +
+    byStatus.READY.length;
+
+  document.getElementById('kpiActiveOrdersVal').textContent = String(activeCount);
+  document.getElementById('kpiReadyOrdersVal').textContent = String(byStatus.READY.length);
+  document.getElementById('badgeActiveOrders').textContent = String(activeCount);
+
+  // Kitchen Board columns
+  document.getElementById('kitchenBoardState').replaceChildren();
+  document.getElementById('kitchenBoardColumns').classList.remove('hidden');
+
+  const colDefs = [
+    { key: 'PENDING', bodyId: 'colPending', countId: 'colCountPending' },
+    { key: 'CONFIRMED', bodyId: 'colConfirmed', countId: 'colCountConfirmed' },
+    { key: 'PREPARING', bodyId: 'colPreparing', countId: 'colCountPreparing' },
+    { key: 'READY', bodyId: 'colReady', countId: 'colCountReady' },
+  ];
+
+  colDefs.forEach(({ key, bodyId, countId }) => {
+    const bodyEl = document.getElementById(bodyId);
+    const list = byStatus[key];
+    document.getElementById(countId).textContent = String(list.length);
+    bodyEl.replaceChildren();
+    if (list.length === 0) {
+      renderEmptyBox(bodyEl, t('emptyColumn'));
+    } else {
+      list.forEach((order) => bodyEl.appendChild(buildKitchenTicket(order, canUpdateStatus)));
+    }
+  });
+
+  // Completed / Cancelled history
+  const showHistory = document.getElementById('showHistoryToggle').checked;
+  const historySection = document.getElementById('orderHistorySection');
+  historySection.classList.toggle('hidden', !showHistory);
+  if (showHistory) {
+    const historyEl = document.getElementById('orderHistoryList');
+    historyEl.replaceChildren();
+    if (byStatus.HISTORY.length === 0) {
+      renderEmptyBox(historyEl, t('emptyOrders'));
+    } else {
+      byStatus.HISTORY.forEach((order) =>
+        historyEl.appendChild(buildCompactOrderCard(order, false))
+      );
+    }
+  }
+
+  // Recent Orders (Cashier / New Order panel)
+  const recentFilter = document.getElementById('recentOrderStatusFilter').value;
+  const recentEl = document.getElementById('recentOrdersList');
+  recentEl.replaceChildren();
+  const filteredRecent = recentFilter
+    ? orders.filter((o) => o.status === recentFilter)
+    : orders;
+  if (filteredRecent.length === 0) {
+    renderEmptyBox(recentEl, t('emptyOrders'));
+  } else {
+    filteredRecent
+      .slice(0, 12)
+      .forEach((order) => recentEl.appendChild(buildCompactOrderCard(order, canUpdateStatus)));
+  }
+
+  // Overview snapshot (Manager / Admin)
+  const overviewOrdersEl = document.getElementById('overviewOrdersList');
+  overviewOrdersEl.replaceChildren();
+  const activeOrders = [
+    ...byStatus.PENDING,
+    ...byStatus.CONFIRMED,
+    ...byStatus.PREPARING,
+    ...byStatus.READY,
+  ];
+  if (activeOrders.length === 0) {
+    renderEmptyBox(overviewOrdersEl, t('emptyOrders'));
+  } else {
+    activeOrders
+      .slice(0, 5)
+      .forEach((order) => overviewOrdersEl.appendChild(buildCompactOrderCard(order, canUpdateStatus)));
+  }
+}
+
+async function loadOrders(silent = false) {
+  const boardStateEl = document.getElementById('kitchenBoardState');
+  const recentEl = document.getElementById('recentOrdersList');
+  const overviewOrdersEl = document.getElementById('overviewOrdersList');
+
+  if (!silent) {
+    renderLoadingBox(recentEl);
+    renderLoadingBox(overviewOrdersEl);
+  }
+
+  try {
+    const params = new URLSearchParams({ limit: '50' });
+    if (state.searchQuery) params.set('search', state.searchQuery);
+
+    const res = await apiFetch(`/api/v1/orders?${params.toString()}`);
+    const fetched = res.data || [];
+
+    // Detect brand-new incoming orders after initial load
+    let foundNewOrder = false;
+    if (state.ordersInitialized) {
+      fetched.forEach((order) => {
+        if (!state.knownOrderIds.has(order.id)) {
+          foundNewOrder = true;
+          highlightNewOrder(order.id);
+        }
+      });
+    }
+    fetched.forEach((order) => state.knownOrderIds.add(order.id));
+    state.ordersInitialized = true;
+    state.orders = fetched;
+
+    renderOrderViews();
+
+    if (foundNewOrder && state.user && state.user.role !== 'CUSTOMER') {
+      playNewOrderChime();
+      showToast(t('newOrderArrived'));
+    }
+  } catch (err) {
+    if (!silent) {
+      document.getElementById('kitchenBoardColumns').classList.add('hidden');
+      renderErrorBox(boardStateEl, err.message, () => loadOrders(false));
+      renderErrorBox(recentEl, err.message, () => loadOrders(false));
+      renderErrorBox(overviewOrdersEl, err.message, () => loadOrders(false));
+    }
+  }
 }
 
 async function transitionOrder(orderId, status) {
@@ -771,16 +1345,21 @@ async function transitionOrder(orderId, status) {
       method: 'PATCH',
       body: JSON.stringify({ status }),
     });
-    showToast(`${res.message} (${res.data.orderNumber} → ${res.data.statusLabel})`);
-    await loadOrders();
+    showToast(`${res.data.orderNumber} → ${res.data.statusLabel}`);
+    await loadOrders(true);
   } catch (err) {
     showToast(err.message, true);
   }
 }
 
 async function loadInventory() {
+  if (!state.user || state.user.role === 'CASHIER') return;
+
   const container = document.getElementById('inventoryContainer');
-  container.replaceChildren();
+  const overviewLowEl = document.getElementById('overviewLowStockList');
+  renderLoadingBox(container);
+  renderLoadingBox(overviewLowEl);
+
   const lowOnly = document.getElementById('lowStockFilter').checked;
   const params = new URLSearchParams({ limit: '50' });
   if (lowOnly) params.set('lowStockOnly', 'true');
@@ -788,17 +1367,44 @@ async function loadInventory() {
 
   try {
     const res = await apiFetch(`/api/v1/inventory?${params.toString()}`);
-    const lowCount = res.data.filter((i) => i.isLowStock).length;
-    document.getElementById('kpiLowStockVal').textContent = String(lowCount);
-    document.getElementById('badgeLowStock').textContent = String(lowCount);
+    state.inventory = res.data || [];
+    const lowItems = state.inventory.filter((i) => i.isLowStock);
 
-    if (res.data.length === 0) {
-      renderEmptyBox(container, t('emptyState'));
-      return;
+    document.getElementById('kpiLowStockVal').textContent = String(lowItems.length);
+    document.getElementById('badgeLowStock').textContent = String(lowItems.length);
+
+    const canManage = ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
+
+    // Overview Low Stock card
+    overviewLowEl.replaceChildren();
+    if (lowItems.length === 0) {
+      renderEmptyBox(overviewLowEl, t('allStockHealthy'));
+    } else {
+      lowItems.slice(0, 5).forEach((item) => {
+        const card = createEl('div', 'entity-card');
+        const row = createEl('div', 'row-between');
+        row.appendChild(createEl('strong', '', item.name));
+        row.appendChild(
+          buildStatusBadge('danger', `${t('lowStock')} · ${item.stockQty} ${item.unit}`)
+        );
+        card.appendChild(row);
+        if (canManage) {
+          const restockBtn = createEl('button', 'btn btn-primary btn-sm', `+5 ${item.unit}`);
+          restockBtn.type = 'button';
+          restockBtn.addEventListener('click', () =>
+            void adjustStock(item.id, Number((item.stockQty + 5).toFixed(2)))
+          );
+          card.appendChild(restockBtn);
+        }
+        overviewLowEl.appendChild(card);
+      });
     }
 
-    const canManage =
-      state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
+    container.replaceChildren();
+    if (state.inventory.length === 0) {
+      renderEmptyBox(container, t('emptyStock'));
+      return;
+    }
 
     const table = createEl('table', 'data-table');
     const thead = createEl('thead');
@@ -810,7 +1416,7 @@ async function loadInventory() {
     table.appendChild(thead);
 
     const tbody = createEl('tbody');
-    res.data.forEach((item) => {
+    state.inventory.forEach((item) => {
       const ratio = Math.min(
         100,
         Math.round((item.stockQty / Math.max(item.reorderLevel * 3, 1)) * 100)
@@ -842,9 +1448,8 @@ async function loadInventory() {
 
       const statusTd = createEl('td');
       statusTd.appendChild(
-        createEl(
-          'span',
-          `tag ${item.isLowStock ? 'tag-danger' : 'tag-ok'}`,
+        buildStatusBadge(
+          item.isLowStock ? 'danger' : 'ok',
           item.isLowStock ? t('lowStock') : t('inStock')
         )
       );
@@ -857,13 +1462,13 @@ async function loadInventory() {
         const minusBtn = createEl('button', 'btn btn-secondary btn-sm tabular', '-1');
         minusBtn.type = 'button';
         minusBtn.addEventListener('click', () =>
-          adjustStock(item.id, Math.max(0, Number((item.stockQty - 1).toFixed(2))))
+          void adjustStock(item.id, Math.max(0, Number((item.stockQty - 1).toFixed(2))))
         );
 
         const plusBtn = createEl('button', 'btn btn-primary btn-sm tabular', '+5');
         plusBtn.type = 'button';
         plusBtn.addEventListener('click', () =>
-          adjustStock(item.id, Number((item.stockQty + 5).toFixed(2)))
+          void adjustStock(item.id, Number((item.stockQty + 5).toFixed(2)))
         );
 
         actions.appendChild(minusBtn);
@@ -878,9 +1483,8 @@ async function loadInventory() {
     table.appendChild(tbody);
     container.appendChild(table);
   } catch (err) {
-    document.getElementById('kpiLowStockVal').textContent = '—';
-    document.getElementById('badgeLowStock').textContent = '—';
-    renderEmptyBox(container, err.message);
+    renderErrorBox(container, err.message, loadInventory);
+    renderErrorBox(overviewLowEl, err.message, loadInventory);
   }
 }
 
@@ -898,18 +1502,21 @@ async function adjustStock(itemId, nextQty) {
 }
 
 async function loadStaff() {
+  if (!state.user || state.user.role !== 'OUTLET_ADMIN') return;
+
   const container = document.getElementById('staffContainer');
-  container.replaceChildren();
-  const isAdmin = state.user && state.user.role === 'OUTLET_ADMIN';
-  document.getElementById('toggleAddStaffBtn').classList.toggle('hidden', !isAdmin);
+  renderLoadingBox(container);
+  document.getElementById('toggleAddStaffBtn').classList.remove('hidden');
 
   const params = new URLSearchParams({ limit: '50' });
   if (state.searchQuery) params.set('search', state.searchQuery);
 
   try {
     const res = await apiFetch(`/api/v1/staff?${params.toString()}`);
+    container.replaceChildren();
+
     if (res.data.length === 0) {
-      renderEmptyBox(container, t('emptyState'));
+      renderEmptyBox(container, t('emptyStaff'));
       return;
     }
 
@@ -937,13 +1544,13 @@ async function loadStaff() {
       tr.appendChild(memberTd);
 
       const roleTd = createEl('td');
-      roleTd.appendChild(createEl('span', 'tag tag-info', member.role));
+      roleTd.appendChild(createEl('span', 'tag tag-info', friendlyRole(member.role)));
       tr.appendChild(roleTd);
 
       tr.appendChild(createEl('td', 'mono', String(member.preferredLocale || 'en').toUpperCase()));
 
       const actionTd = createEl('td');
-      if (isAdmin && member.id !== state.user.id) {
+      if (member.id !== state.user.id) {
         const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', t('deleteStaff'));
         delBtn.type = 'button';
         delBtn.addEventListener('click', async () => {
@@ -966,35 +1573,79 @@ async function loadStaff() {
     table.appendChild(tbody);
     container.appendChild(table);
   } catch (err) {
-    renderEmptyBox(container, err.message);
+    renderErrorBox(container, err.message, loadStaff);
   }
+}
+
+function stopOrderPolling() {
+  if (state.pollTimer) {
+    clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
+}
+
+function startOrderPolling() {
+  stopOrderPolling();
+  state.pollTimer = setInterval(() => {
+    if (state.token) {
+      void loadOrders(true);
+    }
+  }, 12000);
 }
 
 async function refreshDashboard() {
   if (!state.token) return;
-  document.getElementById('sidebarOutletCode').textContent = state.outlet.code;
+  document.getElementById('sidebarOutletCitySmall').textContent = state.outlet.city;
   document.getElementById('sidebarOutletName').textContent = state.outlet.name;
   document.getElementById('sidebarOutletCity').textContent =
     `${state.outlet.city}, ${state.outlet.state}`;
   document.getElementById('userAvatar').textContent = initialsOf(state.user.name);
   document.getElementById('userName').textContent = state.user.name;
-  document.getElementById('userRole').textContent = state.user.role;
+  document.getElementById('userRole').textContent = friendlyRole(state.user.role);
+
+  applyRoleNavigation();
   updateHeaderTitle();
 
-  const canManageMenu =
-    state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
+  const isCustomer = state.user.role === 'CUSTOMER';
+  const canManageMenu = ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
   document.getElementById('toggleAddItemBtn').classList.toggle('hidden', !canManageMenu);
+  document.getElementById('orderChannelField').classList.toggle('hidden', isCustomer);
+  document.getElementById('soundToggleBtn').classList.toggle('hidden', isCustomer);
+  const switchWrap = document.getElementById('customerSwitchOutletWrap');
+  const switchSel = document.getElementById('customerSwitchOutletSelect');
+  if (switchWrap) {
+    switchWrap.classList.toggle('hidden', !isCustomer);
+  }
+  if (isCustomer && switchSel && state.outlet) {
+    switchSel.value = state.outlet.code;
+  }
+  const recentHeading = document.getElementById('recentOrdersHeading');
+  if (recentHeading) {
+    recentHeading.textContent = isCustomer ? t('myOrdersTitle') : t('recentOrdersTitle');
+  }
+  if (isCustomer) {
+    const custInput = document.getElementById('orderCustomerInput');
+    if (custInput && !custInput.value.trim()) {
+      custInput.value = state.user.name;
+    }
+  }
 
-  await Promise.all([loadMenu(), loadOrders(), loadInventory(), loadStaff()]);
+  const tasks = [loadMenu(), loadOrders(false)];
+  if (!['CASHIER', 'CUSTOMER'].includes(state.user.role)) tasks.push(loadInventory());
+  if (state.user.role === 'OUTLET_ADMIN') tasks.push(loadStaff());
+  await Promise.all(tasks);
 }
 
 function switchTab(tabName) {
-  state.activeTab = tabName;
-  document.querySelectorAll('.nav-item').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+  const allowedTabs = (state.user && ROLE_NAV_ACCESS[state.user.role]) || ['menu'];
+  const target = allowedTabs.includes(tabName) ? tabName : allowedTabs[0];
+  state.activeTab = target;
+
+  document.querySelectorAll('.nav-item[data-tab]').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-tab') === target);
   });
   document.querySelectorAll('.tab-panel').forEach((panel) => {
-    panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+    panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
   });
   updateHeaderTitle();
 }
@@ -1004,30 +1655,165 @@ function setLoggedIn(loggedIn) {
   document.getElementById('appView').classList.toggle('hidden', !loggedIn);
 }
 
+async function completeSignIn(authData, welcomeMessage) {
+  state.token = authData.accessToken;
+  state.user = authData.user;
+  state.outlet = authData.outlet;
+  state.selectedCategoryId = '';
+  state.searchQuery = '';
+  state.knownOrderIds = new Set();
+  state.ordersInitialized = false;
+  state.highlightedOrderIds = new Set();
+  document.getElementById('globalSearchInput').value = '';
+
+  const defaultHome = ROLE_DEFAULT_HOME[state.user.role] || 'overview';
+  setLoggedIn(true);
+  switchTab(defaultHome);
+  showToast(welcomeMessage);
+  await refreshDashboard();
+  startOrderPolling();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const outletSelect = document.getElementById('outletSelect');
-  const preselectedOutlet = new URLSearchParams(window.location.search).get('outlet');
+  const demoOutletSelect = document.getElementById('demoOutletSelect');
+  const queryParams = new URLSearchParams(window.location.search);
+  const preselectedOutlet = queryParams.get('outlet');
+  const requestedMode = queryParams.get('mode');
+  if (preselectedOutlet) {
+    state.outletPickerOpen = true;
+  }
 
   void (async () => {
     await fetchAuthConfig();
     await fetchLiveOutlets(preselectedOutlet);
+    if (requestedMode === 'register-outlet' && state.allowPublicBranchRegistration) {
+      setAuthMode('branch');
+    } else if (requestedMode === 'signup') {
+      setAuthMode('customer');
+    }
   })();
 
-  outletSelect.addEventListener('change', () => {
-    if (outletSelect.value === '__NEW_BRANCH__') {
-      outletSelect.value = state.outlets[0] ? state.outlets[0].code : '';
-      if (state.allowPublicBranchRegistration) {
-        setAuthMode('branch');
-      }
-      return;
+  document.getElementById('openBranchRegisterBtn').addEventListener('click', () => {
+    setAuthMode('branch');
+  });
+  document.getElementById('backToSignInBtn').addEventListener('click', () => {
+    setAuthMode('signin');
+  });
+
+  document.getElementById('toggleOutletPickerBtn').addEventListener('click', () => {
+    state.outletPickerOpen = !state.outletPickerOpen;
+    if (!state.outletPickerOpen) {
+      outletSelect.value = '';
     }
-    syncPresetEmail();
+    applyOutletPickerVisibility();
   });
 
   document.querySelectorAll('.auth-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       setAuthMode(tab.getAttribute('data-auth-mode') || 'signin');
     });
+  });
+
+  // One-tap demo role buttons (visible ONLY when DEMO_MODE=true)
+  document.querySelectorAll('.demo-role-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const rolePrefix = btn.getAttribute('data-demo-role') || 'cashier';
+      const outletCode = demoOutletSelect.value || 'CKX-AMD-01';
+      const email = `${rolePrefix}@${outletCode.toLowerCase()}.cloudkitchenx.local`;
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/v1/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            outletCode,
+            email,
+            password: 'CloudKitchen@123',
+          }),
+        });
+        await completeSignIn(res.data, res.message);
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('signInSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('signingInBtn');
+
+    try {
+      const chosenOutlet = state.outletPickerOpen ? outletSelect.value : '';
+      const payload = {
+        email: document.getElementById('emailInput').value.trim(),
+        password: document.getElementById('passwordInput').value,
+        ...(chosenOutlet ? { outletCode: chosenOutlet } : {}),
+      };
+      const res = await apiFetch('/api/v1/auth/login', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      await completeSignIn(res.data, res.message);
+    } catch (err) {
+      if (err.code === 'OUTLET_REQUIRED') {
+        state.outletPickerOpen = true;
+        applyOutletPickerVisibility();
+        outletSelect.focus();
+      }
+      showToast(err.message, true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = t('signInBtn');
+    }
+  });
+
+  document.getElementById('customerSignUpForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('customerSignUpBtn');
+    submitBtn.disabled = true;
+    try {
+      const res = await apiFetch('/api/v1/auth/customer-signup', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: document.getElementById('customerNameInput').value.trim(),
+          email: document.getElementById('customerEmailInput').value.trim(),
+          password: document.getElementById('customerPasswordInput').value,
+          preferredLocale: document.getElementById('customerLocaleSelect').value,
+        }),
+      });
+      e.target.reset();
+      state.locale = res.data.user.preferredLocale || state.locale;
+      applyTranslations();
+      await completeSignIn(res.data, res.message);
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('customerSwitchOutletSelect').addEventListener('change', async (e) => {
+    if (!state.token || !state.user || state.user.role !== 'CUSTOMER') return;
+    const outletCode = e.target.value;
+    if (!outletCode || (state.outlet && state.outlet.code === outletCode)) return;
+    try {
+      const res = await apiFetch('/api/v1/auth/switch-outlet', {
+        method: 'POST',
+        body: JSON.stringify({ outletCode }),
+      });
+      state.token = res.data.accessToken;
+      state.outlet = res.data.outlet;
+      state.selectedCategoryId = '';
+      showToast(`${state.outlet.name} (${state.outlet.city})`);
+      await refreshDashboard();
+    } catch (err) {
+      if (state.outlet) e.target.value = state.outlet.code;
+      showToast(err.message, true);
+    }
   });
 
   document.getElementById('registerBranchForm').addEventListener('submit', async (e) => {
@@ -1048,44 +1834,38 @@ document.addEventListener('DOMContentLoaded', () => {
           adminPassword: document.getElementById('branchAdminPasswordInput').value,
         }),
       });
-      state.token = res.data.accessToken;
-      state.user = res.data.user;
-      state.outlet = res.data.outlet;
-      state.selectedCategoryId = '';
-      state.searchQuery = '';
-      document.getElementById('globalSearchInput').value = '';
       e.target.reset();
       await fetchLiveOutlets(res.data.outlet.code);
-      setLoggedIn(true);
-      switchTab('orders');
-      showToast(res.message);
-      await refreshDashboard();
+      await completeSignIn(res.data, res.message);
     } catch (err) {
       showToast(err.message, true);
     }
   });
 
-  const roleSelect = document.getElementById('roleSelect');
-  if (roleSelect) {
-    roleSelect.addEventListener('change', () => {
-      state.selectedRolePreset = roleSelect.value || 'admin';
-      syncPresetEmail();
-    });
-  }
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    stopOrderPolling();
+    state.token = null;
+    state.user = null;
+    state.outlet = null;
+    state.knownOrderIds = new Set();
+    state.ordersInitialized = false;
+    setLoggedIn(false);
+  });
 
-  applyAuthConfig();
-  populateOutletSelects(preselectedOutlet);
-  applySidebarState();
-  applyTranslations();
+  document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+    state.sidebarCollapsed = !state.sidebarCollapsed;
+    localStorage.setItem('ckx-sidebar-collapsed', String(state.sidebarCollapsed));
+    applySidebarState();
+  });
 
-  const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
-  if (sidebarToggleBtn) {
-    sidebarToggleBtn.addEventListener('click', () => {
-      state.sidebarCollapsed = !state.sidebarCollapsed;
-      localStorage.setItem('ckx-sidebar-collapsed', String(state.sidebarCollapsed));
-      applySidebarState();
-    });
-  }
+  document.getElementById('soundToggleBtn').addEventListener('click', () => {
+    state.soundMuted = !state.soundMuted;
+    localStorage.setItem('ckx-sound-muted', String(state.soundMuted));
+    applySoundState();
+    if (!state.soundMuted) {
+      playNewOrderChime();
+    }
+  });
 
   document.querySelectorAll('[data-lang-select]').forEach((sel) => {
     sel.addEventListener('change', async () => {
@@ -1114,103 +1894,76 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 250);
   });
 
-  document.getElementById('healthCheckBtn').addEventListener('click', async () => {
-    try {
-      const res = await apiFetch('/api/v1/health?checkDb=true');
-      document.getElementById('healthText').textContent = res.data.database.message;
-      showToast(`${res.message} — ${res.data.database.message}`);
-    } catch (err) {
-      showToast(err.message, true);
-    }
+  document.querySelectorAll('.nav-item[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab') || 'overview'));
   });
 
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      const res = await apiFetch('/api/v1/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({
-          outletCode: outletSelect.value,
-          email: document.getElementById('emailInput').value,
-          password: document.getElementById('passwordInput').value,
-        }),
-      });
-      state.token = res.data.accessToken;
-      state.user = res.data.user;
-      state.outlet = res.data.outlet;
-      state.selectedCategoryId = '';
-      state.searchQuery = '';
-      document.getElementById('globalSearchInput').value = '';
-      setLoggedIn(true);
-      switchTab('orders');
-      showToast(res.message);
-      await refreshDashboard();
-    } catch (err) {
-      showToast(err.message, true);
-    }
+  document.getElementById('goKitchenBoardBtn').addEventListener('click', () => {
+    switchTab('kitchen-board');
+  });
+  document.getElementById('goStockBtn').addEventListener('click', () => {
+    switchTab('inventory');
   });
 
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    state.token = null;
-    state.user = null;
-    state.outlet = null;
-    document.getElementById('isolationResult').classList.add('hidden');
-    setLoggedIn(false);
-  });
-
-  document.querySelectorAll('.nav-item').forEach((btn) => {
-    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab') || 'orders'));
-  });
-
-  document.getElementById('refreshAllBtn').addEventListener('click', () => refreshDashboard());
-  document.getElementById('dietaryFilter').addEventListener('change', () => loadMenu());
-  document.getElementById('orderStatusFilter').addEventListener('change', () => loadOrders());
-  document.getElementById('lowStockFilter').addEventListener('change', () => loadInventory());
+  document.getElementById('refreshAllBtn').addEventListener('click', () => void refreshDashboard());
+  document.getElementById('dietaryFilter').addEventListener('change', () => void loadMenu());
+  document.getElementById('recentOrderStatusFilter').addEventListener('change', () => renderOrderViews());
+  document.getElementById('showHistoryToggle').addEventListener('change', () => renderOrderViews());
+  document.getElementById('lowStockFilter').addEventListener('change', () => void loadInventory());
   document.getElementById('orderMenuItemSelect').addEventListener('change', updateOrderPreview);
   document.getElementById('orderQtyInput').addEventListener('input', updateOrderPreview);
 
-  document.getElementById('testIsolationBtn').addEventListener('click', async () => {
-    try {
-      await apiFetch('/api/v1/outlet/me', {
-        headers: { 'X-Outlet-Id': '000000000000000000000000' },
-      });
-    } catch (err) {
-      document.getElementById('isolationResultText').textContent =
-        `X-Outlet-Id: 000000000000000000000000  →  ${err.message}`;
-      document.getElementById('isolationResult').classList.remove('hidden');
-    }
+  document.getElementById('qtyMinusBtn').addEventListener('click', () => {
+    const input = document.getElementById('orderQtyInput');
+    input.value = String(Math.max(1, Number(input.value || 1) - 1));
+    updateOrderPreview();
   });
-
-  document.getElementById('closeIsolationBtn').addEventListener('click', () => {
-    document.getElementById('isolationResult').classList.add('hidden');
+  document.getElementById('qtyPlusBtn').addEventListener('click', () => {
+    const input = document.getElementById('orderQtyInput');
+    input.value = String(Math.min(50, Number(input.value || 1) + 1));
+    updateOrderPreview();
   });
 
   document.getElementById('createOrderForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const menuItemId = document.getElementById('orderMenuItemSelect').value;
+    if (!menuItemId) {
+      showToast(t('noDishesAvailable'), true);
+      return;
+    }
+    const submitBtn = document.getElementById('createOrderSubmitBtn');
+    submitBtn.disabled = true;
     try {
       const notes = document.getElementById('orderNotesInput').value.trim();
       const res = await apiFetch('/api/v1/orders', {
         method: 'POST',
         body: JSON.stringify({
           channel: document.getElementById('orderChannelSelect').value,
-          customerName: document.getElementById('orderCustomerInput').value,
+          customerName: document.getElementById('orderCustomerInput').value.trim(),
           ...(notes ? { notes } : {}),
           items: [
             {
-              menuItemId: document.getElementById('orderMenuItemSelect').value,
+              menuItemId,
               quantity: Number(document.getElementById('orderQtyInput').value),
             },
           ],
         }),
       });
+      highlightNewOrder(res.data.id);
+      if (state.user && state.user.role !== 'CUSTOMER') {
+        playNewOrderChime();
+      }
       showToast(`${res.message} (${res.data.orderNumber})`);
-      document.getElementById('orderCustomerInput').value = '';
+      document.getElementById('orderCustomerInput').value =
+        state.user && state.user.role === 'CUSTOMER' ? state.user.name : '';
       document.getElementById('orderNotesInput').value = '';
       document.getElementById('orderQtyInput').value = '1';
       updateOrderPreview();
-      await loadOrders();
+      await loadOrders(true);
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      submitBtn.disabled = false;
     }
   });
 
@@ -1222,6 +1975,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     try {
       const priceRupees = Number(document.getElementById('newItemPrice').value);
+      const imageUrl = document.getElementById('newItemImageUrl').value.trim();
       const res = await apiFetch('/api/v1/menu-items', {
         method: 'POST',
         body: JSON.stringify({
@@ -1230,6 +1984,7 @@ document.addEventListener('DOMContentLoaded', () => {
           pricePaise: Math.round(priceRupees * 100),
           dietaryType: document.getElementById('newItemDietary').value,
           prepTimeMins: Number(document.getElementById('newItemPrep').value),
+          ...(imageUrl ? { imageUrl } : {}),
           nameI18n: {
             en: document.getElementById('newItemEn').value,
             hi: document.getElementById('newItemHi').value,
@@ -1265,11 +2020,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       showToast(res.message);
       e.target.reset();
-      document.getElementById('newStaffPassword').value = 'CloudKitchen@123';
       document.getElementById('addStaffForm').classList.add('hidden');
       await loadStaff();
     } catch (err) {
       showToast(err.message, true);
     }
   });
+
+  applyAuthConfig();
+  populateOutletSelects(preselectedOutlet);
+  applyTranslations();
 });

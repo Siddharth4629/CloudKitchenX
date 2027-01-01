@@ -25,6 +25,7 @@
   "error.invalidStatusTransition": "ઓર્ડરની સ્થિતિ {{from}} થી {{to}} માં બદલી શકાતી નથી.",
   "error.cannotModifySelf": "તમે તમારા પોતાના ખાતાને નિષ્ક્રિય અથવા કાઢી શકતા નથી.",
   "error.branchRegistrationDisabled": "આ સર્વર પર જાહેર શાખા નોંધણી અક્ષમ છે.",
+  "error.outletRequired": "આ ઇમેઇલ એક કરતાં વધુ કિચનમાં વપરાયેલ છે. સાઇન ઇન કરવા માટે કૃપા કરીને તમારું રેસ્ટોરન્ટ પસંદ કરો.",
 
   "validation.required": "{{field}} જરૂરી છે.",
   "validation.invalidType": "{{field}} નો ડેટા પ્રકાર અમાન્ય છે.",
@@ -35,6 +36,7 @@
   "validation.generic": "{{field}} અમાન્ય છે.",
 
   "auth.loginSuccess": "સફળતાપૂર્વક લોગ ઇન થયું.",
+  "auth.customerRegistered": "ગ્રાહક ખાતું સફળતાપૂર્વક બનાવવામાં આવ્યું.",
   "auth.branchRegistered": "નવી ક્લાઉડ-કિચન શાખા સફળતાપૂર્વક નોંધાઈ ગઈ.",
   "auth.refreshSuccess": "ઍક્સેસ ટોકન સફળતાપૂર્વક રિફ્રેશ થયું.",
   "auth.profileFetched": "પ્રમાણિત વપરાશકર્તા પ્રોફાઇલ પ્રાપ્ત થઈ.",

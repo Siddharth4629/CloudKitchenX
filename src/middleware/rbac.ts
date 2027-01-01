@@ -44,6 +44,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
     'inventory:read',
   ],
   CASHIER: ['outlet:read', 'menu:read', 'orders:read', 'orders:create'],
+  CUSTOMER: ['outlet:read', 'menu:read', 'orders:read', 'orders:create'],
 };
 
 export function hasPermission(role: UserRole, permission: Permission): boolean {

@@ -112,6 +112,11 @@ orderRouter.get(
     const query = req.query as unknown as z.infer<typeof listOrdersQuerySchema>;
     const filter: FilterQuery<OrderDocument> = {};
 
+    // Customers may only view their own orders
+    if (req.auth!.role === 'CUSTOMER') {
+      filter.createdById = new Types.ObjectId(req.auth!.userId);
+    }
+
     if (query.status) {
       filter.status = query.status;
     }
@@ -157,7 +162,7 @@ orderRouter.get(
   requirePermission('orders:read'),
   asyncHandler(async (req, res) => {
     const order = await req.tenant!.orders.findById(String(req.params.id ?? ''));
-    if (!order) {
+    if (!order || (req.auth!.role === 'CUSTOMER' && order.createdById.toString() !== req.auth!.userId)) {
       throw new AppError({
         statusCode: 404,
         code: 'NOT_FOUND',
@@ -235,7 +240,7 @@ orderRouter.post(
     const created = await req.tenant!.orders.create({
       orderNumber: generateOrderNumber(),
       status: 'PENDING',
-      channel: input.channel,
+      channel: req.auth!.role === 'CUSTOMER' ? 'DIRECT' : input.channel,
       customerName: input.customerName,
       customerPhone: input.customerPhone,
       notes: input.notes,

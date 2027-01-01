@@ -35,6 +35,30 @@ const listMenuItemQuerySchema = basePaginationSchema.extend({
   sortBy: z.enum(['createdAt', 'pricePaise', 'prepTimeMins', 'sku']).default('createdAt'),
 });
 
+function isSafeImageUrl(value: string): boolean {
+  if (value.startsWith('/ui/images/')) {
+    return !value.includes('..') && /^\/ui\/images\/[a-zA-Z0-9._-]+$/.test(value);
+  }
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const optionalImageUrlSchema = z
+  .union([z.string().trim().max(500), z.null()])
+  .optional()
+  .transform((val) => {
+    if (val === undefined) return undefined;
+    if (val === null || val === '') return null;
+    return val;
+  })
+  .refine((val) => val === undefined || val === null || isSafeImageUrl(val), {
+    message: 'imageUrl must be an http(s) URL or /ui/images/<file> path',
+  });
+
 const createMenuItemSchema = z.object({
   categoryId: objectIdSchema,
   sku: z.string().trim().toUpperCase().min(2).max(64),
@@ -44,6 +68,7 @@ const createMenuItemSchema = z.object({
   dietaryType: z.enum(DIETARY_TYPES).default('VEG'),
   prepTimeMins: z.number().int().min(1).max(240).default(15),
   isAvailable: z.boolean().default(true),
+  imageUrl: optionalImageUrlSchema,
 });
 
 const updateMenuItemSchema = z
@@ -56,6 +81,7 @@ const updateMenuItemSchema = z
     dietaryType: z.enum(DIETARY_TYPES).optional(),
     prepTimeMins: z.number().int().min(1).max(240).optional(),
     isAvailable: z.boolean().optional(),
+    imageUrl: optionalImageUrlSchema,
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: 'At least one field must be provided',
@@ -77,6 +103,7 @@ function serializeMenuItem(item: MenuItemDocument, locale: SupportedLocale) {
     dietaryLabel: translate(locale, dietaryKey),
     prepTimeMins: item.prepTimeMins,
     isAvailable: item.isAvailable,
+    imageUrl: item.imageUrl ?? null,
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
   };

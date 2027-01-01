@@ -1,11 +1,17 @@
 import { Schema } from 'mongoose';
 import { SUPPORTED_LOCALES } from '../i18n/types';
 
-export const USER_ROLES = [
+export const STAFF_ROLES = [
   'OUTLET_ADMIN',
   'KITCHEN_MANAGER',
   'KITCHEN_STAFF',
   'CASHIER',
+] as const;
+export type StaffRole = (typeof STAFF_ROLES)[number];
+
+export const USER_ROLES = [
+  ...STAFF_ROLES,
+  'CUSTOMER',
 ] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 

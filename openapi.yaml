@@ -292,6 +292,10 @@ components:
           example: 15
         isAvailable:
           type: boolean
+        imageUrl:
+          type: string
+          nullable: true
+          example: /ui/images/dish-bowl.svg
         createdAt:
           type: string
           format: date-time
@@ -488,13 +492,13 @@ paths:
             schema:
               type: object
               required:
-                - outletCode
                 - email
                 - password
               properties:
                 outletCode:
                   type: string
                   example: CKX-AMD-01
+                  description: Optional unless the same email exists in multiple outlets.
                 email:
                   type: string
                   format: email
@@ -519,7 +523,95 @@ paths:
       parameters: *a3
       responses:
         "200":
-          description: Safe auth feature flags (e.g. allowPublicBranchRegistration)
+          description: Safe auth feature flags (allowPublicBranchRegistration, demoMode)
+  /api/v1/auth/customer-signup:
+    post:
+      tags:
+        - Auth
+      summary: Create a least-privilege customer account (no restaurant selection
+        required)
+      parameters: *a3
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              additionalProperties: false
+              properties:
+                outletCode:
+                  type: string
+                  example: CKX-AMD-01
+                  description: Optional initial restaurant to browse; defaults to first active
+                    outlet.
+                name:
+                  type: string
+                  example: Aarav Patel
+                email:
+                  type: string
+                  format: email
+                  example: aarav@example.com
+                password:
+                  type: string
+                  minLength: 8
+                  example: Customer@123
+                preferredLocale:
+                  type: string
+                  enum:
+                    - en
+                    - hi
+                    - gu
+                  default: en
+      responses:
+        "201":
+          description: Customer account created with JWT tokens (role fixed to CUSTOMER)
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+  /api/v1/auth/switch-outlet:
+    post:
+      tags:
+        - Auth
+      summary: Switch active browsing restaurant (CUSTOMER role only; 403 for staff)
+      security: &a4
+        - BearerAuth: []
+      parameters: *a3
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - outletCode
+              properties:
+                outletCode:
+                  type: string
+                  example: CKX-MUM-05
+      responses:
+        "200":
+          description: Updated JWT tokens and selected outlet
+        "400": &a5
+          $ref: "#/components/responses/BadRequestError"
+        "401": &a6
+          $ref: "#/components/responses/UnauthorizedError"
+        "403": &a7
+          $ref: "#/components/responses/ForbiddenError"
+        "404": &a8
+          $ref: "#/components/responses/NotFoundError"
+        "409": &a9
+          $ref: "#/components/responses/ConflictError"
+        "500": &a10
+          $ref: "#/components/responses/InternalError"
   /api/v1/auth/outlets:
     get:
       tags:
@@ -628,8 +720,7 @@ paths:
       tags:
         - Auth
       summary: Get authenticated user profile, effective permissions, and outlet summary
-      security: &a4
-        - BearerAuth: []
+      security: *a4
       parameters: *a3
       responses:
         "200":
@@ -718,18 +809,12 @@ paths:
       responses:
         "200":
           description: Paginated outlet staff list
-        "400": &a5
-          $ref: "#/components/responses/BadRequestError"
-        "401": &a6
-          $ref: "#/components/responses/UnauthorizedError"
-        "403": &a7
-          $ref: "#/components/responses/ForbiddenError"
-        "404": &a8
-          $ref: "#/components/responses/NotFoundError"
-        "409": &a9
-          $ref: "#/components/responses/ConflictError"
-        "500": &a10
-          $ref: "#/components/responses/InternalError"
+        "400": *a5
+        "401": *a6
+        "403": *a7
+        "404": *a8
+        "409": *a9
+        "500": *a10
     post:
       tags:
         - Staff
@@ -1130,6 +1215,11 @@ paths:
                 isAvailable:
                   type: boolean
                   default: true
+                imageUrl:
+                  type: string
+                  nullable: true
+                  example: /ui/images/dish-bowl.svg
+                  description: Optional http(s) URL or /ui/images/<file> path
       responses:
         "201":
           description: Menu item created

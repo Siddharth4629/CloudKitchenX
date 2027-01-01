@@ -7,7 +7,7 @@ import { SUPPORTED_LOCALES } from '../i18n/types';
 import { authenticateMiddleware } from '../middleware/auth';
 import { requirePermission } from '../middleware/rbac';
 import { validateBody, validateQuery } from '../middleware/validate';
-import { USER_ROLES, UserDocument } from '../models';
+import { STAFF_ROLES, USER_ROLES, UserDocument } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
 import {
   basePaginationSchema,
@@ -32,7 +32,7 @@ const createStaffSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(160),
   password: z.string().min(8).max(128),
-  role: z.enum(USER_ROLES),
+  role: z.enum(STAFF_ROLES),
   preferredLocale: z.enum(SUPPORTED_LOCALES).default('en'),
   isActive: z.boolean().default(true),
 });
@@ -40,7 +40,7 @@ const createStaffSchema = z.object({
 const updateStaffSchema = z
   .object({
     name: z.string().trim().min(2).max(120).optional(),
-    role: z.enum(USER_ROLES).optional(),
+    role: z.enum(STAFF_ROLES).optional(),
     preferredLocale: z.enum(SUPPORTED_LOCALES).optional(),
     isActive: z.boolean().optional(),
     password: z.string().min(8).max(128).optional(),
@@ -73,6 +73,8 @@ staffRouter.get(
 
     if (query.role) {
       filter.role = query.role;
+    } else {
+      filter.role = { $in: STAFF_ROLES };
     }
     if (query.isActive !== undefined) {
       filter.isActive = query.isActive;

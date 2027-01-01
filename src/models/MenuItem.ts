@@ -17,6 +17,7 @@ export interface MenuItemDocument extends Document {
   dietaryType: DietaryType;
   prepTimeMins: number;
   isAvailable: boolean;
+  imageUrl?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -41,6 +42,7 @@ const menuItemSchema = new Schema<MenuItemDocument>(
     dietaryType: { type: String, enum: DIETARY_TYPES, default: 'VEG' },
     prepTimeMins: { type: Number, default: 15, min: 1 },
     isAvailable: { type: Boolean, default: true },
+    imageUrl: { type: String, trim: true, maxlength: 500, required: false },
   },
   {
     collection: 'menu_items',

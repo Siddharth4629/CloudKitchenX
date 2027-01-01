@@ -1,21 +1,26 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
-import { isPublicBranchRegistrationEnabled } from '../config/env';
+import { isDemoModeEnabled, isPublicBranchRegistrationEnabled } from '../config/env';
 import { createTenantContext } from '../db/tenantScope';
 import { AppError } from '../errors/AppError';
 import { SUPPORTED_LOCALES } from '../i18n/types';
 import { authenticateMiddleware } from '../middleware/auth';
-import { ROLE_PERMISSIONS } from '../middleware/rbac';
+import { ROLE_PERMISSIONS, requireRoles } from '../middleware/rbac';
 import { validateBody } from '../middleware/validate';
-import { OutletDocument, OutletModel, UserDocument } from '../models';
+import { OutletDocument, OutletModel, UserDocument, UserModel } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../utils/jwt';
 
 export const authRouter = Router();
 
 const loginSchema = z.object({
-  outletCode: z.string().trim().min(2).max(32),
+  outletCode: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : undefined))
+    .refine((v) => v === undefined || (v.length >= 2 && v.length <= 32)),
   email: z.string().trim().email().max(160),
   password: z.string().min(6).max(128),
 });
@@ -41,6 +46,20 @@ const registerBranchSchema = z.object({
 
 const refreshSchema = z.object({
   refreshToken: z.string().trim().min(1),
+});
+
+const customerSignUpSchema = z
+  .object({
+    outletCode: z.string().trim().min(2).max(32).optional(),
+    name: z.string().trim().min(2).max(120),
+    email: z.string().trim().email().max(160),
+    password: z.string().min(8).max(128),
+    preferredLocale: z.enum(SUPPORTED_LOCALES).default('en'),
+  })
+  .strict();
+
+const switchOutletSchema = z.object({
+  outletCode: z.string().trim().min(2).max(32),
 });
 
 function formatUser(user: UserDocument) {
@@ -75,6 +94,7 @@ authRouter.get('/config', (req, res) => {
     message: req.t('common.fetched'),
     data: {
       allowPublicBranchRegistration: isPublicBranchRegistrationEnabled(),
+      demoMode: isDemoModeEnabled(),
     },
     meta: {
       locale: req.locale,
@@ -88,26 +108,57 @@ authRouter.post(
   validateBody(loginSchema),
   asyncHandler(async (req, res) => {
     const { outletCode, email, password } = req.body as z.infer<typeof loginSchema>;
+    const normalizedEmail = email.toLowerCase();
 
-    const outlet = await OutletModel.findOne({ code: outletCode.toUpperCase() }).exec();
-    if (!outlet) {
-      throw new AppError({
-        statusCode: 401,
-        code: 'INVALID_CREDENTIALS',
-        messageKey: 'error.invalidCredentials',
-      });
+    let outlet: OutletDocument | null = null;
+    let user: UserDocument | null = null;
+
+    if (outletCode) {
+      outlet = await OutletModel.findOne({ code: outletCode.toUpperCase() }).exec();
+      if (!outlet) {
+        throw new AppError({
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+          messageKey: 'error.invalidCredentials',
+        });
+      }
+
+      if (!outlet.isActive) {
+        throw new AppError({
+          statusCode: 403,
+          code: 'OUTLET_INACTIVE',
+          messageKey: 'error.outletInactive',
+        });
+      }
+
+      const tenant = createTenantContext(outlet._id);
+      user = await tenant.users.findOne({ email: normalizedEmail });
+    } else {
+      const candidates = await UserModel.find({ email: normalizedEmail }).limit(2).exec();
+      if (candidates.length === 0) {
+        throw new AppError({
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+          messageKey: 'error.invalidCredentials',
+        });
+      }
+      if (candidates.length > 1) {
+        throw new AppError({
+          statusCode: 400,
+          code: 'OUTLET_REQUIRED',
+          messageKey: 'error.outletRequired',
+        });
+      }
+      user = candidates[0]!;
+      outlet = await OutletModel.findById(user.outletId).exec();
+      if (!outlet || !outlet.isActive) {
+        throw new AppError({
+          statusCode: 403,
+          code: 'OUTLET_INACTIVE',
+          messageKey: 'error.outletInactive',
+        });
+      }
     }
-
-    if (!outlet.isActive) {
-      throw new AppError({
-        statusCode: 403,
-        code: 'OUTLET_INACTIVE',
-        messageKey: 'error.outletInactive',
-      });
-    }
-
-    const tenant = createTenantContext(outlet._id);
-    const user = await tenant.users.findOne({ email: email.toLowerCase() });
 
     if (!user) {
       throw new AppError({
@@ -171,6 +222,141 @@ authRouter.get(
       data: outlets.map(formatOutlet),
       meta: {
         total: outlets.length,
+        locale: req.locale,
+        requestId: req.requestId,
+      },
+    });
+  })
+);
+
+authRouter.post(
+  '/customer-signup',
+  validateBody(customerSignUpSchema),
+  asyncHandler(async (req, res) => {
+    const input = req.body as z.infer<typeof customerSignUpSchema>;
+    const normalizedEmail = input.email.toLowerCase();
+
+    const outlet = input.outletCode
+      ? await OutletModel.findOne({ code: input.outletCode.toUpperCase() }).exec()
+      : await OutletModel.findOne({ isActive: true }).sort({ code: 1 }).exec();
+
+    if (!outlet) {
+      throw new AppError({
+        statusCode: 404,
+        code: 'NOT_FOUND',
+        messageKey: 'error.notFound',
+      });
+    }
+
+    if (!outlet.isActive) {
+      throw new AppError({
+        statusCode: 403,
+        code: 'OUTLET_INACTIVE',
+        messageKey: 'error.outletInactive',
+      });
+    }
+
+    const existingCustomer = await UserModel.exists({
+      email: normalizedEmail,
+      role: 'CUSTOMER',
+    }).exec();
+    if (existingCustomer) {
+      throw new AppError({
+        statusCode: 409,
+        code: 'CONFLICT',
+        messageKey: 'error.conflict',
+      });
+    }
+
+    const tenant = createTenantContext(outlet._id);
+    const passwordHash = await bcrypt.hash(input.password, 10);
+
+    const customer = await tenant.users.create({
+      name: input.name,
+      email: normalizedEmail,
+      passwordHash,
+      role: 'CUSTOMER',
+      preferredLocale: input.preferredLocale,
+      isActive: true,
+    });
+
+    const claims = {
+      userId: customer._id.toString(),
+      outletId: outlet._id.toString(),
+      role: customer.role,
+    };
+
+    res.status(201).json({
+      success: true,
+      message: req.t('auth.customerRegistered'),
+      data: {
+        accessToken: signAccessToken(claims),
+        refreshToken: signRefreshToken(claims),
+        user: formatUser(customer),
+        outlet: formatOutlet(outlet),
+      },
+      meta: {
+        locale: req.locale,
+        requestId: req.requestId,
+      },
+    });
+  })
+);
+
+authRouter.post(
+  '/switch-outlet',
+  authenticateMiddleware,
+  requireRoles('CUSTOMER'),
+  validateBody(switchOutletSchema),
+  asyncHandler(async (req, res) => {
+    const { outletCode } = req.body as z.infer<typeof switchOutletSchema>;
+    const outlet = await OutletModel.findOne({ code: outletCode.toUpperCase() }).exec();
+
+    if (!outlet) {
+      throw new AppError({
+        statusCode: 404,
+        code: 'NOT_FOUND',
+        messageKey: 'error.notFound',
+      });
+    }
+
+    if (!outlet.isActive) {
+      throw new AppError({
+        statusCode: 403,
+        code: 'OUTLET_INACTIVE',
+        messageKey: 'error.outletInactive',
+      });
+    }
+
+    const customer = await UserModel.findOne({
+      _id: req.auth!.userId,
+      role: 'CUSTOMER',
+    }).exec();
+
+    if (!customer || !customer.isActive) {
+      throw new AppError({
+        statusCode: 401,
+        code: 'UNAUTHORIZED',
+        messageKey: 'error.unauthorized',
+      });
+    }
+
+    const claims = {
+      userId: customer._id.toString(),
+      outletId: outlet._id.toString(),
+      role: customer.role,
+    };
+
+    res.status(200).json({
+      success: true,
+      message: req.t('common.updated'),
+      data: {
+        accessToken: signAccessToken(claims),
+        refreshToken: signRefreshToken(claims),
+        user: formatUser(customer),
+        outlet: formatOutlet(outlet),
+      },
+      meta: {
         locale: req.locale,
         requestId: req.requestId,
       },
@@ -260,7 +446,9 @@ authRouter.post(
     const tenant = createTenantContext(claims.outletId);
     const [outlet, user] = await Promise.all([
       tenant.getOutlet(),
-      tenant.users.findById(claims.sub),
+      claims.role === 'CUSTOMER'
+        ? UserModel.findOne({ _id: claims.sub, role: 'CUSTOMER' }).exec()
+        : tenant.users.findById(claims.sub),
     ]);
 
     if (!outlet || !outlet.isActive) {
@@ -317,7 +505,9 @@ authRouter.get(
 
     const [outlet, user] = await Promise.all([
       tenant.getOutlet(),
-      tenant.users.findById(auth.userId),
+      auth.role === 'CUSTOMER'
+        ? UserModel.findOne({ _id: auth.userId, role: 'CUSTOMER' }).exec()
+        : tenant.users.findById(auth.userId),
     ]);
 
     if (!outlet || !outlet.isActive) {

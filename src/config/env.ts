@@ -43,6 +43,7 @@ const rawEnvSchema = z.object({
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   DEFAULT_LOCALE: z.enum(['en', 'hi', 'gu']).default('en'),
   ALLOW_PUBLIC_BRANCH_REGISTRATION: z.string().optional(),
+  DEMO_MODE: z.string().optional(),
 });
 
 export interface AppEnv {
@@ -55,6 +56,7 @@ export interface AppEnv {
   JWT_REFRESH_EXPIRES_IN: string;
   DEFAULT_LOCALE: 'en' | 'hi' | 'gu';
   ALLOW_PUBLIC_BRANCH_REGISTRATION: boolean;
+  DEMO_MODE: boolean;
 }
 
 export function parseEnv(raw: NodeJS.ProcessEnv): AppEnv {
@@ -109,11 +111,19 @@ export function parseEnv(raw: NodeJS.ProcessEnv): AppEnv {
       data.ALLOW_PUBLIC_BRANCH_REGISTRATION,
       false
     ),
+    DEMO_MODE: isProd ? false : parseBooleanEnv(data.DEMO_MODE, false),
   };
 }
 
 export function isPublicBranchRegistrationEnabled(): boolean {
   return parseBooleanEnv(process.env.ALLOW_PUBLIC_BRANCH_REGISTRATION, false);
+}
+
+export function isDemoModeEnabled(): boolean {
+  if (process.env.NODE_ENV === 'production') {
+    return false;
+  }
+  return parseBooleanEnv(process.env.DEMO_MODE, false);
 }
 
 let loadedEnv: AppEnv;

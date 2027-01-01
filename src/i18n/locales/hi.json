@@ -25,6 +25,7 @@
   "error.invalidStatusTransition": "ऑर्डर स्थिति को {{from}} से {{to}} में नहीं बदला जा सकता।",
   "error.cannotModifySelf": "आप अपने स्वयं के खाते को निष्क्रिय या हटा नहीं सकते।",
   "error.branchRegistrationDisabled": "इस सर्वर पर सार्वजनिक शाखा पंजीकरण अक्षम है।",
+  "error.outletRequired": "यह ईमेल एक से अधिक किचन में उपयोग किया गया है। साइन इन करने के लिए कृपया अपना रेस्टोरेंट चुनें।",
 
   "validation.required": "{{field}} आवश्यक है।",
   "validation.invalidType": "{{field}} का डेटा प्रकार अमान्य है।",
@@ -35,6 +36,7 @@
   "validation.generic": "{{field}} अमान्य है।",
 
   "auth.loginSuccess": "लॉग इन सफल रहा।",
+  "auth.customerRegistered": "ग्राहक खाता सफलतापूर्वक बनाया गया।",
   "auth.branchRegistered": "नई क्लाउड-किचन शाखा सफलतापूर्वक पंजीकृत हो गई।",
   "auth.refreshSuccess": "एक्सेस टोकन सफलतापूर्वक रीफ्रेश हो गया।",
   "auth.profileFetched": "प्रमाणित उपयोगकर्ता प्रोफ़ाइल प्राप्त हुई।",

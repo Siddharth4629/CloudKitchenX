@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" role="img" aria-label="Spiced Masala Chaas">
+  <defs>
+    <linearGradient id="drinkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#drinkBg)"/>
+  <circle cx="72" cy="52" r="54" fill="#34d399" opacity="0.2"/>
+  <circle cx="332" cy="196" r="64" fill="#10b981" opacity="0.16"/>
+  <!-- Shadow -->
+  <ellipse cx="200" cy="206" rx="64" ry="11" fill="#065f46" opacity="0.18"/>
+  <!-- Straw -->
+  <path d="M222 66 L246 28 L266 28" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass body -->
+  <polygon points="146,66 254,66 238,198 162,198" fill="#ffffff" opacity="0.55" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Buttermilk fill -->
+  <polygon points="152,82 248,82 234,192 166,192" fill="url(#liquid)"/>
+  <!-- Foam top -->
+  <ellipse cx="200" cy="82" rx="48" ry="11" fill="#ffffff" stroke="#d1fae5" stroke-width="2"/>
+  <!-- Roasted cumin flecks -->
+  <circle cx="182" cy="82" r="2.2" fill="#92400e"/>
+  <circle cx="195" cy="85" r="2" fill="#78350f"/>
+  <circle cx="212" cy="81" r="2.2" fill="#92400e"/>
+  <circle cx="204" cy="78" r="1.8" fill="#78350f"/>
+  <circle cx="188" cy="112" r="2" fill="#b45309" opacity="0.65"/>
+  <circle cx="214" cy="134" r="2.2" fill="#b45309" opacity="0.6"/>
+  <circle cx="196" cy="158" r="2" fill="#b45309" opacity="0.55"/>
+  <!-- Mint garnish -->
+  <ellipse cx="194" cy="72" rx="13" ry="6.5" transform="rotate(-24 194 72)" fill="#16a34a"/>
+  <ellipse cx="212" cy="73" rx="12" ry="6" transform="rotate(20 212 73)" fill="#22c55e"/>
+  <!-- Glass highlight -->
+  <line x1="164" y1="92" x2="174" y2="180" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CloudKitchenX — Operations Console</title>
+    <title>CloudKitchenX — Kitchen Dashboard</title>
     <link rel="stylesheet" href="/ui/styles.css" />
   </head>
   <body>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    <!-- ==================== ENTERPRISE SPLIT-SCREEN AUTH ==================== -->
+    <!-- ==================== SIGN-IN SCREEN ==================== -->
     <section id="loginView" class="auth-shell">
       <div class="auth-hero">
         <div class="auth-hero-top">
@@ -21,7 +21,7 @@
             </span>
             <span>
               <strong class="brand-title">CloudKitchenX</strong>
-              <span class="brand-tag" data-i18n="heroBadge">Enterprise Operations Console</span>
+              <span class="brand-tag" data-i18n="heroBadge">Kitchen Dashboard</span>
             </span>
           </a>
 
@@ -31,9 +31,9 @@
                 <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
               </svg>
               <select class="lang-select dark" data-lang-select aria-label="Select Language">
-                <option value="en">Select Language: English</option>
-                <option value="hi">भाषा: हिन्दी</option>
-                <option value="gu">ભાષા: ગુજરાતી</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="gu">ગુજરાતી</option>
               </select>
             </div>
             <button type="button" class="theme-toggle-btn dark" data-theme-toggle aria-label="Toggle Theme">
@@ -45,100 +45,158 @@
         </div>
 
         <div class="auth-hero-body">
-          <span class="eyebrow" data-i18n="heroEyebrow">12 OUTLETS · STRICT TENANT ISOLATION</span>
-          <h1 data-i18n="heroHeadline">Branch-scoped kitchen operations, secured by JWT.</h1>
+          <span class="eyebrow" data-i18n="heroEyebrow">FOR BUSY CLOUD KITCHENS</span>
+          <h1 data-i18n="heroHeadline">Simple tools for every shift.</h1>
           <p data-i18n="heroCopy">
-            Sign in to any of the 12 cloud-kitchen outlets across India. Every session enforces strict tenant boundaries, role-based permissions, and live English, Hindi, and Gujarati localization.
+            Take counter orders, track dishes from cooking to pickup, and keep stock updated — all in your preferred language.
           </p>
 
           <ul class="pillar-list">
             <li>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span data-i18n="pillar1">Zero cross-branch reads, mutations, or ID leaks (HTTP 403 / 404)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+              <span data-i18n="pillar1">Fast order entry at the counter with automatic totals</span>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span data-i18n="pillar2">4-role RBAC across Admin, Manager, Kitchen Staff, and Cashier</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="pillar2">Clear step-by-step kitchen board with new-order chime alerts</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span data-i18n="pillar3">Full Accept-Language localization in English, Hindi, and Gujarati</span>
+              <span data-i18n="pillar3">Switch anytime between English, Hindi, and Gujarati</span>
             </li>
           </ul>
         </div>
 
         <div class="auth-hero-footer">
-          <button type="button" id="healthCheckBtn" class="hero-status-btn">
-            <span class="status-dot" id="healthDot"></span>
-            <span id="healthText" data-i18n="checkHealthBtn">Verify API &amp; MongoDB</span>
-          </button>
-          <div class="footer-nav">
-            <a href="/" class="hero-link" data-i18n="backHome">← Overview</a>
-            <a href="/docs" target="_blank" rel="noopener" class="hero-link" data-i18n="openDocs">Swagger Docs →</a>
-          </div>
+          <a href="/" class="hero-link" data-i18n="backHome">← Back to Home</a>
         </div>
       </div>
 
       <div class="auth-panel">
         <div class="auth-card">
-          <div id="authModeTabs" class="auth-mode-tabs hidden" role="tablist">
+          <div id="authModeTabs" class="auth-mode-tabs" role="tablist">
             <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signInTab">Sign In</button>
-            <button type="button" class="auth-tab" data-auth-mode="branch" data-i18n="branchTab">New Branch</button>
+            <button type="button" class="auth-tab" data-auth-mode="customer" data-i18n="customerTab">Sign Up</button>
           </div>
 
           <div id="signInPane">
-            <h2 data-i18n="loginTitle">Sign in to branch console</h2>
+            <h2 data-i18n="loginTitle">Sign in to your kitchen</h2>
             <p class="subcopy" data-i18n="loginHint">
-              Select an outlet and role preset below — demo credentials populate automatically.
+              Enter your work email and password to start your shift.
             </p>
 
             <form id="loginForm" class="auth-form">
               <label class="field">
-                <span data-i18n="outletLabel">Restaurant / Branch</span>
-                <select id="outletSelect" required></select>
-              </label>
-
-              <label class="field">
-                <span data-i18n="quickRoleLabel">Select Role</span>
-                <select id="roleSelect" required>
-                  <option value="admin" data-i18n="roleAdminFull">Outlet Admin (OUTLET_ADMIN)</option>
-                  <option value="manager" data-i18n="roleManagerFull">Kitchen Manager (KITCHEN_MANAGER)</option>
-                  <option value="chef" data-i18n="roleChefFull">Kitchen Staff (KITCHEN_STAFF)</option>
-                  <option value="cashier" data-i18n="roleCashierFull">Cashier (CASHIER)</option>
-                </select>
-              </label>
-
-              <label class="field">
                 <span data-i18n="emailLabel">Work Email</span>
-                <input id="emailInput" type="email" required autocomplete="username" />
+                <input id="emailInput" type="email" required autocomplete="username" placeholder="name@kitchen.local" />
               </label>
 
               <label class="field">
                 <span data-i18n="passwordLabel">Password</span>
-                <input id="passwordInput" type="password" value="CloudKitchen@123" required autocomplete="current-password" />
+                <input id="passwordInput" type="password" required autocomplete="current-password" placeholder="••••••••" />
               </label>
 
-              <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signInBtn">
+              <div id="outletFieldWrap" class="field hidden">
+                <span data-i18n="outletLabel">Restaurant</span>
+                <select id="outletSelect"></select>
+              </div>
+
+              <button type="button" id="toggleOutletPickerBtn" class="link-btn" data-i18n="chooseRestaurantLink">
+                Need to pick a restaurant?
+              </button>
+
+              <button type="submit" id="signInSubmitBtn" class="btn btn-primary btn-lg full-btn" data-i18n="signInBtn">
                 Sign In
+              </button>
+            </form>
+
+            <!-- Demo Mode One-Tap Role Buttons (only shown when DEMO_MODE=true) -->
+            <div id="demoModeBox" class="demo-box hidden">
+              <div class="demo-head">
+                <strong data-i18n="demoTitle">Quick Demo Sign-In</strong>
+                <span class="tag tag-warn" data-i18n="demoBadge">Demo Mode</span>
+              </div>
+              <label class="field">
+                <span data-i18n="outletLabel">Restaurant</span>
+                <select id="demoOutletSelect"></select>
+              </label>
+              <div class="demo-roles-grid">
+                <button type="button" class="btn btn-secondary demo-role-btn" data-demo-role="cashier" data-i18n="roleCashier">Cashier</button>
+                <button type="button" class="btn btn-secondary demo-role-btn" data-demo-role="chef" data-i18n="roleChef">Kitchen Staff</button>
+                <button type="button" class="btn btn-secondary demo-role-btn" data-demo-role="manager" data-i18n="roleManager">Manager</button>
+                <button type="button" class="btn btn-secondary demo-role-btn" data-demo-role="admin" data-i18n="roleAdmin">Owner / Admin</button>
+              </div>
+            </div>
+
+            <p class="auth-note" data-i18n="staffAccountNote">
+              Need a staff account? Ask your outlet's Owner / Admin to add you under Team.
+            </p>
+          </div>
+
+          <div id="customerPane" class="hidden">
+            <h2 data-i18n="customerSignUpTitle">Customer Sign Up</h2>
+            <p class="subcopy" data-i18n="customerSignUpHint">
+              Create a customer account to browse dishes, order food, and track your delivery live.
+            </p>
+
+            <form id="customerSignUpForm" class="auth-form">
+              <label class="field">
+                <span data-i18n="staffNameLabel">Full Name</span>
+                <input id="customerNameInput" type="text" required minlength="2" placeholder="Aarav Patel" />
+              </label>
+
+              <label class="field">
+                <span data-i18n="customerEmailLabel">Email</span>
+                <input id="customerEmailInput" type="email" required autocomplete="email" placeholder="aarav@example.com" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="passwordLabel">Password</span>
+                  <input id="customerPasswordInput" type="password" required minlength="8" autocomplete="new-password" placeholder="Min 8 chars" />
+                </label>
+
+                <label class="field">
+                  <span data-i18n="preferredLangLabel">Preferred Language</span>
+                  <select id="customerLocaleSelect">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="gu">ગુજરાતી</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="submit" id="customerSignUpBtn" class="btn btn-primary btn-lg full-btn" data-i18n="customerSignUpBtn">
+                Sign Up to Order
               </button>
             </form>
           </div>
 
+          <div id="registerOutletBanner" class="partner-banner hidden">
+            <span data-i18n="partnerPrompt">Own a cloud kitchen or restaurant?</span>
+            <button type="button" id="openBranchRegisterBtn" class="btn btn-secondary btn-sm" data-i18n="registerOutletAction">
+              Register Outlet →
+            </button>
+          </div>
+
           <div id="branchPane" class="hidden">
-            <h2 data-i18n="registerBranchTitle">Register as a new branch</h2>
+            <button type="button" id="backToSignInBtn" class="link-btn back-link-btn" data-i18n="backToSignIn">
+              ← Back to Sign In
+            </button>
+            <h2 data-i18n="registerBranchTitle">Register Outlet &amp; Owner Account</h2>
             <p class="subcopy" data-i18n="registerBranchHint">
-              Launch a new isolated cloud-kitchen outlet with its own Outlet Admin workspace.
+              Create a new kitchen outlet along with its Owner / Admin account.
             </p>
 
             <form id="registerBranchForm" class="auth-form compact">
               <div class="grid-2">
                 <label class="field">
-                  <span data-i18n="branchCodeLabel">Branch Code</span>
+                  <span data-i18n="branchCodeLabel">Short Code</span>
                   <input id="branchCodeInput" type="text" required placeholder="CKX-RJT-13" />
                 </label>
                 <label class="field">
-                  <span data-i18n="branchNameLabel">Branch Name</span>
-                  <input id="branchNameInput" type="text" required placeholder="CloudKitchenX Rajkot" />
+                  <span data-i18n="branchNameLabel">Restaurant Name</span>
+                  <input id="branchNameInput" type="text" required placeholder="Kathiyawadi Express" />
                 </label>
               </div>
 
@@ -154,7 +212,7 @@
               </div>
 
               <label class="field">
-                <span data-i18n="addressLabel">Branch Address</span>
+                <span data-i18n="addressLabel">Address</span>
                 <input id="branchAddressInput" type="text" required placeholder="150 Feet Ring Road, Rajkot" />
               </label>
 
@@ -166,24 +224,24 @@
                 <label class="field">
                   <span data-i18n="defaultLangLabel">Default Language</span>
                   <select id="branchLocaleSelect">
-                    <option value="en">English (en)</option>
-                    <option value="hi">हिन्दी (hi)</option>
-                    <option value="gu">ગુજરાતી (gu)</option>
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="gu">ગુજરાતી</option>
                   </select>
                 </label>
               </div>
 
-              <div class="form-divider" data-i18n="branchAdminSection">Initial Outlet Admin</div>
+              <div class="form-divider" data-i18n="branchAdminSection">Owner Account</div>
 
               <label class="field">
-                <span data-i18n="adminNameLabel">Admin Full Name</span>
+                <span data-i18n="adminNameLabel">Owner Full Name</span>
                 <input id="branchAdminNameInput" type="text" required placeholder="Karan Mehta" />
               </label>
 
               <div class="grid-2">
                 <label class="field">
-                  <span data-i18n="adminEmailLabel">Admin Email</span>
-                  <input id="branchAdminEmailInput" type="email" required placeholder="admin@rajkot.local" />
+                  <span data-i18n="adminEmailLabel">Owner Email</span>
+                  <input id="branchAdminEmailInput" type="email" required placeholder="owner@kitchen.local" />
                 </label>
                 <label class="field">
                   <span data-i18n="passwordLabel">Password</span>
@@ -192,7 +250,7 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="registerBranchBtn">
-                Register Branch &amp; Sign In
+                Register Outlet &amp; Create Account
               </button>
             </form>
           </div>
@@ -200,11 +258,11 @@
       </div>
     </section>
 
-    <!-- ==================== AUTHENTICATED APP SHELL ==================== -->
+    <!-- ==================== STAFF DASHBOARD SHELL ==================== -->
     <section id="appView" class="app-shell hidden">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-top">
-          <a href="/" class="sidebar-brand" title="CloudKitchenX">
+          <div class="sidebar-brand">
             <span class="brand-logo sm" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
@@ -212,70 +270,79 @@
             </span>
             <span class="sidebar-brand-text">
               <strong>CloudKitchenX</strong>
-              <span id="sidebarOutletCode" class="sidebar-code"></span>
+              <span id="sidebarOutletCitySmall" class="sidebar-code"></span>
             </span>
-          </a>
+          </div>
           <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Minimize sidebar" title="Minimize sidebar">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><path class="collapse-chevron" d="m15 9-3 3 3 3"/>
+              <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><path d="m15 9-3 3 3 3"/>
             </svg>
           </button>
         </div>
 
         <div class="branch-card">
-          <span class="branch-label" data-i18n="activeBranchLabel">ACTIVE TENANT</span>
+          <span class="branch-label" data-i18n="activeBranchLabel">YOUR KITCHEN</span>
           <strong id="sidebarOutletName" class="branch-name"></strong>
           <span id="sidebarOutletCity" class="branch-city"></span>
         </div>
 
         <nav class="nav-list" role="tablist">
-          <button type="button" class="nav-item active" data-tab="orders" title="Orders & Kitchen">
+          <button type="button" class="nav-item" data-tab="overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="nav-label" data-i18n="tabOverview">Overview</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="new-order" data-nav="new-order">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            <span class="nav-label" data-i18n="tabNewOrder">New Order</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="kitchen-board" data-nav="kitchen-board">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/>
             </svg>
-            <span class="nav-label" data-i18n="tabOrders">Orders &amp; Kitchen</span>
-            <span id="badgeOrders" class="nav-badge tabular">0</span>
+            <span class="nav-label" data-i18n="tabKitchenBoard">Kitchen Board</span>
+            <span id="badgeActiveOrders" class="nav-badge tabular">0</span>
           </button>
 
-          <button type="button" class="nav-item" data-tab="menu" title="Menu Catalog">
+          <button type="button" class="nav-item" data-tab="menu" data-nav="menu">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
-            <span class="nav-label" data-i18n="tabMenu">Menu Catalog</span>
+            <span class="nav-label" data-i18n="tabMenu">Menu</span>
             <span id="badgeMenu" class="nav-badge tabular">0</span>
           </button>
 
-          <button type="button" class="nav-item" data-tab="inventory" title="Inventory">
+          <button type="button" class="nav-item" data-tab="inventory" data-nav="inventory">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
             </svg>
-            <span class="nav-label" data-i18n="tabInventory">Inventory</span>
+            <span class="nav-label" data-i18n="tabInventory">Stock</span>
             <span id="badgeLowStock" class="nav-badge warn tabular">0</span>
           </button>
 
-          <button type="button" class="nav-item" data-tab="staff" title="Team & Roles">
+          <button type="button" class="nav-item" data-tab="staff" data-nav="staff">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            <span class="nav-label" data-i18n="tabStaff">Team &amp; Roles</span>
+            <span class="nav-label" data-i18n="tabStaff">Team</span>
           </button>
         </nav>
 
         <div class="sidebar-footer">
-          <a href="/docs" target="_blank" rel="noopener" class="sidebar-link" title="OpenAPI / Swagger">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span class="nav-label" data-i18n="openDocsShort">OpenAPI / Swagger</span>
-          </a>
-
-          <div class="user-chip" title="Active User">
-            <div id="userAvatar" class="avatar">OA</div>
+          <div class="user-chip">
+            <div id="userAvatar" class="avatar">CK</div>
             <div class="user-chip-meta">
               <strong id="userName"></strong>
               <span id="userRole"></span>
             </div>
           </div>
 
-          <button type="button" id="logoutBtn" class="btn btn-ghost-dark full-btn" title="Sign Out">
+          <button type="button" id="logoutBtn" class="btn btn-ghost-dark full-btn">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span class="nav-label" data-i18n="logout">Sign Out</span>
           </button>
@@ -286,23 +353,33 @@
         <header class="topbar">
           <div class="topbar-left">
             <div class="breadcrumb" id="breadcrumbText">CloudKitchenX</div>
-            <h1 id="pageTitle" data-i18n="tabOrders">Orders &amp; Kitchen</h1>
+            <h1 id="pageTitle">Overview</h1>
           </div>
 
           <div class="topbar-right">
+            <div id="customerSwitchOutletWrap" class="lang-select-wrap light hidden">
+              <select id="customerSwitchOutletSelect" class="lang-select light" aria-label="Choose restaurant to order from"></select>
+            </div>
+
             <div class="search-wrap">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input id="globalSearchInput" type="search" placeholder="Search..." />
             </div>
+
+            <button type="button" id="soundToggleBtn" class="btn btn-secondary btn-sm" aria-label="Toggle order sound">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg class="icon-sound-off hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <span id="soundToggleLabel" data-i18n="soundOn">Sound On</span>
+            </button>
 
             <div class="lang-select-wrap light">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
               </svg>
               <select class="lang-select light" data-lang-select aria-label="Select Language">
-                <option value="en">Select Language: English</option>
-                <option value="hi">भाषा: हिन्दी</option>
-                <option value="gu">ભાષા: ગુજરાતી</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="gu">ગુજરાતી</option>
               </select>
             </div>
 
@@ -312,12 +389,7 @@
               <span data-theme-label>Dark</span>
             </button>
 
-            <button type="button" id="testIsolationBtn" class="btn btn-secondary btn-sm">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span data-i18n="testIsolationBtn">Verify Isolation</span>
-            </button>
-
-            <button type="button" id="refreshAllBtn" class="btn btn-secondary btn-sm" aria-label="Refresh">
+            <button type="button" id="refreshAllBtn" class="btn btn-secondary btn-sm">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               <span data-i18n="refreshBtn">Refresh</span>
             </button>
@@ -325,45 +397,57 @@
         </header>
 
         <div class="workspace-body">
-          <!-- Tenant Isolation Proof Banner -->
-          <div id="isolationResult" class="isolation-banner hidden">
-            <div class="isolation-head">
-              <div class="isolation-title">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <strong data-i18n="isolationVerifiedTitle">Tenant Isolation Verified (HTTP 403)</strong>
+          <!-- ==================== TAB: OVERVIEW (MANAGER / ADMIN HOME) ==================== -->
+          <section id="tab-overview" class="tab-panel hidden">
+            <div class="kpi-strip">
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="kpiActiveOrders">Active Orders</span>
+                <strong id="kpiActiveOrdersVal" class="kpi-value tabular">0</strong>
               </div>
-              <button type="button" id="closeIsolationBtn" class="icon-close" aria-label="Close">×</button>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="kpiReadyOrders">Ready for Pickup</span>
+                <strong id="kpiReadyOrdersVal" class="kpi-value tabular ok-text">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="kpiMenuItems">Menu Dishes</span>
+                <strong id="kpiMenuItemsVal" class="kpi-value tabular">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="kpiLowStock">Running Low</span>
+                <strong id="kpiLowStockVal" class="kpi-value tabular warn-text">0</strong>
+              </div>
             </div>
-            <code id="isolationResultText"></code>
-          </div>
 
-          <!-- KPI Row -->
-          <div class="kpi-strip">
-            <div class="kpi-card">
-              <span class="kpi-label" data-i18n="kpiOrders">Branch Orders</span>
-              <strong id="kpiOrdersVal" class="kpi-value tabular">0</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label" data-i18n="kpiMenuItems">Menu Items</span>
-              <strong id="kpiMenuItemsVal" class="kpi-value tabular">0</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label" data-i18n="kpiCategories">Categories</span>
-              <strong id="kpiCategoriesVal" class="kpi-value tabular">0</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label" data-i18n="kpiLowStock">Low Stock Alerts</span>
-              <strong id="kpiLowStockVal" class="kpi-value tabular warn-text">0</strong>
-            </div>
-          </div>
+            <div class="overview-grid">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h2 data-i18n="overviewActiveTitle">Orders in Progress</h2>
+                  <button type="button" id="goKitchenBoardBtn" class="btn btn-secondary btn-sm" data-i18n="openKitchenBoardBtn">
+                    Open Kitchen Board
+                  </button>
+                </div>
+                <div id="overviewOrdersList" class="cards-stack"></div>
+              </div>
 
-          <!-- ==================== TAB: ORDERS ==================== -->
-          <section id="tab-orders" class="tab-panel">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h2 data-i18n="overviewLowStockTitle">Ingredients Running Low</h2>
+                  <button type="button" id="goStockBtn" class="btn btn-secondary btn-sm" data-i18n="viewAllStockBtn">
+                    View All Stock
+                  </button>
+                </div>
+                <div id="overviewLowStockList" class="cards-stack"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB: NEW ORDER (CASHIER HOME) ==================== -->
+          <section id="tab-new-order" class="tab-panel hidden">
             <div class="two-col">
               <div class="panel-card">
                 <div class="panel-head">
-                  <h2 data-i18n="placeOrderTitle">Create Order (POS)</h2>
-                  <span class="tag tag-info" data-i18n="posTag">Server-Priced</span>
+                  <h2 data-i18n="placeOrderTitle">Take a New Order</h2>
+                  <span class="tag tag-info" data-i18n="posTag">Auto Total</span>
                 </div>
                 <form id="createOrderForm" class="stack-form">
                   <label class="field">
@@ -371,58 +455,117 @@
                     <input id="orderCustomerInput" type="text" required placeholder="Aarav Patel" />
                   </label>
 
-                  <div class="grid-2">
-                    <label class="field">
-                      <span data-i18n="channelLabel">Channel</span>
-                      <select id="orderChannelSelect">
-                        <option value="DIRECT">DIRECT</option>
-                        <option value="ZOMATO">ZOMATO</option>
-                        <option value="SWIGGY">SWIGGY</option>
-                        <option value="PHONE">PHONE</option>
-                      </select>
-                    </label>
-                    <label class="field">
-                      <span data-i18n="quantityLabel">Quantity</span>
-                      <input id="orderQtyInput" type="number" min="1" max="50" value="1" required />
-                    </label>
-                  </div>
+                  <label id="orderChannelField" class="field">
+                    <span data-i18n="channelLabel">Order Source</span>
+                    <select id="orderChannelSelect">
+                      <option value="DIRECT" data-i18n="channelDirect">Walk-in / Direct</option>
+                      <option value="ZOMATO">Zomato</option>
+                      <option value="SWIGGY">Swiggy</option>
+                      <option value="PHONE" data-i18n="channelPhone">Phone Call</option>
+                    </select>
+                  </label>
 
                   <label class="field">
-                    <span data-i18n="selectItemLabel">Menu Item</span>
+                    <span data-i18n="selectItemLabel">Choose Dish</span>
                     <select id="orderMenuItemSelect" required></select>
                   </label>
 
+                  <div class="field">
+                    <span data-i18n="quantityLabel">Quantity</span>
+                    <div class="qty-stepper">
+                      <button type="button" id="qtyMinusBtn" class="btn btn-secondary qty-btn" aria-label="Decrease quantity">−</button>
+                      <input id="orderQtyInput" type="number" min="1" max="50" value="1" required />
+                      <button type="button" id="qtyPlusBtn" class="btn btn-secondary qty-btn" aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+
                   <label class="field">
-                    <span data-i18n="notesLabel">Kitchen Notes</span>
-                    <input id="orderNotesInput" type="text" maxlength="200" placeholder="Optional instructions" />
+                    <span data-i18n="notesLabel">Note for Kitchen (Optional)</span>
+                    <input id="orderNotesInput" type="text" maxlength="200" placeholder="Less spicy, extra chutney" />
                   </label>
 
                   <div class="total-bar">
-                    <span data-i18n="estimatedTotal">Estimated Total</span>
+                    <span data-i18n="estimatedTotal">Order Total</span>
                     <strong id="orderTotalPreview" class="tabular">₹0.00</strong>
                   </div>
 
-                  <button type="submit" class="btn btn-primary full-btn" data-i18n="createOrderBtn">
-                    Submit Order
+                  <button type="submit" id="createOrderSubmitBtn" class="btn btn-primary btn-lg full-btn" data-i18n="createOrderBtn">
+                    Send Order to Kitchen
                   </button>
                 </form>
               </div>
 
               <div class="panel-card">
                 <div class="panel-head">
-                  <h2 data-i18n="ordersListTitle">Kitchen Order Queue</h2>
-                  <select id="orderStatusFilter" class="compact-select">
+                  <h2 id="recentOrdersHeading" data-i18n="recentOrdersTitle">Recent Orders</h2>
+                  <select id="recentOrderStatusFilter" class="compact-select">
                     <option value="" data-i18n="allStatuses">All Statuses</option>
-                    <option value="PENDING">PENDING</option>
-                    <option value="CONFIRMED">CONFIRMED</option>
-                    <option value="PREPARING">PREPARING</option>
-                    <option value="READY">READY</option>
-                    <option value="COMPLETED">COMPLETED</option>
-                    <option value="CANCELLED">CANCELLED</option>
+                    <option value="PENDING" data-i18n="statusNew">New</option>
+                    <option value="CONFIRMED" data-i18n="statusConfirmed">Confirmed</option>
+                    <option value="PREPARING" data-i18n="statusCooking">Cooking</option>
+                    <option value="READY" data-i18n="statusReady">Ready</option>
+                    <option value="COMPLETED" data-i18n="statusDone">Completed</option>
+                    <option value="CANCELLED" data-i18n="statusCancelled">Cancelled</option>
                   </select>
                 </div>
-                <div id="ordersList" class="cards-stack"></div>
+                <div id="recentOrdersList" class="cards-stack"></div>
               </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB: KITCHEN BOARD (KITCHEN STAFF HOME) ==================== -->
+          <section id="tab-kitchen-board" class="tab-panel hidden">
+            <div class="board-toolbar">
+              <p class="subcopy" data-i18n="kitchenBoardHint">
+                Tap a button on any ticket to move it to the next stage.
+              </p>
+              <label class="switch-label">
+                <input type="checkbox" id="showHistoryToggle" />
+                <span data-i18n="showHistoryLabel">Show completed &amp; cancelled</span>
+              </label>
+            </div>
+
+            <div id="kitchenBoardState"></div>
+
+            <div id="kitchenBoardColumns" class="kitchen-board">
+              <div class="board-col">
+                <div class="board-col-head status-new">
+                  <span data-i18n="colNewOrders">New Orders</span>
+                  <span id="colCountPending" class="col-count tabular">0</span>
+                </div>
+                <div id="colPending" class="board-col-body"></div>
+              </div>
+
+              <div class="board-col">
+                <div class="board-col-head status-confirmed">
+                  <span data-i18n="colConfirmed">Confirmed</span>
+                  <span id="colCountConfirmed" class="col-count tabular">0</span>
+                </div>
+                <div id="colConfirmed" class="board-col-body"></div>
+              </div>
+
+              <div class="board-col">
+                <div class="board-col-head status-cooking">
+                  <span data-i18n="colCooking">Cooking</span>
+                  <span id="colCountPreparing" class="col-count tabular">0</span>
+                </div>
+                <div id="colPreparing" class="board-col-body"></div>
+              </div>
+
+              <div class="board-col">
+                <div class="board-col-head status-ready">
+                  <span data-i18n="colReady">Ready for Pickup</span>
+                  <span id="colCountReady" class="col-count tabular">0</span>
+                </div>
+                <div id="colReady" class="board-col-body"></div>
+              </div>
+            </div>
+
+            <div id="orderHistorySection" class="panel-card history-panel hidden">
+              <div class="panel-head">
+                <h2 data-i18n="completedCancelledTitle">Completed &amp; Cancelled Orders</h2>
+              </div>
+              <div id="orderHistoryList" class="cards-stack"></div>
             </div>
           </section>
 
@@ -431,20 +574,20 @@
             <div class="panel-card">
               <div class="panel-head">
                 <div>
-                  <h2 data-i18n="menuItemsTitle">Branch Menu Catalog</h2>
+                  <h2 data-i18n="menuItemsTitle">Kitchen Menu</h2>
                   <div id="categoryChips" class="filter-chips"></div>
                 </div>
                 <div class="head-actions">
                   <select id="dietaryFilter" class="compact-select">
-                    <option value="" data-i18n="allDietary">All Dietary</option>
-                    <option value="VEG">VEG</option>
-                    <option value="JAIN">JAIN</option>
-                    <option value="VEGAN">VEGAN</option>
-                    <option value="EGG">EGG</option>
-                    <option value="NON_VEG">NON_VEG</option>
+                    <option value="" data-i18n="allDietary">All Food Types</option>
+                    <option value="VEG" data-i18n="dietVeg">Veg</option>
+                    <option value="JAIN" data-i18n="dietJain">Jain</option>
+                    <option value="VEGAN" data-i18n="dietVegan">Vegan</option>
+                    <option value="EGG" data-i18n="dietEgg">Egg</option>
+                    <option value="NON_VEG" data-i18n="dietNonVeg">Non-Veg</option>
                   </select>
                   <button type="button" id="toggleAddItemBtn" class="btn btn-primary btn-sm" data-i18n="addItemBtn">
-                    + Add Item
+                    + Add Dish
                   </button>
                 </div>
               </div>
@@ -456,7 +599,7 @@
                     <select id="newItemCategory" required></select>
                   </label>
                   <label class="field">
-                    <span>SKU</span>
+                    <span data-i18n="colSku">Item Code</span>
                     <input id="newItemSku" type="text" required placeholder="THALI-01" />
                   </label>
                   <label class="field">
@@ -480,22 +623,26 @@
                 </div>
                 <div class="grid-3">
                   <label class="field">
-                    <span data-i18n="dietaryLabel">Dietary</span>
+                    <span data-i18n="dietaryLabel">Food Type</span>
                     <select id="newItemDietary">
-                      <option value="VEG">VEG</option>
-                      <option value="JAIN">JAIN</option>
-                      <option value="VEGAN">VEGAN</option>
-                      <option value="EGG">EGG</option>
-                      <option value="NON_VEG">NON_VEG</option>
+                      <option value="VEG" data-i18n="dietVeg">Veg</option>
+                      <option value="JAIN" data-i18n="dietJain">Jain</option>
+                      <option value="VEGAN" data-i18n="dietVegan">Vegan</option>
+                      <option value="EGG" data-i18n="dietEgg">Egg</option>
+                      <option value="NON_VEG" data-i18n="dietNonVeg">Non-Veg</option>
                     </select>
                   </label>
                   <label class="field">
-                    <span data-i18n="prepMinsLabel">Prep Time (min)</span>
+                    <span data-i18n="prepMinsLabel">Cooking Time (min)</span>
                     <input id="newItemPrep" type="number" min="1" max="120" value="15" required />
                   </label>
-                  <div class="field end-align">
-                    <button type="submit" class="btn btn-primary" data-i18n="saveItemBtn">Save Item</button>
-                  </div>
+                  <label class="field">
+                    <span data-i18n="imageUrlLabel">Food Photo URL (Optional)</span>
+                    <input id="newItemImageUrl" type="text" maxlength="500" placeholder="/ui/images/dish-bowl.svg" />
+                  </label>
+                </div>
+                <div class="head-actions end-justify">
+                  <button type="submit" class="btn btn-primary" data-i18n="saveItemBtn">Save Dish</button>
                 </div>
               </form>
 
@@ -503,27 +650,27 @@
             </div>
           </section>
 
-          <!-- ==================== TAB: INVENTORY (DATA TABLE) ==================== -->
+          <!-- ==================== TAB: STOCK / INVENTORY ==================== -->
           <section id="tab-inventory" class="tab-panel hidden">
             <div class="panel-card">
               <div class="panel-head">
-                <h2 data-i18n="inventoryTitle">Branch Inventory</h2>
+                <h2 data-i18n="inventoryTitle">Kitchen Stock</h2>
                 <label class="switch-label">
                   <input type="checkbox" id="lowStockFilter" />
-                  <span data-i18n="lowStockOnlyLabel">Low Stock Only</span>
+                  <span data-i18n="lowStockOnlyLabel">Show Running Low Only</span>
                 </label>
               </div>
               <div id="inventoryContainer" class="table-wrap"></div>
             </div>
           </section>
 
-          <!-- ==================== TAB: STAFF (DATA TABLE) ==================== -->
+          <!-- ==================== TAB: TEAM / STAFF ==================== -->
           <section id="tab-staff" class="tab-panel hidden">
             <div class="panel-card">
               <div class="panel-head">
-                <h2 data-i18n="staffTitle">Branch Team &amp; Roles</h2>
+                <h2 data-i18n="staffTitle">Kitchen Team</h2>
                 <button type="button" id="toggleAddStaffBtn" class="btn btn-primary btn-sm" data-i18n="addStaffBtn">
-                  + Add Member
+                  + Add Staff
                 </button>
               </div>
 
@@ -535,33 +682,33 @@
                   </label>
                   <label class="field">
                     <span data-i18n="emailLabel">Work Email</span>
-                    <input id="newStaffEmail" type="email" required placeholder="meera@outlet.local" />
+                    <input id="newStaffEmail" type="email" required placeholder="meera@kitchen.local" />
                   </label>
                   <label class="field">
                     <span data-i18n="passwordLabel">Password (min 8)</span>
-                    <input id="newStaffPassword" type="password" minlength="8" required value="CloudKitchen@123" />
+                    <input id="newStaffPassword" type="password" minlength="8" required />
                   </label>
                 </div>
                 <div class="grid-3">
                   <label class="field">
                     <span data-i18n="roleLabel">Role</span>
                     <select id="newStaffRole">
-                      <option value="CASHIER">CASHIER</option>
-                      <option value="KITCHEN_STAFF">KITCHEN_STAFF</option>
-                      <option value="KITCHEN_MANAGER">KITCHEN_MANAGER</option>
-                      <option value="OUTLET_ADMIN">OUTLET_ADMIN</option>
+                      <option value="CASHIER" data-i18n="roleCashier">Cashier</option>
+                      <option value="KITCHEN_STAFF" data-i18n="roleChef">Kitchen Staff</option>
+                      <option value="KITCHEN_MANAGER" data-i18n="roleManager">Manager</option>
+                      <option value="OUTLET_ADMIN" data-i18n="roleAdmin">Owner / Admin</option>
                     </select>
                   </label>
                   <label class="field">
                     <span data-i18n="preferredLangLabel">Preferred Language</span>
                     <select id="newStaffLocale">
-                      <option value="en">English (en)</option>
-                      <option value="hi">हिन्दी (hi)</option>
-                      <option value="gu">ગુજરાતી (gu)</option>
+                      <option value="en">English</option>
+                      <option value="hi">हिन्दी</option>
+                      <option value="gu">ગુજરાતી</option>
                     </select>
                   </label>
                   <div class="field end-align">
-                    <button type="submit" class="btn btn-primary" data-i18n="saveStaffBtn">Create Member</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="saveStaffBtn">Add to Team</button>
                   </div>
                 </div>
               </form>

@@ -251,6 +251,9 @@ async function seed(): Promise<void> {
     await MenuItemModel.findOneAndUpdate(
       { outletId: outlet._id, sku: 'BOWL-PNR-01' },
       {
+        $set: {
+          imageUrl: '/ui/images/dish-bowl.svg',
+        },
         $setOnInsert: {
           outletId: outlet._id,
           categoryId: mealsCategory._id,
@@ -277,6 +280,9 @@ async function seed(): Promise<void> {
     await MenuItemModel.findOneAndUpdate(
       { outletId: outlet._id, sku: 'BEV-CHAS-01' },
       {
+        $set: {
+          imageUrl: '/ui/images/dish-drink.svg',
+        },
         $setOnInsert: {
           outletId: outlet._id,
           categoryId: beveragesCategory._id,

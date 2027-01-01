@@ -25,6 +25,7 @@
   "error.invalidStatusTransition": "Cannot transition order status from {{from}} to {{to}}.",
   "error.cannotModifySelf": "You cannot deactivate or delete your own account.",
   "error.branchRegistrationDisabled": "Public branch registration is disabled on this server.",
+  "error.outletRequired": "This email is used in more than one kitchen. Please choose your restaurant to sign in.",
 
   "validation.required": "{{field}} is required.",
   "validation.invalidType": "{{field}} has an invalid data type.",
@@ -35,6 +36,7 @@
   "validation.generic": "{{field}} is invalid.",
 
   "auth.loginSuccess": "Logged in successfully.",
+  "auth.customerRegistered": "Customer account created successfully.",
   "auth.branchRegistered": "New cloud-kitchen branch registered successfully.",
   "auth.refreshSuccess": "Access token refreshed successfully.",
   "auth.profileFetched": "Authenticated user profile retrieved.",
