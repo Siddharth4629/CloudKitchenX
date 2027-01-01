@@ -22,6 +22,8 @@ const LANDING_STRINGS = {
     navLiveApi: 'Live API',
     navDocs: 'API Reference',
     launchConsole: 'Sign In / Sign Up',
+    themeDark: 'Dark',
+    themeLight: 'Light',
     checkingStatus: 'Checking live database and API status...',
     heroTitle: 'Multi-tenant cloud kitchen infrastructure, isolated by design.',
     heroDesc:
@@ -88,6 +90,8 @@ const LANDING_STRINGS = {
     navLiveApi: 'लाइव API',
     navDocs: 'API संदर्भ',
     launchConsole: 'साइन इन / साइन अप',
+    themeDark: 'डार्क',
+    themeLight: 'लाइट',
     checkingStatus: 'लाइव डेटाबेस और API स्थिति जांची जा रही है...',
     heroTitle: 'मल्टी-टेनेंट क्लाउड किचन इन्फ्रास्ट्रक्चर, पूरी तरह आइसोलेटेड।',
     heroDesc:
@@ -146,6 +150,8 @@ const LANDING_STRINGS = {
     navLiveApi: 'લાઇવ API',
     navDocs: 'API રેફરન્સ',
     launchConsole: 'સાઇન ઇન / સાઇન અપ',
+    themeDark: 'ડાર્ક',
+    themeLight: 'લાઇટ',
     checkingStatus: 'લાઇવ ડેટાબેઝ અને API સ્થિતિ તપાસી રહ્યા છીએ...',
     heroTitle: 'મલ્ટી-ટેનન્ટ ક્લાઉડ કિચન ઇન્ફ્રાસ્ટ્રક્ચર, સંપૂર્ણપણે આઇસોલેટેડ.',
     heroDesc:
@@ -200,6 +206,20 @@ const LANDING_STRINGS = {
 
 let currentLocale = 'en';
 let activeOutletFilter = 'ALL';
+let currentTheme = localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light';
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.querySelector('.icon-moon').classList.toggle('hidden', currentTheme === 'dark');
+    btn.querySelector('.icon-sun').classList.toggle('hidden', currentTheme !== 'dark');
+    const label = document.getElementById('themeToggleLabel');
+    if (label) {
+      label.textContent = currentTheme === 'dark' ? t('themeLight') : t('themeDark');
+    }
+  }
+}
 
 function t(key) {
   return (
@@ -243,6 +263,7 @@ function applyLocale() {
   if (langSelect) {
     langSelect.value = currentLocale;
   }
+  applyTheme();
   renderOutlets();
   void checkLiveHealth();
 }
@@ -317,6 +338,15 @@ document.addEventListener('DOMContentLoaded', () => {
       void runProbe(btn.getAttribute('data-probe') || 'en');
     });
   });
+
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ckx-theme', currentTheme);
+      applyTheme();
+    });
+  }
 
   applyLocale();
   void runProbe('en');

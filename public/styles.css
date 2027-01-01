@@ -24,6 +24,31 @@
   --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
 }
 
+:root[data-theme='dark'] {
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #162032;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --dark: #070b14;
+  --dark-surface: #111827;
+  --dark-border: #1e293b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --ok: #34d399;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -114,6 +139,39 @@ body {
 
 .lang-select.light {
   color: var(--ink);
+}
+
+.lang-select.light option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border-radius: 8px;
+  padding: 0.38rem 0.68rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-toggle-btn.dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.theme-toggle-btn.light {
+  background: var(--canvas);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent);
 }
 
 .auth-mode-tabs {
@@ -1087,6 +1145,39 @@ body {
   text-align: center;
   color: var(--ink-muted);
   font-size: 0.86rem;
+}
+
+:root[data-theme='dark'] .data-table tr:hover td {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+:root[data-theme='dark'] .total-bar {
+  border-color: rgba(59, 130, 246, 0.32);
+}
+
+:root[data-theme='dark'] .isolation-banner {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+:root[data-theme='dark'] .filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+:root[data-theme='dark'] .step-seg,
+:root[data-theme='dark'] .progress-track {
+  background: #1e293b;
+}
+
+:root[data-theme='dark'] .btn-danger-soft {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+:root[data-theme='dark'] .field select option,
+:root[data-theme='dark'] .compact-select option {
+  background: #111827;
+  color: #f1f5f9;
 }
 
 @media (max-width: 980px) {

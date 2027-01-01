@@ -43,6 +43,8 @@ const UI_STRINGS = {
     emailLabel: 'Work Email',
     passwordLabel: 'Password',
     signInBtn: 'Sign In',
+    themeDark: 'Dark',
+    themeLight: 'Light',
     activeBranchLabel: 'ACTIVE TENANT',
     logout: 'Sign Out',
     tabOrders: 'Orders & Kitchen',
@@ -133,6 +135,8 @@ const UI_STRINGS = {
     emailLabel: 'कार्य ईमेल',
     passwordLabel: 'पासवर्ड',
     signInBtn: 'साइन इन करें',
+    themeDark: 'डार्क',
+    themeLight: 'लाइट',
     activeBranchLabel: 'सक्रिय टेनेंट',
     logout: 'साइन आउट',
     tabOrders: 'ऑर्डर और किचन',
@@ -223,6 +227,8 @@ const UI_STRINGS = {
     emailLabel: 'કાર્ય ઇમેઇલ',
     passwordLabel: 'પાસવર્ડ',
     signInBtn: 'સાઇન ઇન કરો',
+    themeDark: 'ડાર્ક',
+    themeLight: 'લાઇટ',
     activeBranchLabel: 'સક્રિય ટેનન્ટ',
     logout: 'સાઇન આઉટ',
     tabOrders: 'ઓર્ડર્સ અને કિચન',
@@ -296,6 +302,7 @@ const NEXT_ORDER_STEP = {
 
 const state = {
   locale: 'en',
+  theme: localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light',
   activeTab: 'orders',
   selectedRolePreset: 'admin',
   selectedCategoryId: '',
@@ -349,6 +356,18 @@ function updateHeaderTitle() {
   }
 }
 
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.querySelector('.icon-moon').classList.toggle('hidden', state.theme === 'dark');
+    btn.querySelector('.icon-sun').classList.toggle('hidden', state.theme !== 'dark');
+    const label = btn.querySelector('[data-theme-label]');
+    if (label) {
+      label.textContent = state.theme === 'dark' ? t('themeLight') : t('themeDark');
+    }
+  });
+}
+
 function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -359,6 +378,7 @@ function applyTranslations() {
   });
   const searchInput = document.getElementById('globalSearchInput');
   if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+  applyTheme();
   updateHeaderTitle();
 }
 
@@ -920,6 +940,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (state.token) {
         await refreshDashboard();
       }
+    });
+  });
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ckx-theme', state.theme);
+      applyTheme();
     });
   });
 
