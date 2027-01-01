@@ -98,15 +98,15 @@
                 <select id="outletSelect" required></select>
               </label>
 
-              <div class="field">
-                <span data-i18n="quickRoleLabel">Role Preset</span>
-                <div class="role-pills" id="rolePills">
-                  <button type="button" class="role-pill active" data-role="admin" data-i18n="roleAdmin">Admin</button>
-                  <button type="button" class="role-pill" data-role="manager" data-i18n="roleManager">Manager</button>
-                  <button type="button" class="role-pill" data-role="chef" data-i18n="roleChef">Kitchen</button>
-                  <button type="button" class="role-pill" data-role="cashier" data-i18n="roleCashier">Cashier</button>
-                </div>
-              </div>
+              <label class="field">
+                <span data-i18n="quickRoleLabel">Select Role</span>
+                <select id="roleSelect" required>
+                  <option value="admin" data-i18n="roleAdminFull">Outlet Admin (OUTLET_ADMIN)</option>
+                  <option value="manager" data-i18n="roleManagerFull">Kitchen Manager (KITCHEN_MANAGER)</option>
+                  <option value="chef" data-i18n="roleChefFull">Kitchen Staff (KITCHEN_STAFF)</option>
+                  <option value="cashier" data-i18n="roleCashierFull">Cashier (CASHIER)</option>
+                </select>
+              </label>
 
               <label class="field">
                 <span data-i18n="emailLabel">Work Email</span>

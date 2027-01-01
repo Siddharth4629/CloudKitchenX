@@ -35,11 +35,11 @@ const UI_STRINGS = {
     signUpHint: 'Register a new team member under any of the 12 isolated outlets.',
     signUpBtn: 'Create Account',
     outletLabel: 'Cloud Kitchen Outlet',
-    quickRoleLabel: 'Role Preset',
-    roleAdmin: 'Admin',
-    roleManager: 'Manager',
-    roleChef: 'Kitchen',
-    roleCashier: 'Cashier',
+    quickRoleLabel: 'Select Role',
+    roleAdminFull: 'Outlet Admin (OUTLET_ADMIN)',
+    roleManagerFull: 'Kitchen Manager (KITCHEN_MANAGER)',
+    roleChefFull: 'Kitchen Staff (KITCHEN_STAFF)',
+    roleCashierFull: 'Cashier (CASHIER)',
     emailLabel: 'Work Email',
     passwordLabel: 'Password',
     signInBtn: 'Sign In',
@@ -127,11 +127,11 @@ const UI_STRINGS = {
     signUpHint: '12 आइसोलेटेड आउटलेट्स में से किसी के अंतर्गत नया सदस्य पंजीकृत करें।',
     signUpBtn: 'खाता बनाएं',
     outletLabel: 'क्लाउड किचन आउटलेट',
-    quickRoleLabel: 'भूमिका प्रीसेट',
-    roleAdmin: 'एडमिन',
-    roleManager: 'मैनेजर',
-    roleChef: 'किचन',
-    roleCashier: 'कैशियर',
+    quickRoleLabel: 'भूमिका चुनें',
+    roleAdminFull: 'आउटलेट एडमिन (OUTLET_ADMIN)',
+    roleManagerFull: 'किचन मैनेजर (KITCHEN_MANAGER)',
+    roleChefFull: 'किचन स्टाफ (KITCHEN_STAFF)',
+    roleCashierFull: 'कैशियर (CASHIER)',
     emailLabel: 'कार्य ईमेल',
     passwordLabel: 'पासवर्ड',
     signInBtn: 'साइन इन करें',
@@ -219,11 +219,11 @@ const UI_STRINGS = {
     signUpHint: '12 આઇસોલેટેડ આઉટલેટ્સમાંથી કોઈપણ હેઠળ નવો સભ્ય નોંધાવો.',
     signUpBtn: 'ખાતું બનાવો',
     outletLabel: 'ક્લાઉડ કિચન આઉટલેટ',
-    quickRoleLabel: 'ભૂમિકા પ્રીસેટ',
-    roleAdmin: 'એડમિન',
-    roleManager: 'મેનેજર',
-    roleChef: 'કિચન',
-    roleCashier: 'કેશિયર',
+    quickRoleLabel: 'ભૂમિકા પસંદ કરો',
+    roleAdminFull: 'આઉટલેટ એડમિન (OUTLET_ADMIN)',
+    roleManagerFull: 'કિચન મેનેજર (KITCHEN_MANAGER)',
+    roleChefFull: 'કિચન સ્ટાફ (KITCHEN_STAFF)',
+    roleCashierFull: 'કેશિયર (CASHIER)',
     emailLabel: 'કાર્ય ઇમેઇલ',
     passwordLabel: 'પાસવર્ડ',
     signInBtn: 'સાઇન ઇન કરો',
@@ -921,14 +921,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.querySelectorAll('.role-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      state.selectedRolePreset = pill.getAttribute('data-role') || 'admin';
-      document.querySelectorAll('.role-pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
+  const roleSelect = document.getElementById('roleSelect');
+  if (roleSelect) {
+    roleSelect.addEventListener('change', () => {
+      state.selectedRolePreset = roleSelect.value || 'admin';
       syncPresetEmail();
     });
-  });
+  }
 
   syncPresetEmail();
   applyTranslations();
