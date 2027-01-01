@@ -348,6 +348,7 @@ const NEXT_ORDER_STEP = {
 const state = {
   locale: 'en',
   theme: localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light',
+  sidebarCollapsed: localStorage.getItem('ckx-sidebar-collapsed') === 'true',
   activeTab: 'orders',
   selectedRolePreset: 'admin',
   selectedCategoryId: '',
@@ -399,6 +400,18 @@ function updateHeaderTitle() {
   if (state.outlet && state.user) {
     document.getElementById('breadcrumbText').textContent =
       `CloudKitchenX / ${state.outlet.code} / ${state.user.role}`;
+  }
+}
+
+function applySidebarState() {
+  const shell = document.getElementById('appView');
+  const btn = document.getElementById('sidebarToggleBtn');
+  if (!shell) return;
+  shell.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+  if (btn) {
+    const label = state.sidebarCollapsed ? 'Expand sidebar' : 'Minimize sidebar';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
   }
 }
 
@@ -1065,7 +1078,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   syncPresetEmail();
+  applySidebarState();
   applyTranslations();
+
+  const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+  if (sidebarToggleBtn) {
+    sidebarToggleBtn.addEventListener('click', () => {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      localStorage.setItem('ckx-sidebar-collapsed', String(state.sidebarCollapsed));
+      applySidebarState();
+    });
+  }
 
   document.querySelectorAll('[data-lang-select]').forEach((sel) => {
     sel.addEventListener('change', async () => {

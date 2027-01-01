@@ -552,6 +552,11 @@ body {
   display: grid;
   grid-template-columns: 256px 1fr;
   min-height: 100vh;
+  transition: grid-template-columns 0.2s ease;
+}
+
+.app-shell.sidebar-collapsed {
+  grid-template-columns: 74px 1fr;
 }
 
 .sidebar {
@@ -562,6 +567,81 @@ body {
   flex-direction: column;
   gap: 1.1rem;
   border-right: 1px solid var(--dark-border);
+  overflow: hidden;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.sidebar-toggle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  padding: 1.2rem 0.65rem;
+  align-items: center;
+}
+
+.app-shell.sidebar-collapsed .sidebar-top {
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.app-shell.sidebar-collapsed .sidebar-brand-text,
+.app-shell.sidebar-collapsed .branch-card,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed .nav-badge,
+.app-shell.sidebar-collapsed .user-chip-meta {
+  display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+.app-shell.sidebar-collapsed .nav-list {
+  width: 100%;
+  align-items: center;
+}
+
+.app-shell.sidebar-collapsed .nav-item,
+.app-shell.sidebar-collapsed .sidebar-link,
+.app-shell.sidebar-collapsed .user-chip,
+.app-shell.sidebar-collapsed #logoutBtn {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  width: 44px;
+  height: 40px;
+}
+
+.app-shell.sidebar-collapsed .sidebar-footer {
+  align-items: center;
+  width: 100%;
+}
+
+.app-shell.sidebar-collapsed .user-chip {
+  background: transparent;
+  padding: 0;
 }
 
 .sidebar-brand {
