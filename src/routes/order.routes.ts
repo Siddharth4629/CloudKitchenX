@@ -2,16 +2,21 @@ import { randomBytes } from 'node:crypto';
 import { Router } from 'express';
 import { FilterQuery, Types } from 'mongoose';
 import { z } from 'zod';
+import { getMaxUnapprovedCustomerOrders } from '../config/env';
 import { AppError } from '../errors/AppError';
 import { MessageKey, SupportedLocale, pickLocalizedField, translate } from '../i18n';
 import { authenticateMiddleware } from '../middleware/auth';
+import { createOrderRateLimiter } from '../middleware/rateLimit';
 import { requirePermission } from '../middleware/rbac';
 import { validateBody, validateQuery } from '../middleware/validate';
 import {
+  ORDER_APPROVAL_STATUSES,
   ORDER_CHANNELS,
   ORDER_STATUSES,
+  OrderApprovalStatus,
   OrderDocument,
   OrderLineItem,
+  OrderModel,
   OrderStatus,
 } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
@@ -38,6 +43,7 @@ const ALLOWED_STATUS_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = 
 
 const listOrdersQuerySchema = basePaginationSchema.extend({
   status: z.enum(ORDER_STATUSES).optional(),
+  approvalStatus: z.enum(ORDER_APPROVAL_STATUSES).optional(),
   channel: z.enum(ORDER_CHANNELS).optional(),
   search: z.string().trim().max(100).optional(),
   fromDate: z.string().datetime().optional(),
@@ -66,6 +72,11 @@ const updateOrderStatusSchema = z.object({
   status: z.enum(ORDER_STATUSES),
 });
 
+const reviewOrderApprovalSchema = z.object({
+  decision: z.enum(['APPROVE', 'REJECT']),
+  reason: z.string().trim().max(300).optional(),
+});
+
 function generateOrderNumber(): string {
   const now = new Date();
   const y = now.getUTCFullYear();
@@ -77,12 +88,19 @@ function generateOrderNumber(): string {
 
 function serializeOrder(order: OrderDocument, locale: SupportedLocale) {
   const statusKey = `orderStatus.${order.status}` as MessageKey;
+  const approvalStatus: OrderApprovalStatus = order.approvalStatus ?? 'NOT_REQUIRED';
+  const approvalKey = `orderApproval.${approvalStatus}` as MessageKey;
   return {
     id: order._id.toString(),
     outletId: order.outletId.toString(),
     orderNumber: order.orderNumber,
     status: order.status,
     statusLabel: translate(locale, statusKey),
+    approvalStatus,
+    approvalStatusLabel: translate(locale, approvalKey),
+    approvedById: order.approvedById ? order.approvedById.toString() : null,
+    approvedAt: order.approvedAt ?? null,
+    rejectionReason: order.rejectionReason ?? null,
     channel: order.channel,
     customerName: order.customerName,
     customerPhone: order.customerPhone ?? null,
@@ -115,6 +133,19 @@ orderRouter.get(
     // Customers may only view their own orders
     if (req.auth!.role === 'CUSTOMER') {
       filter.createdById = new Types.ObjectId(req.auth!.userId);
+    }
+
+    // Kitchen staff never see unapproved customer orders on the kitchen board
+    if (req.auth!.role === 'KITCHEN_STAFF') {
+      if (query.approvalStatus === 'PENDING_APPROVAL') {
+        filter.approvalStatus = '__NONE__';
+      } else if (query.approvalStatus) {
+        filter.approvalStatus = query.approvalStatus;
+      } else {
+        filter.approvalStatus = { $ne: 'PENDING_APPROVAL' };
+      }
+    } else if (query.approvalStatus) {
+      filter.approvalStatus = query.approvalStatus;
     }
 
     if (query.status) {
@@ -162,7 +193,11 @@ orderRouter.get(
   requirePermission('orders:read'),
   asyncHandler(async (req, res) => {
     const order = await req.tenant!.orders.findById(String(req.params.id ?? ''));
-    if (!order || (req.auth!.role === 'CUSTOMER' && order.createdById.toString() !== req.auth!.userId)) {
+    if (
+      !order ||
+      (req.auth!.role === 'CUSTOMER' && order.createdById.toString() !== req.auth!.userId) ||
+      (req.auth!.role === 'KITCHEN_STAFF' && order.approvalStatus === 'PENDING_APPROVAL')
+    ) {
       throw new AppError({
         statusCode: 404,
         code: 'NOT_FOUND',
@@ -185,9 +220,29 @@ orderRouter.get(
 orderRouter.post(
   '/',
   requirePermission('orders:create'),
+  createOrderRateLimiter,
   validateBody(createOrderSchema),
   asyncHandler(async (req, res) => {
     const input = req.body as z.infer<typeof createOrderSchema>;
+    const isCustomer = req.auth!.role === 'CUSTOMER';
+
+    // Cap unapproved orders per customer across ALL outlets
+    if (isCustomer) {
+      const maxUnapproved = getMaxUnapprovedCustomerOrders();
+      const pendingApprovalCount = await OrderModel.countDocuments({
+        createdById: new Types.ObjectId(req.auth!.userId),
+        approvalStatus: 'PENDING_APPROVAL',
+      }).exec();
+
+      if (pendingApprovalCount >= maxUnapproved) {
+        throw new AppError({
+          statusCode: 429,
+          code: 'UNAPPROVED_ORDER_LIMIT_REACHED',
+          messageKey: 'error.unapprovedOrderLimitReached',
+          messageParams: { max: maxUnapproved },
+        });
+      }
+    }
 
     // Fetch all referenced menu items strictly scoped to THIS outlet
     const uniqueIds = Array.from(new Set(input.items.map((item) => item.menuItemId)));
@@ -240,7 +295,11 @@ orderRouter.post(
     const created = await req.tenant!.orders.create({
       orderNumber: generateOrderNumber(),
       status: 'PENDING',
-      channel: req.auth!.role === 'CUSTOMER' ? 'DIRECT' : input.channel,
+      approvalStatus: isCustomer ? 'PENDING_APPROVAL' : 'NOT_REQUIRED',
+      approvedById: null,
+      approvedAt: null,
+      rejectionReason: null,
+      channel: isCustomer ? 'DIRECT' : input.channel,
       customerName: input.customerName,
       customerPhone: input.customerPhone,
       notes: input.notes,
@@ -253,6 +312,54 @@ orderRouter.post(
       success: true,
       message: req.t('common.created'),
       data: serializeOrder(created, req.locale),
+      meta: {
+        locale: req.locale,
+        requestId: req.requestId,
+      },
+    });
+  })
+);
+
+orderRouter.patch(
+  '/:id/approval',
+  requirePermission('orders:approve'),
+  validateBody(reviewOrderApprovalSchema),
+  asyncHandler(async (req, res) => {
+    const orderId = String(req.params.id ?? '');
+    const { decision, reason } = req.body as z.infer<typeof reviewOrderApprovalSchema>;
+
+    const order = await req.tenant!.orders.findById(orderId);
+    if (!order) {
+      throw new AppError({
+        statusCode: 404,
+        code: 'NOT_FOUND',
+        messageKey: 'error.notFound',
+      });
+    }
+
+    if (order.approvalStatus !== 'PENDING_APPROVAL') {
+      throw new AppError({
+        statusCode: 400,
+        code: 'ORDER_ALREADY_REVIEWED',
+        messageKey: 'error.orderAlreadyReviewed',
+      });
+    }
+
+    const isApprove = decision === 'APPROVE';
+    const updated = await req.tenant!.orders.updateById(order._id, {
+      $set: {
+        approvalStatus: isApprove ? 'APPROVED' : 'REJECTED',
+        approvedById: new Types.ObjectId(req.auth!.userId),
+        approvedAt: new Date(),
+        rejectionReason: !isApprove && reason ? reason : null,
+        ...(!isApprove ? { status: 'CANCELLED' } : {}),
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: req.t(isApprove ? 'order.approved' : 'order.rejected'),
+      data: serializeOrder(updated!, req.locale),
       meta: {
         locale: req.locale,
         requestId: req.requestId,
@@ -275,6 +382,15 @@ orderRouter.patch(
         statusCode: 404,
         code: 'NOT_FOUND',
         messageKey: 'error.notFound',
+      });
+    }
+
+    // Never allow the normal status endpoint to bypass customer order approval
+    if (order.approvalStatus === 'PENDING_APPROVAL') {
+      throw new AppError({
+        statusCode: 400,
+        code: 'ORDER_AWAITING_APPROVAL',
+        messageKey: 'error.orderAwaitingApproval',
       });
     }
 

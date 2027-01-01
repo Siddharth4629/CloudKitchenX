@@ -26,6 +26,12 @@
   "error.cannotModifySelf": "आप अपने स्वयं के खाते को निष्क्रिय या हटा नहीं सकते।",
   "error.branchRegistrationDisabled": "इस सर्वर पर सार्वजनिक शाखा पंजीकरण अक्षम है।",
   "error.outletRequired": "यह ईमेल एक से अधिक किचन में उपयोग किया गया है। साइन इन करने के लिए कृपया अपना रेस्टोरेंट चुनें।",
+  "error.rateLimitExceeded": "बहुत अधिक अनुरोध। कृपया थोड़ी देर प्रतीक्षा करें और पुनः प्रयास करें।",
+  "error.emailReservedForStaff": "यह ईमेल किचन स्टाफ खाते का है और इसका उपयोग ग्राहक साइन-अप के लिए नहीं किया जा सकता।",
+  "error.customerEmailConflict": "यह ईमेल पहले से ही एक ग्राहक खाते द्वारा उपयोग किया जा रहा है। कृपया स्टाफ के लिए अलग कार्य ईमेल उपयोग करें।",
+  "error.orderAwaitingApproval": "यह ग्राहक ऑर्डर अभी कैशियर या एडमिन की स्वीकृति की प्रतीक्षा में है।",
+  "error.orderAlreadyReviewed": "यह ऑर्डर स्वीकृति की प्रतीक्षा में नहीं है।",
+  "error.unapprovedOrderLimitReached": "आप स्वीकृति की प्रतीक्षा में अधिकतम {{max}} ऑर्डर की सीमा तक पहुँच गए हैं। कृपया वर्तमान ऑर्डर की समीक्षा होने तक प्रतीक्षा करें।",
 
   "validation.required": "{{field}} आवश्यक है।",
   "validation.invalidType": "{{field}} का डेटा प्रकार अमान्य है।",
@@ -45,6 +51,13 @@
   "common.updated": "संसाधन सफलतापूर्वक अपडेट किया गया।",
   "common.deleted": "संसाधन सफलतापूर्वक हटाया गया।",
   "common.fetched": "डेटा सफलतापूर्वक प्राप्त हुआ।",
+  "order.approved": "ग्राहक ऑर्डर स्वीकृत होकर किचन में भेज दिया गया है।",
+  "order.rejected": "ग्राहक ऑर्डर अस्वीकृत कर दिया गया।",
+
+  "orderApproval.NOT_REQUIRED": "काउंटर पर दर्ज",
+  "orderApproval.PENDING_APPROVAL": "स्वीकृति की प्रतीक्षा",
+  "orderApproval.APPROVED": "स्वीकृत",
+  "orderApproval.REJECTED": "अस्वीकृत",
 
   "orderStatus.PENDING": "लंबित",
   "orderStatus.CONFIRMED": "पुष्ट",

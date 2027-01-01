@@ -10,6 +10,7 @@ export type Permission =
   | 'menu:manage'
   | 'orders:read'
   | 'orders:create'
+  | 'orders:approve'
   | 'orders:update_status'
   | 'inventory:read'
   | 'inventory:manage';
@@ -23,6 +24,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
     'menu:manage',
     'orders:read',
     'orders:create',
+    'orders:approve',
     'orders:update_status',
     'inventory:read',
     'inventory:manage',
@@ -43,7 +45,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
     'orders:update_status',
     'inventory:read',
   ],
-  CASHIER: ['outlet:read', 'menu:read', 'orders:read', 'orders:create'],
+  CASHIER: ['outlet:read', 'menu:read', 'orders:read', 'orders:create', 'orders:approve'],
   CUSTOMER: ['outlet:read', 'menu:read', 'orders:read', 'orders:create'],
 };
 

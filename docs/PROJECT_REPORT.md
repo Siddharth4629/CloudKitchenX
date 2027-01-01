@@ -21,6 +21,7 @@ The application supports **English (`en`), Hindi (`hi`), and Gujarati (`gu`)** a
 | `001_initial_schema_and_indexes` | Creates collections, strict `$jsonSchema` validators, and tenant-first compound indexes |
 | `002_add_customer_role` | Adds the least-privilege `CUSTOMER` role to the `users` validator |
 | `003_menu_item_image_url` | Adds optional `imageUrl` validation to the `menu_items` validator |
+| `004_order_approval_workflow` | Adds `approvalStatus` workflow fields, backfills existing orders to `NOT_REQUIRED`, and creates approval indexes |
 
 ---
 
@@ -55,9 +56,11 @@ The application supports **English (`en`), Hindi (`hi`), and Gujarati (`gu`)** a
 - Harmonized Light and Dark theme semantic tokens and updated all status, dietary, availability, and stock badges to pair a colored indicator dot with clear localized text.
 - Added safe `imageUrl` support on `MenuItem` (rejects `javascript:`, `data:`, and traversal URLs), seeded local SVG dish artwork (`public/images/dish-bowl.svg`, `dish-drink.svg`, `dish-wrap.svg`), and wired automatic fallback to `public/images/dish-placeholder.svg`.
 
-### Phase 4: Documentation & CI
-- Updated `README.md` with current security flags, role workflows, environment variables, and screenshot placeholders (`docs/screenshots/README.md`).
-- Added GitHub Actions CI (`.github/workflows/ci.yml`) running Node 22 + MongoDB 8.0 for typecheck, build, migrations, seeding, and full integration tests on every push and pull request.
+### Phase 4 & Hardening: Rate Limiting, Staff Protection, Order Approval, Docs & CI
+- Added env-configurable rate limiting (`express-rate-limit`) with `TRUST_PROXY` support and localized `429 RATE_LIMIT_EXCEEDED` responses (`en`/`hi`/`gu`) across login (IP+email + IP cap), customer sign-up, refresh, branch registration, outlet switching, and per-user order creation (with high staff headroom).
+- Protected staff logins: blocked staff emails on customer sign-up (`409`), reported customer-email collisions on staff/branch creation without deleting accounts (`409` + `npm run db:check-conflicts`), and verified passwords before revealing multi-outlet existence (`401` on wrong password).
+- Added customer order approval workflow (`PENDING_APPROVAL` → `APPROVED` / `REJECTED`): unapproved customer orders stay off the Kitchen Board, `PATCH /api/v1/orders/:id/status` cannot bypass approval, only the outlet's `CASHIER` or `OUTLET_ADMIN` can review them, and `MAX_UNAPPROVED_CUSTOMER_ORDERS` caps unapproved orders per customer across all outlets.
+- Added Swiggy/Zomato-style **Restaurants** browser for customers, audited and fixed `390px` / `768px` / `1280px` Light & Dark layout issues, updated `README.md`, `openapi.yaml`, and `.github/workflows/ci.yml`.
 
 ---
 
@@ -65,7 +68,7 @@ The application supports **English (`en`), Hindi (`hi`), and Gujarati (`gu`)** a
 - **TypeScript Typecheck (`npm run typecheck`):** Passed (0 errors)
 - **Production Build (`npm run build`):** Passed (0 errors)
 - **OpenAPI Spec Export (`npm run docs:export`):** Synced `openapi.yaml`
-- **Automated Test Suite (`npm test`):** **8 test files passed, 58/58 tests passed**
+- **Automated Test Suite (`npm test`):** **11 test files passed, 70/70 tests passed**
   - `tests/day1-foundation.test.ts` (7 tests)
   - `tests/day2-auth-rbac-tenant.test.ts` (10 tests)
   - `tests/day3-crud-pagination-i18n.test.ts` (8 tests)
@@ -74,3 +77,6 @@ The application supports **English (`en`), Hindi (`hi`), and Gujarati (`gu`)** a
   - `tests/phase1-security.test.ts` (10 tests)
   - `tests/phase2-ease-of-use.test.ts` (7 tests)
   - `tests/phase3-design-menu-images.test.ts` (5 tests)
+  - `tests/task1-rate-limiting.test.ts` (6 tests)
+  - `tests/task2-protect-staff-login.test.ts` (4 tests)
+  - `tests/task3-order-approval.test.ts` (2 tests)

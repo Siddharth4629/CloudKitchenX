@@ -4,6 +4,7 @@ import express from 'express';
 import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yaml';
+import { getTrustProxySetting } from './config/env';
 import { openApiSpec } from './docs/openapi';
 import { errorHandlerMiddleware } from './middleware/errorHandler';
 import { localeMiddleware } from './middleware/locale';
@@ -13,6 +14,7 @@ import { apiV1Router } from './routes';
 
 export function createApp(): express.Express {
   const app = express();
+  app.set('trust proxy', getTrustProxySetting());
   const openApiYaml = YAML.stringify(openApiSpec);
   const publicDir = resolve(process.cwd(), 'public');
 

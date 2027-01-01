@@ -128,6 +128,8 @@ body {
   gap: 0.4rem;
   border-radius: 8px;
   padding: 0 0.6rem;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .lang-select-wrap.dark {
@@ -150,6 +152,9 @@ body {
   padding: 0.4rem 0.15rem;
   outline: none;
   cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
 }
 
 .lang-select.dark {
@@ -557,18 +562,23 @@ body {
 .btn-danger-soft {
   background: var(--danger-soft);
   color: var(--danger);
-  border-color: #fecaca;
+  border-color: var(--danger-border);
 }
 
 .btn-ghost-dark {
-  background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .btn-ghost-dark:hover {
-  background: rgba(220, 38, 38, 0.2);
-  border-color: rgba(220, 38, 38, 0.45);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+#logoutBtn:hover {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
 }
 
 /* ==================== APP SHELL ==================== */
@@ -655,7 +665,8 @@ body {
   padding-left: 0;
   padding-right: 0;
   width: 44px;
-  height: 40px;
+  height: 44px;
+  min-height: 44px;
 }
 
 .app-shell.sidebar-collapsed .sidebar-footer {
@@ -935,7 +946,7 @@ body {
 /* ==================== KPI STRIP ==================== */
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.95rem;
   margin-bottom: 1.25rem;
 }
@@ -1069,9 +1080,9 @@ body {
 }
 
 .filter-chip.active {
-  background: var(--ink);
+  background: var(--accent);
   color: #ffffff;
-  border-color: var(--ink);
+  border-color: var(--accent);
 }
 
 /* ==================== TAGS, CARDS & TABLES ==================== */
@@ -1200,6 +1211,20 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.restaurant-card {
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.restaurant-card.is-selected {
+  border-color: var(--ok-border);
+  box-shadow: 0 0 0 2px var(--ok-soft);
+}
+
+.branch-card .btn-ghost-dark {
+  margin-top: var(--space-2);
+}
+
 .end-justify {
   justify-content: flex-end;
 }
@@ -1233,7 +1258,7 @@ body {
   flex: 1;
   height: 4px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: var(--border);
 }
 
 .step-seg.done {
@@ -1461,8 +1486,8 @@ body {
 
 .kitchen-board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(230px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
   align-items: start;
 }
 
@@ -1549,6 +1574,36 @@ body {
   background: var(--warn-soft);
   color: var(--warn);
   font-weight: 500;
+}
+
+.ticket-note.rejected {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.approval-panel {
+  margin-bottom: var(--space-4);
+  border-color: var(--warn-border);
+}
+
+.approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.approval-reason-input {
+  flex: 1 1 200px;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 0.86rem;
 }
 
 .ticket-actions {
@@ -1733,9 +1788,7 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
   .sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
+    position: relative;
     height: auto;
     padding: var(--space-3) var(--space-4);
     gap: var(--space-3);
@@ -1763,10 +1816,12 @@ select:focus-visible {
   }
   .nav-item {
     flex: 0 0 auto;
+    width: auto;
     white-space: nowrap;
     padding: 0 var(--space-3);
   }
   .topbar {
+    position: relative;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-3);
@@ -1775,6 +1830,12 @@ select:focus-visible {
   .topbar-right {
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  #customerSwitchOutletWrap {
+    flex: 1 1 100%;
+  }
+  #customerSwitchOutletSelect {
+    width: 100%;
   }
   .search-wrap {
     flex: 1 1 100%;
@@ -1803,11 +1864,26 @@ select:focus-visible {
   .auth-hero {
     padding: var(--space-5);
   }
+  .auth-hero-body h1 {
+    font-size: 1.75rem;
+  }
   .auth-panel {
     padding: var(--space-4);
   }
   .auth-card {
-    padding: var(--space-5);
+    padding: var(--space-4);
+  }
+  .workspace-body {
+    padding: var(--space-3);
+  }
+  .panel-card {
+    padding: var(--space-4);
+  }
+  .approval-actions .head-actions {
+    width: 100%;
+  }
+  .approval-actions .head-actions .btn {
+    flex: 1 1 0;
   }
   .partner-banner {
     flex-direction: column;

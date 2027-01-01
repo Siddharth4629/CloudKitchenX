@@ -1,8 +1,10 @@
 import { Document, Schema, Types, model } from 'mongoose';
 import { LocalizedText } from '../i18n/types';
 import {
+  ORDER_APPROVAL_STATUSES,
   ORDER_CHANNELS,
   ORDER_STATUSES,
+  OrderApprovalStatus,
   OrderChannel,
   OrderStatus,
   localizedTextSchema,
@@ -22,6 +24,10 @@ export interface OrderDocument extends Document {
   outletId: Types.ObjectId;
   orderNumber: string;
   status: OrderStatus;
+  approvalStatus: OrderApprovalStatus;
+  approvedById?: Types.ObjectId | null;
+  approvedAt?: Date | null;
+  rejectionReason?: string | null;
   channel: OrderChannel;
   customerName: string;
   customerPhone?: string;
@@ -56,6 +62,15 @@ const orderSchema = new Schema<OrderDocument>(
     },
     orderNumber: { type: String, required: true, trim: true, uppercase: true, maxlength: 40 },
     status: { type: String, enum: ORDER_STATUSES, default: 'PENDING' },
+    approvalStatus: {
+      type: String,
+      enum: ORDER_APPROVAL_STATUSES,
+      default: 'NOT_REQUIRED',
+      required: true,
+    },
+    approvedById: { type: Schema.Types.ObjectId, ref: 'User', required: false, default: null },
+    approvedAt: { type: Date, required: false, default: null },
+    rejectionReason: { type: String, trim: true, maxlength: 300, required: false, default: null },
     channel: { type: String, enum: ORDER_CHANNELS, default: 'DIRECT' },
     customerName: { type: String, required: true, trim: true, maxlength: 120 },
     customerPhone: { type: String, trim: true, maxlength: 24 },
@@ -86,6 +101,14 @@ orderSchema.index(
 orderSchema.index(
   { outletId: 1, createdById: 1 },
   { name: 'orders_outlet_created_by_idx' }
+);
+orderSchema.index(
+  { createdById: 1, approvalStatus: 1 },
+  { name: 'orders_created_by_approval_idx' }
+);
+orderSchema.index(
+  { outletId: 1, approvalStatus: 1, createdAt: -1 },
+  { name: 'orders_outlet_approval_created_idx' }
 );
 
 export const OrderModel = model<OrderDocument>('Order', orderSchema);

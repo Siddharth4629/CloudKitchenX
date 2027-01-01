@@ -1,16 +1,16 @@
 const FALLBACK_OUTLETS = [
-  { code: 'CKX-AMD-01', label: 'Kathiyawadi Spice Kitchen (Ahmedabad)' },
-  { code: 'CKX-AMD-02', label: 'Saffron Tandoor House (Ahmedabad)' },
-  { code: 'CKX-SRT-03', label: 'Surti Zayka Cloud Kitchen (Surat)' },
-  { code: 'CKX-VAD-04', label: 'Royal Thali Express (Vadodara)' },
-  { code: 'CKX-MUM-05', label: 'Bombay Curry Co. (Mumbai)' },
-  { code: 'CKX-MUM-06', label: 'Coastal Flame Bistro (Mumbai)' },
-  { code: 'CKX-PUN-07', label: 'Deccan Bowl Kitchen (Pune)' },
-  { code: 'CKX-DEL-08', label: 'Dilli Darbar Kitchens (New Delhi)' },
-  { code: 'CKX-GUR-09', label: 'Urban Kebabs & Bowls (Gurugram)' },
-  { code: 'CKX-JAI-10', label: 'Rajwada Spice Trail (Jaipur)' },
-  { code: 'CKX-BLR-11', label: 'Filter Kaapi & Dosa Lab (Bengaluru)' },
-  { code: 'CKX-HYD-12', label: 'Nizam Biryani House (Hyderabad)' },
+  { code: 'CKX-AMD-01', name: 'Kathiyawadi Spice Kitchen', city: 'Ahmedabad', state: 'Gujarat', label: 'Kathiyawadi Spice Kitchen (Ahmedabad)' },
+  { code: 'CKX-AMD-02', name: 'Saffron Tandoor House', city: 'Ahmedabad', state: 'Gujarat', label: 'Saffron Tandoor House (Ahmedabad)' },
+  { code: 'CKX-SRT-03', name: 'Surti Zayka Cloud Kitchen', city: 'Surat', state: 'Gujarat', label: 'Surti Zayka Cloud Kitchen (Surat)' },
+  { code: 'CKX-VAD-04', name: 'Royal Thali Express', city: 'Vadodara', state: 'Gujarat', label: 'Royal Thali Express (Vadodara)' },
+  { code: 'CKX-MUM-05', name: 'Bombay Curry Co.', city: 'Mumbai', state: 'Maharashtra', label: 'Bombay Curry Co. (Mumbai)' },
+  { code: 'CKX-MUM-06', name: 'Coastal Flame Bistro', city: 'Mumbai', state: 'Maharashtra', label: 'Coastal Flame Bistro (Mumbai)' },
+  { code: 'CKX-PUN-07', name: 'Deccan Bowl Kitchen', city: 'Pune', state: 'Maharashtra', label: 'Deccan Bowl Kitchen (Pune)' },
+  { code: 'CKX-DEL-08', name: 'Dilli Darbar Kitchens', city: 'New Delhi', state: 'Delhi', label: 'Dilli Darbar Kitchens (New Delhi)' },
+  { code: 'CKX-GUR-09', name: 'Urban Kebabs & Bowls', city: 'Gurugram', state: 'Haryana', label: 'Urban Kebabs & Bowls (Gurugram)' },
+  { code: 'CKX-JAI-10', name: 'Rajwada Spice Trail', city: 'Jaipur', state: 'Rajasthan', label: 'Rajwada Spice Trail (Jaipur)' },
+  { code: 'CKX-BLR-11', name: 'Filter Kaapi & Dosa Lab', city: 'Bengaluru', state: 'Karnataka', label: 'Filter Kaapi & Dosa Lab (Bengaluru)' },
+  { code: 'CKX-HYD-12', name: 'Nizam Biryani House', city: 'Hyderabad', state: 'Telangana', label: 'Nizam Biryani House (Hyderabad)' },
 ];
 
 const UI_STRINGS = {
@@ -70,6 +70,15 @@ const UI_STRINGS = {
     soundOn: 'Sound On',
     soundOff: 'Muted',
     activeBranchLabel: 'YOUR KITCHEN',
+    orderingFromLabel: 'ORDERING FROM',
+    changeRestaurantBtn: 'Change Restaurant',
+    tabRestaurants: 'Restaurants',
+    restaurantsTitle: 'Choose a Restaurant to Order From',
+    restaurantsSubtitle: 'Pick any cloud kitchen below to browse its menu and place your order.',
+    allCities: 'All Cities',
+    selectedRestaurantBadge: 'Selected',
+    browseMenuOrderBtn: 'View Menu & Order →',
+    emptyRestaurants: 'No restaurants match your filter.',
     logout: 'Sign Out',
     tabOverview: 'Overview',
     tabNewOrder: 'New Order',
@@ -119,6 +128,14 @@ const UI_STRINGS = {
     actMarkReady: 'Mark Ready',
     actComplete: 'Handed Over',
     cancelOrder: 'Cancel Order',
+    pendingApprovalsTitle: 'Customer Orders Waiting Approval',
+    approveOrderBtn: 'Approve Order',
+    rejectOrderBtn: 'Reject',
+    rejectionReasonPlaceholder: 'Reason if rejecting (optional)',
+    approvalWaiting: 'Waiting for Approval',
+    approvalAccepted: 'Accepted',
+    approvalRejected: 'Rejected',
+    rejectionReasonPrefix: 'Reason:',
     menuItemsTitle: 'Kitchen Menu',
     allCategories: 'All Categories',
     allDietary: 'All Food Types',
@@ -228,6 +245,15 @@ const UI_STRINGS = {
     soundOn: 'आवाज़ चालू',
     soundOff: 'म्यूट',
     activeBranchLabel: 'आपका किचन',
+    orderingFromLabel: 'ऑर्डर रेस्टोरेंट',
+    changeRestaurantBtn: 'रेस्टोरेंट बदलें',
+    tabRestaurants: 'रेस्टोरेंट',
+    restaurantsTitle: 'ऑर्डर करने के लिए रेस्टोरेंट चुनें',
+    restaurantsSubtitle: 'मेन्यू देखने और ऑर्डर देने के लिए नीचे कोई भी क्लाउड किचन चुनें।',
+    allCities: 'सभी शहर',
+    selectedRestaurantBadge: 'चयनित',
+    browseMenuOrderBtn: 'मेन्यू देखें और ऑर्डर करें →',
+    emptyRestaurants: 'फ़िल्टर के अनुसार कोई रेस्टोरेंट नहीं मिला।',
     logout: 'साइन आउट',
     tabOverview: 'सारांश',
     tabNewOrder: 'नया ऑर्डर',
@@ -277,6 +303,14 @@ const UI_STRINGS = {
     actMarkReady: 'तैयार चिह्नित करें',
     actComplete: 'सौंप दिया गया',
     cancelOrder: 'ऑर्डर रद्द करें',
+    pendingApprovalsTitle: 'स्वीकृति के लिए ग्राहक ऑर्डर',
+    approveOrderBtn: 'ऑर्डर स्वीकार करें',
+    rejectOrderBtn: 'अस्वीकार करें',
+    rejectionReasonPlaceholder: 'अस्वीकार करने का कारण (वैकल्पिक)',
+    approvalWaiting: 'स्वीकृति की प्रतीक्षा',
+    approvalAccepted: 'स्वीकृत',
+    approvalRejected: 'अस्वीकृत',
+    rejectionReasonPrefix: 'कारण:',
     menuItemsTitle: 'किचन मेन्यू',
     allCategories: 'सभी श्रेणियाँ',
     allDietary: 'सभी प्रकार',
@@ -386,6 +420,15 @@ const UI_STRINGS = {
     soundOn: 'અવાજ ચાલુ',
     soundOff: 'મ્યૂટ',
     activeBranchLabel: 'તમારું કિચન',
+    orderingFromLabel: 'ઓર્ડર રેસ્ટોરન્ટ',
+    changeRestaurantBtn: 'રેસ્ટોરન્ટ બદલો',
+    tabRestaurants: 'રેસ્ટોરન્ટ્સ',
+    restaurantsTitle: 'ઓર્ડર કરવા માટે રેસ્ટોરન્ટ પસંદ કરો',
+    restaurantsSubtitle: 'મેનુ જોવા અને ઓર્ડર આપવા માટે નીચેનું કોઈપણ ક્લાઉડ કિચન પસંદ કરો.',
+    allCities: 'બધા શહેરો',
+    selectedRestaurantBadge: 'પસંદ કરેલ',
+    browseMenuOrderBtn: 'મેનુ જુઓ અને ઓર્ડર કરો →',
+    emptyRestaurants: 'ફિલ્ટર મુજબ કોઈ રેસ્ટોરન્ટ મળ્યું નથી.',
     logout: 'સાઇન આઉટ',
     tabOverview: 'સારાંશ',
     tabNewOrder: 'નવો ઓર્ડર',
@@ -435,6 +478,14 @@ const UI_STRINGS = {
     actMarkReady: 'તૈયાર માર્ક કરો',
     actComplete: 'સોંપી દીધો',
     cancelOrder: 'ઓર્ડર રદ કરો',
+    pendingApprovalsTitle: 'મંજૂરી માટે ગ્રાહક ઓર્ડર્સ',
+    approveOrderBtn: 'ઓર્ડર મંજૂર કરો',
+    rejectOrderBtn: 'નામંજૂર',
+    rejectionReasonPlaceholder: 'નામંજૂર કરવાનું કારણ (વૈકલ્પિક)',
+    approvalWaiting: 'મંજૂરીની રાહમાં',
+    approvalAccepted: 'સ્વીકૃત',
+    approvalRejected: 'નામંજૂર',
+    rejectionReasonPrefix: 'કારણ:',
     menuItemsTitle: 'કિચન મેનુ',
     allCategories: 'બધી કેટેગરીઝ',
     allDietary: 'બધા પ્રકાર',
@@ -503,7 +554,7 @@ const ROLE_NAV_ACCESS = {
   KITCHEN_MANAGER: ['overview', 'kitchen-board', 'menu', 'inventory'],
   KITCHEN_STAFF: ['kitchen-board', 'menu', 'inventory'],
   CASHIER: ['new-order', 'kitchen-board', 'menu'],
-  CUSTOMER: ['new-order', 'menu'],
+  CUSTOMER: ['restaurants', 'menu', 'new-order'],
 };
 
 const ROLE_DEFAULT_HOME = {
@@ -511,7 +562,7 @@ const ROLE_DEFAULT_HOME = {
   KITCHEN_MANAGER: 'overview',
   KITCHEN_STAFF: 'kitchen-board',
   CASHIER: 'new-order',
-  CUSTOMER: 'new-order',
+  CUSTOMER: 'restaurants',
 };
 
 const NEXT_STEP_CONFIG = {
@@ -531,6 +582,7 @@ const state = {
   authMode: 'signin',
   outletPickerOpen: false,
   activeTab: 'overview',
+  selectedCity: '',
   selectedCategoryId: '',
   searchQuery: '',
   token: null,
@@ -682,6 +734,7 @@ function initialsOf(name) {
 
 function updateHeaderTitle() {
   const titleMap = {
+    restaurants: 'tabRestaurants',
     overview: 'tabOverview',
     'new-order': 'tabNewOrder',
     'kitchen-board': 'tabKitchenBoard',
@@ -762,6 +815,7 @@ function populateOutletSelects(preferredCode) {
   const outletSelect = document.getElementById('outletSelect');
   const demoOutletSelect = document.getElementById('demoOutletSelect');
   const switchOutletSelect = document.getElementById('customerSwitchOutletSelect');
+  const orderOutletSelect = document.getElementById('orderOutletSelect');
   const prevLogin = preferredCode || outletSelect.value;
   const prevDemo = preferredCode || demoOutletSelect.value;
   const prevSwitch =
@@ -776,6 +830,7 @@ function populateOutletSelects(preferredCode) {
 
   demoOutletSelect.replaceChildren();
   if (switchOutletSelect) switchOutletSelect.replaceChildren();
+  if (orderOutletSelect) orderOutletSelect.replaceChildren();
 
   state.outlets.forEach((o) => {
     const opt1 = createEl('option', '', o.label);
@@ -791,6 +846,11 @@ function populateOutletSelects(preferredCode) {
       opt3.value = o.code;
       switchOutletSelect.appendChild(opt3);
     }
+    if (orderOutletSelect) {
+      const opt4 = createEl('option', '', o.label);
+      opt4.value = o.code;
+      orderOutletSelect.appendChild(opt4);
+    }
   });
 
   if (prevLogin && state.outlets.some((o) => o.code === prevLogin)) {
@@ -802,6 +862,129 @@ function populateOutletSelects(preferredCode) {
   if (switchOutletSelect && prevSwitch && state.outlets.some((o) => o.code === prevSwitch)) {
     switchOutletSelect.value = prevSwitch;
   }
+  if (orderOutletSelect && prevSwitch && state.outlets.some((o) => o.code === prevSwitch)) {
+    orderOutletSelect.value = prevSwitch;
+  }
+
+  const badgeEl = document.getElementById('badgeRestaurants');
+  if (badgeEl) badgeEl.textContent = String(state.outlets.length);
+  renderRestaurantsView();
+}
+
+async function switchCustomerOutlet(outletCode, targetTab) {
+  if (!state.token || !state.user || state.user.role !== 'CUSTOMER') return;
+  if (!outletCode) return;
+
+  if (state.outlet && state.outlet.code === outletCode) {
+    if (targetTab) switchTab(targetTab);
+    return;
+  }
+
+  try {
+    const res = await apiFetch('/api/v1/auth/switch-outlet', {
+      method: 'POST',
+      body: JSON.stringify({ outletCode }),
+    });
+    state.token = res.data.accessToken;
+    state.outlet = res.data.outlet;
+    state.selectedCategoryId = '';
+    showToast(`${state.outlet.name} (${state.outlet.city})`);
+    await refreshDashboard();
+    if (targetTab) {
+      switchTab(targetTab);
+    }
+  } catch (err) {
+    if (state.outlet) {
+      const switchSel = document.getElementById('customerSwitchOutletSelect');
+      const orderSel = document.getElementById('orderOutletSelect');
+      if (switchSel) switchSel.value = state.outlet.code;
+      if (orderSel) orderSel.value = state.outlet.code;
+    }
+    showToast(err.message, true);
+  }
+}
+
+function renderRestaurantsView() {
+  const chipsEl = document.getElementById('cityFilterChips');
+  const gridEl = document.getElementById('restaurantsGrid');
+  if (!chipsEl || !gridEl) return;
+
+  const cities = Array.from(new Set(state.outlets.map((o) => o.city).filter(Boolean)));
+  chipsEl.replaceChildren();
+
+  const allChip = createEl(
+    'button',
+    `filter-chip ${state.selectedCity === '' ? 'active' : ''}`,
+    t('allCities')
+  );
+  allChip.type = 'button';
+  allChip.addEventListener('click', () => {
+    state.selectedCity = '';
+    renderRestaurantsView();
+  });
+  chipsEl.appendChild(allChip);
+
+  cities.forEach((city) => {
+    const chip = createEl(
+      'button',
+      `filter-chip ${state.selectedCity === city ? 'active' : ''}`,
+      city
+    );
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      state.selectedCity = city;
+      renderRestaurantsView();
+    });
+    chipsEl.appendChild(chip);
+  });
+
+  const q = state.searchQuery.toLowerCase();
+  const filtered = state.outlets.filter((o) => {
+    if (state.selectedCity && o.city !== state.selectedCity) return false;
+    if (q) {
+      const hay = `${o.name || ''} ${o.city || ''} ${o.state || ''} ${o.code}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  gridEl.replaceChildren();
+  if (filtered.length === 0) {
+    renderEmptyBox(gridEl, t('emptyRestaurants'));
+    return;
+  }
+
+  filtered.forEach((outletItem) => {
+    const isCurrent = Boolean(state.outlet && state.outlet.code === outletItem.code);
+    const card = createEl('div', `entity-card restaurant-card${isCurrent ? ' is-selected' : ''}`);
+
+    const topRow = createEl('div', 'row-between');
+    topRow.appendChild(createEl('strong', 'menu-card-title', outletItem.name || outletItem.label));
+    if (isCurrent) {
+      topRow.appendChild(buildStatusBadge('ok', t('selectedRestaurantBadge')));
+    } else {
+      topRow.appendChild(createEl('span', 'mono', outletItem.code));
+    }
+    card.appendChild(topRow);
+
+    const locText = outletItem.state
+      ? `${outletItem.city}, ${outletItem.state}`
+      : outletItem.city || '';
+    if (locText) {
+      card.appendChild(createEl('div', 'meta-line', locText));
+    }
+
+    const actionBtn = createEl(
+      'button',
+      `btn ${isCurrent ? 'btn-secondary' : 'btn-primary'} full-btn`,
+      t('browseMenuOrderBtn')
+    );
+    actionBtn.type = 'button';
+    actionBtn.addEventListener('click', () => void switchCustomerOutlet(outletItem.code, 'menu'));
+    card.appendChild(actionBtn);
+
+    gridEl.appendChild(card);
+  });
 }
 
 async function fetchAuthConfig() {
@@ -824,6 +1007,9 @@ async function fetchLiveOutlets(preferredCode) {
     if (Array.isArray(res.data) && res.data.length > 0) {
       state.outlets = res.data.map((o) => ({
         code: o.code,
+        name: o.name,
+        city: o.city,
+        state: o.state,
         label: `${o.name} (${o.city})`,
       }));
     }
@@ -889,7 +1075,15 @@ function applyTranslations() {
   applyTheme();
   if (state.user) {
     document.getElementById('userRole').textContent = friendlyRole(state.user.role);
+    const branchLabel = document.getElementById('sidebarBranchLabel');
+    if (branchLabel) {
+      branchLabel.textContent =
+        state.user.role === 'CUSTOMER' ? t('orderingFromLabel') : t('activeBranchLabel');
+    }
     applyRoleNavigation();
+    if (state.user.role === 'CUSTOMER') {
+      renderRestaurantsView();
+    }
   }
   updateHeaderTitle();
 }
@@ -1105,6 +1299,79 @@ async function loadMenu() {
   }
 }
 
+function approvalStatusVariant(approvalStatus) {
+  if (approvalStatus === 'PENDING_APPROVAL') return 'warn';
+  if (approvalStatus === 'APPROVED') return 'ok';
+  if (approvalStatus === 'REJECTED') return 'danger';
+  return 'info';
+}
+
+function buildApprovalCard(order) {
+  const card = createEl('div', 'entity-card approval-card');
+  card.setAttribute('data-order-id', order.id);
+
+  const topRow = createEl('div', 'row-between');
+  const titleGroup = createEl('div');
+  titleGroup.appendChild(createEl('strong', 'mono', order.orderNumber));
+  titleGroup.appendChild(createEl('span', 'meta-line', ` · ${order.customerName}`));
+  topRow.appendChild(titleGroup);
+  topRow.appendChild(
+    buildStatusBadge('warn', order.approvalStatusLabel || t('approvalWaiting'))
+  );
+  card.appendChild(topRow);
+
+  const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
+  const midRow = createEl('div', 'row-between');
+  midRow.appendChild(createEl('span', 'meta-line', itemsText));
+  midRow.appendChild(createEl('span', 'price-tag tabular', formatRupees(order.totalPaise)));
+  card.appendChild(midRow);
+
+  if (order.notes) {
+    card.appendChild(createEl('div', 'ticket-note', order.notes));
+  }
+
+  const controls = createEl('div', 'approval-actions');
+  const reasonInput = createEl('input', 'approval-reason-input');
+  reasonInput.type = 'text';
+  reasonInput.maxLength = 300;
+  reasonInput.placeholder = t('rejectionReasonPlaceholder');
+
+  const btnGroup = createEl('div', 'head-actions');
+  const approveBtn = createEl('button', 'btn btn-primary btn-sm', t('approveOrderBtn'));
+  approveBtn.type = 'button';
+  approveBtn.addEventListener('click', () => void reviewCustomerOrder(order.id, 'APPROVE'));
+
+  const rejectBtn = createEl('button', 'btn btn-danger-soft btn-sm', t('rejectOrderBtn'));
+  rejectBtn.type = 'button';
+  rejectBtn.addEventListener('click', () =>
+    void reviewCustomerOrder(order.id, 'REJECT', reasonInput.value.trim())
+  );
+
+  btnGroup.appendChild(approveBtn);
+  btnGroup.appendChild(rejectBtn);
+  controls.appendChild(reasonInput);
+  controls.appendChild(btnGroup);
+  card.appendChild(controls);
+
+  return card;
+}
+
+async function reviewCustomerOrder(orderId, decision, reason) {
+  try {
+    const res = await apiFetch(`/api/v1/orders/${orderId}/approval`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        decision,
+        ...(reason ? { reason } : {}),
+      }),
+    });
+    showToast(res.message);
+    await loadOrders(true);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
 function buildCompactOrderCard(order, allowActions) {
   const card = createEl(
     'div',
@@ -1119,7 +1386,20 @@ function buildCompactOrderCard(order, allowActions) {
     createEl('span', 'meta-line', ` · ${order.customerName} · ${friendlyChannel(order.channel)}`)
   );
   topRow.appendChild(titleGroup);
-  topRow.appendChild(buildStatusBadge(orderStatusVariant(order.status), order.statusLabel));
+
+  const badgesWrap = createEl('div', 'head-actions');
+  if (order.approvalStatus && order.approvalStatus !== 'NOT_REQUIRED') {
+    badgesWrap.appendChild(
+      buildStatusBadge(
+        approvalStatusVariant(order.approvalStatus),
+        order.approvalStatusLabel || order.approvalStatus
+      )
+    );
+  }
+  if (order.approvalStatus !== 'PENDING_APPROVAL' && order.approvalStatus !== 'REJECTED') {
+    badgesWrap.appendChild(buildStatusBadge(orderStatusVariant(order.status), order.statusLabel));
+  }
+  topRow.appendChild(badgesWrap);
   card.appendChild(topRow);
 
   const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
@@ -1132,7 +1412,15 @@ function buildCompactOrderCard(order, allowActions) {
     card.appendChild(createEl('div', 'ticket-note', order.notes));
   }
 
-  if (allowActions && NEXT_STEP_CONFIG[order.status]) {
+  if (order.rejectionReason) {
+    card.appendChild(
+      createEl('div', 'ticket-note rejected', `${t('rejectionReasonPrefix')} ${order.rejectionReason}`)
+    );
+  }
+
+  const isKitchenReady =
+    order.approvalStatus !== 'PENDING_APPROVAL' && order.approvalStatus !== 'REJECTED';
+  if (allowActions && isKitchenReady && NEXT_STEP_CONFIG[order.status]) {
     const step = NEXT_STEP_CONFIG[order.status];
     const actions = createEl('div', 'head-actions');
     const nextBtn = createEl('button', 'btn btn-primary btn-sm', t(step.labelKey));
@@ -1193,6 +1481,38 @@ function renderOrderViews() {
   const orders = state.orders;
   const canUpdateStatus =
     state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER', 'KITCHEN_STAFF'].includes(state.user.role);
+  const canApproveOrders =
+    state.user && ['OUTLET_ADMIN', 'CASHIER'].includes(state.user.role);
+
+  const awaitingApproval = orders.filter((o) => o.approvalStatus === 'PENDING_APPROVAL');
+  const kitchenOrders = orders.filter((o) => o.approvalStatus !== 'PENDING_APPROVAL');
+
+  // Render Approval Queue for Cashiers & Outlet Admins only
+  const approvalTargets = [
+    {
+      panelId: 'overviewApprovalPanel',
+      listId: 'overviewApprovalList',
+      countId: 'overviewApprovalCount',
+    },
+    {
+      panelId: 'newOrderApprovalPanel',
+      listId: 'newOrderApprovalList',
+      countId: 'newOrderApprovalCount',
+    },
+  ];
+  approvalTargets.forEach(({ panelId, listId, countId }) => {
+    const panelEl = document.getElementById(panelId);
+    const listEl = document.getElementById(listId);
+    const countEl = document.getElementById(countId);
+    if (!panelEl || !listEl || !countEl) return;
+    const shouldShow = Boolean(canApproveOrders && awaitingApproval.length > 0);
+    panelEl.classList.toggle('hidden', !shouldShow);
+    countEl.textContent = String(awaitingApproval.length);
+    listEl.replaceChildren();
+    if (shouldShow) {
+      awaitingApproval.forEach((order) => listEl.appendChild(buildApprovalCard(order)));
+    }
+  });
 
   const byStatus = {
     PENDING: [],
@@ -1202,8 +1522,11 @@ function renderOrderViews() {
     HISTORY: [],
   };
 
-  orders.forEach((order) => {
-    if (order.status in byStatus) {
+  // Unapproved customer orders never enter the kitchen board
+  kitchenOrders.forEach((order) => {
+    if (order.approvalStatus === 'REJECTED') {
+      byStatus.HISTORY.push(order);
+    } else if (order.status in byStatus) {
       byStatus[order.status].push(order);
     } else {
       byStatus.HISTORY.push(order);
@@ -1611,13 +1934,29 @@ async function refreshDashboard() {
   document.getElementById('toggleAddItemBtn').classList.toggle('hidden', !canManageMenu);
   document.getElementById('orderChannelField').classList.toggle('hidden', isCustomer);
   document.getElementById('soundToggleBtn').classList.toggle('hidden', isCustomer);
+
+  const branchLabel = document.getElementById('sidebarBranchLabel');
+  if (branchLabel) {
+    branchLabel.textContent = isCustomer ? t('orderingFromLabel') : t('activeBranchLabel');
+  }
+  const changeOutletBtn = document.getElementById('sidebarChangeOutletBtn');
+  if (changeOutletBtn) {
+    changeOutletBtn.classList.toggle('hidden', !isCustomer);
+  }
+  const orderOutletField = document.getElementById('orderOutletField');
+  const orderOutletSel = document.getElementById('orderOutletSelect');
+  if (orderOutletField) {
+    orderOutletField.classList.toggle('hidden', !isCustomer);
+  }
   const switchWrap = document.getElementById('customerSwitchOutletWrap');
   const switchSel = document.getElementById('customerSwitchOutletSelect');
   if (switchWrap) {
     switchWrap.classList.toggle('hidden', !isCustomer);
   }
-  if (isCustomer && switchSel && state.outlet) {
-    switchSel.value = state.outlet.code;
+  if (isCustomer && state.outlet) {
+    if (switchSel) switchSel.value = state.outlet.code;
+    if (orderOutletSel) orderOutletSel.value = state.outlet.code;
+    renderRestaurantsView();
   }
   const recentHeading = document.getElementById('recentOrdersHeading');
   if (recentHeading) {
@@ -1796,24 +2135,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.getElementById('customerSwitchOutletSelect').addEventListener('change', async (e) => {
-    if (!state.token || !state.user || state.user.role !== 'CUSTOMER') return;
-    const outletCode = e.target.value;
-    if (!outletCode || (state.outlet && state.outlet.code === outletCode)) return;
-    try {
-      const res = await apiFetch('/api/v1/auth/switch-outlet', {
-        method: 'POST',
-        body: JSON.stringify({ outletCode }),
-      });
-      state.token = res.data.accessToken;
-      state.outlet = res.data.outlet;
-      state.selectedCategoryId = '';
-      showToast(`${state.outlet.name} (${state.outlet.city})`);
-      await refreshDashboard();
-    } catch (err) {
-      if (state.outlet) e.target.value = state.outlet.code;
-      showToast(err.message, true);
-    }
+  document.getElementById('customerSwitchOutletSelect').addEventListener('change', (e) => {
+    void switchCustomerOutlet(e.target.value);
+  });
+
+  document.getElementById('orderOutletSelect').addEventListener('change', (e) => {
+    void switchCustomerOutlet(e.target.value);
+  });
+
+  document.getElementById('sidebarChangeOutletBtn').addEventListener('click', () => {
+    switchTab('restaurants');
   });
 
   document.getElementById('registerBranchForm').addEventListener('submit', async (e) => {

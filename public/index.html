@@ -281,12 +281,23 @@
         </div>
 
         <div class="branch-card">
-          <span class="branch-label" data-i18n="activeBranchLabel">YOUR KITCHEN</span>
+          <span id="sidebarBranchLabel" class="branch-label" data-i18n="activeBranchLabel">YOUR KITCHEN</span>
           <strong id="sidebarOutletName" class="branch-name"></strong>
           <span id="sidebarOutletCity" class="branch-city"></span>
+          <button type="button" id="sidebarChangeOutletBtn" class="btn btn-ghost-dark btn-sm full-btn hidden" data-i18n="changeRestaurantBtn">
+            Change Restaurant
+          </button>
         </div>
 
         <nav class="nav-list" role="tablist">
+          <button type="button" class="nav-item" data-tab="restaurants" data-nav="restaurants">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="nav-label" data-i18n="tabRestaurants">Restaurants</span>
+            <span id="badgeRestaurants" class="nav-badge tabular">12</span>
+          </button>
+
           <button type="button" class="nav-item" data-tab="overview" data-nav="overview">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
@@ -397,6 +408,22 @@
         </header>
 
         <div class="workspace-body">
+          <!-- ==================== TAB: RESTAURANTS (CUSTOMER HOME — SWIGGY/ZOMATO STYLE) ==================== -->
+          <section id="tab-restaurants" class="tab-panel hidden">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="restaurantsTitle">Choose a Restaurant to Order From</h2>
+                  <p class="subcopy" data-i18n="restaurantsSubtitle">
+                    Pick any cloud kitchen below to browse its menu and place your order.
+                  </p>
+                  <div id="cityFilterChips" class="filter-chips"></div>
+                </div>
+              </div>
+              <div id="restaurantsGrid" class="menu-grid"></div>
+            </div>
+          </section>
+
           <!-- ==================== TAB: OVERVIEW (MANAGER / ADMIN HOME) ==================== -->
           <section id="tab-overview" class="tab-panel hidden">
             <div class="kpi-strip">
@@ -416,6 +443,14 @@
                 <span class="kpi-label" data-i18n="kpiLowStock">Running Low</span>
                 <strong id="kpiLowStockVal" class="kpi-value tabular warn-text">0</strong>
               </div>
+            </div>
+
+            <div id="overviewApprovalPanel" class="panel-card approval-panel hidden">
+              <div class="panel-head">
+                <h2 data-i18n="pendingApprovalsTitle">Customer Orders Waiting Approval</h2>
+                <span id="overviewApprovalCount" class="tag tag-warn tabular">0</span>
+              </div>
+              <div id="overviewApprovalList" class="cards-stack"></div>
             </div>
 
             <div class="overview-grid">
@@ -443,6 +478,14 @@
 
           <!-- ==================== TAB: NEW ORDER (CASHIER HOME) ==================== -->
           <section id="tab-new-order" class="tab-panel hidden">
+            <div id="newOrderApprovalPanel" class="panel-card approval-panel hidden">
+              <div class="panel-head">
+                <h2 data-i18n="pendingApprovalsTitle">Customer Orders Waiting Approval</h2>
+                <span id="newOrderApprovalCount" class="tag tag-warn tabular">0</span>
+              </div>
+              <div id="newOrderApprovalList" class="cards-stack"></div>
+            </div>
+
             <div class="two-col">
               <div class="panel-card">
                 <div class="panel-head">
@@ -450,6 +493,11 @@
                   <span class="tag tag-info" data-i18n="posTag">Auto Total</span>
                 </div>
                 <form id="createOrderForm" class="stack-form">
+                  <label id="orderOutletField" class="field hidden">
+                    <span data-i18n="switchRestaurantLabel">Order From</span>
+                    <select id="orderOutletSelect"></select>
+                  </label>
+
                   <label class="field">
                     <span data-i18n="customerNameLabel">Customer Name</span>
                     <input id="orderCustomerInput" type="text" required placeholder="Aarav Patel" />

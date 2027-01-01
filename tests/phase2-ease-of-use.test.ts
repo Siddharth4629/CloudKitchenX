@@ -237,7 +237,7 @@ describe('Phase 2: Ease of Use', () => {
 
       expect(roleHome).toEqual({
         CASHIER: 'new-order',
-        CUSTOMER: 'new-order',
+        CUSTOMER: 'restaurants',
         KITCHEN_STAFF: 'kitchen-board',
         KITCHEN_MANAGER: 'overview',
         OUTLET_ADMIN: 'overview',

@@ -282,10 +282,13 @@ describe('Day 2: JWT Auth, RBAC Permissions & Strict Tenant Isolation', () => {
       const tenant1 = createTenantContext(outlet1Id);
 
       // Even if a caller passes outlet2Id inside filter, TenantRepository forces outlet1Id
+      const expectedOutlet1Count = await tenant1.users.count();
       const leakedUsers = await tenant1.users.find({ outletId: outlet2Id as never });
-      expect(leakedUsers.length).toBe(4);
+      expect(leakedUsers.length).toBeGreaterThanOrEqual(4);
+      expect(leakedUsers.length).toBe(expectedOutlet1Count);
       for (const user of leakedUsers) {
         expect(user.outletId.toString()).toBe(outlet1Id);
+        expect(user._id.toString()).not.toBe(outlet2AdminUserId);
       }
 
       // findById, updateById, and deleteById against Outlet 2's user must all return null

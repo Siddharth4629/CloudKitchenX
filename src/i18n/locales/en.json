@@ -26,6 +26,12 @@
   "error.cannotModifySelf": "You cannot deactivate or delete your own account.",
   "error.branchRegistrationDisabled": "Public branch registration is disabled on this server.",
   "error.outletRequired": "This email is used in more than one kitchen. Please choose your restaurant to sign in.",
+  "error.rateLimitExceeded": "Too many requests. Please wait a moment and try again.",
+  "error.emailReservedForStaff": "This email belongs to a kitchen staff account and cannot be used for customer sign-up.",
+  "error.customerEmailConflict": "This email is already used by a customer account. Please use a different work email for staff.",
+  "error.orderAwaitingApproval": "This customer order is still awaiting cashier or admin approval.",
+  "error.orderAlreadyReviewed": "This order is not awaiting approval.",
+  "error.unapprovedOrderLimitReached": "You have reached the limit of {{max}} orders awaiting approval. Please wait for your current orders to be reviewed.",
 
   "validation.required": "{{field}} is required.",
   "validation.invalidType": "{{field}} has an invalid data type.",
@@ -45,6 +51,13 @@
   "common.updated": "Resource updated successfully.",
   "common.deleted": "Resource deleted successfully.",
   "common.fetched": "Data retrieved successfully.",
+  "order.approved": "Customer order approved and sent to the kitchen.",
+  "order.rejected": "Customer order rejected.",
+
+  "orderApproval.NOT_REQUIRED": "Confirmed at Counter",
+  "orderApproval.PENDING_APPROVAL": "Waiting for Approval",
+  "orderApproval.APPROVED": "Accepted",
+  "orderApproval.REJECTED": "Rejected",
 
   "orderStatus.PENDING": "Pending",
   "orderStatus.CONFIRMED": "Confirmed",

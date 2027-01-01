@@ -7,7 +7,7 @@ import { SUPPORTED_LOCALES } from '../i18n/types';
 import { authenticateMiddleware } from '../middleware/auth';
 import { requirePermission } from '../middleware/rbac';
 import { validateBody, validateQuery } from '../middleware/validate';
-import { STAFF_ROLES, USER_ROLES, UserDocument } from '../models';
+import { STAFF_ROLES, USER_ROLES, UserDocument, UserModel } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
 import {
   basePaginationSchema,
@@ -143,11 +143,26 @@ staffRouter.post(
   validateBody(createStaffSchema),
   asyncHandler(async (req, res) => {
     const input = req.body as z.infer<typeof createStaffSchema>;
+    const normalizedEmail = input.email.toLowerCase();
+
+    // Report conflict instead of deleting customer account or disrupting staff login
+    const existingCustomer = await UserModel.exists({
+      email: normalizedEmail,
+      role: 'CUSTOMER',
+    }).exec();
+    if (existingCustomer) {
+      throw new AppError({
+        statusCode: 409,
+        code: 'CUSTOMER_EMAIL_CONFLICT',
+        messageKey: 'error.customerEmailConflict',
+      });
+    }
+
     const passwordHash = await bcrypt.hash(input.password, 10);
 
     const created = await req.tenant!.users.create({
       name: input.name,
-      email: input.email.toLowerCase(),
+      email: normalizedEmail,
       passwordHash,
       role: input.role,
       preferredLocale: input.preferredLocale,

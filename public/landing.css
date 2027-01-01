@@ -422,10 +422,19 @@ body {
   flex: 1;
 }
 
+.btn,
+.theme-btn,
+.lang-select-wrap,
+.filter-pill,
+.probe-btn {
+  min-height: 44px;
+}
+
 .pipe-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.2rem;
 }
@@ -899,5 +908,51 @@ body {
   }
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 0.6rem 0;
+    gap: 0.6rem;
+  }
+  .nav-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .lang-select-wrap {
+    flex: 1 1 140px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .lang-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .hero {
+    padding: 2.5rem 0 3rem;
+  }
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  .section {
+    padding: 2.75rem 0;
+  }
+  .diag-panel {
+    padding: 1rem;
+  }
+  .probe-btn {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .feature-grid,
+  .outlets-grid {
+    grid-template-columns: 1fr;
   }
 }

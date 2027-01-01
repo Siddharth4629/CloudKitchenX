@@ -26,6 +26,12 @@
   "error.cannotModifySelf": "તમે તમારા પોતાના ખાતાને નિષ્ક્રિય અથવા કાઢી શકતા નથી.",
   "error.branchRegistrationDisabled": "આ સર્વર પર જાહેર શાખા નોંધણી અક્ષમ છે.",
   "error.outletRequired": "આ ઇમેઇલ એક કરતાં વધુ કિચનમાં વપરાયેલ છે. સાઇન ઇન કરવા માટે કૃપા કરીને તમારું રેસ્ટોરન્ટ પસંદ કરો.",
+  "error.rateLimitExceeded": "ઘણી બધી વિનંતીઓ. કૃપા કરીને થોડી વાર રાહ જુઓ અને ફરી પ્રયાસ કરો.",
+  "error.emailReservedForStaff": "આ ઇમેઇલ કિચન સ્ટાફ ખાતાનો છે અને ગ્રાહક સાઇન-અપ માટે વાપરી શકાતો નથી.",
+  "error.customerEmailConflict": "આ ઇમેઇલ પહેલેથી જ એક ગ્રાહક ખાતા દ્વારા વપરાયેલ છે. કૃપા કરીને સ્ટાફ માટે અલગ કાર્ય ઇમેઇલ વાપરો.",
+  "error.orderAwaitingApproval": "આ ગ્રાહક ઓર્ડર હજુ કેશિયર અથવા એડમિનની મંજૂરીની રાહ જોઈ રહ્યો છે.",
+  "error.orderAlreadyReviewed": "આ ઓર્ડર મંજૂરીની રાહ જોઈ રહ્યો નથી.",
+  "error.unapprovedOrderLimitReached": "તમે મંજૂરીની રાહ જોતા મહત્તમ {{max}} ઓર્ડર્સની મર્યાદા સુધી પહોંચી ગયા છો. કૃપા કરીને હાલના ઓર્ડર્સની સમીક્ષા થાય ત્યાં સુધી રાહ જુઓ.",
 
   "validation.required": "{{field}} જરૂરી છે.",
   "validation.invalidType": "{{field}} નો ડેટા પ્રકાર અમાન્ય છે.",
@@ -45,6 +51,13 @@
   "common.updated": "સંસાધન સફળતાપૂર્વક અપડેટ કરવામાં આવ્યું.",
   "common.deleted": "સંસાધન સફળતાપૂર્વક કાઢી નાખવામાં આવ્યું.",
   "common.fetched": "ડેટા સફળતાપૂર્વક પ્રાપ્ત થયો.",
+  "order.approved": "ગ્રાહક ઓર્ડર મંજૂર કરીને કિચનમાં મોકલી દેવામાં આવ્યો છે.",
+  "order.rejected": "ગ્રાહક ઓર્ડર નામંજૂર કરવામાં આવ્યો.",
+
+  "orderApproval.NOT_REQUIRED": "કાઉન્ટર પર નોંધાયેલ",
+  "orderApproval.PENDING_APPROVAL": "મંજૂરીની રાહમાં",
+  "orderApproval.APPROVED": "સ્વીકૃત",
+  "orderApproval.REJECTED": "નામંજૂર",
 
   "orderStatus.PENDING": "બાકી",
   "orderStatus.CONFIRMED": "પુષ્ટિ થયેલ",

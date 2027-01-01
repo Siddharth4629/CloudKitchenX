@@ -230,6 +230,14 @@ export const openApiSpec = {
             enum: ['PENDING', 'CONFIRMED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED'],
           },
           statusLabel: { type: 'string', example: 'Pending' },
+          approvalStatus: {
+            type: 'string',
+            enum: ['NOT_REQUIRED', 'PENDING_APPROVAL', 'APPROVED', 'REJECTED'],
+          },
+          approvalStatusLabel: { type: 'string', example: 'Waiting for Approval' },
+          approvedById: { type: 'string', nullable: true },
+          approvedAt: { type: 'string', format: 'date-time', nullable: true },
+          rejectionReason: { type: 'string', nullable: true },
           channel: { type: 'string', enum: ['DIRECT', 'ZOMATO', 'SWIGGY', 'PHONE'] },
           customerName: { type: 'string' },
           customerPhone: { type: 'string', nullable: true },
@@ -299,7 +307,13 @@ export const openApiSpec = {
         },
       },
       ConflictError: {
-        description: 'Duplicate unique key or dependent resource conflict',
+        description: 'Duplicate unique key, email collision, or dependent resource conflict',
+        content: {
+          'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } },
+        },
+      },
+      TooManyRequestsError: {
+        description: 'Rate limit or unapproved customer order cap exceeded',
         content: {
           'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } },
         },
@@ -376,6 +390,7 @@ export const openApiSpec = {
           '400': { $ref: '#/components/responses/BadRequestError' },
           '401': { $ref: '#/components/responses/UnauthorizedError' },
           '403': { $ref: '#/components/responses/ForbiddenError' },
+          '429': { $ref: '#/components/responses/TooManyRequestsError' },
         },
       },
     },
@@ -423,6 +438,7 @@ export const openApiSpec = {
           '403': { $ref: '#/components/responses/ForbiddenError' },
           '404': { $ref: '#/components/responses/NotFoundError' },
           '409': { $ref: '#/components/responses/ConflictError' },
+          '429': { $ref: '#/components/responses/TooManyRequestsError' },
         },
       },
     },
@@ -448,6 +464,7 @@ export const openApiSpec = {
         },
         responses: {
           '200': { description: 'Updated JWT tokens and selected outlet' },
+          '429': { $ref: '#/components/responses/TooManyRequestsError' },
           ...standardAuthErrorResponses,
         },
       },
@@ -916,6 +933,14 @@ export const openApiSpec = {
             },
           },
           {
+            name: 'approvalStatus',
+            in: 'query',
+            schema: {
+              type: 'string',
+              enum: ['NOT_REQUIRED', 'PENDING_APPROVAL', 'APPROVED', 'REJECTED'],
+            },
+          },
+          {
             name: 'channel',
             in: 'query',
             schema: { type: 'string', enum: ['DIRECT', 'ZOMATO', 'SWIGGY', 'PHONE'] },
@@ -940,7 +965,7 @@ export const openApiSpec = {
       },
       post: {
         tags: ['Orders'],
-        summary: 'Place a new order using menu items owned by the active outlet (OUTLET_ADMIN, CASHIER)',
+        summary: 'Place a new order (staff orders enter kitchen immediately; customer orders start as PENDING_APPROVAL)',
         security: bearerSecurity,
         parameters: commonLocaleParams,
         requestBody: {
@@ -979,6 +1004,7 @@ export const openApiSpec = {
         },
         responses: {
           '201': { description: 'Order created with server-calculated totals' },
+          '429': { $ref: '#/components/responses/TooManyRequestsError' },
           ...standardAuthErrorResponses,
         },
       },
@@ -991,6 +1017,33 @@ export const openApiSpec = {
         parameters: [...commonLocaleParams, idPathParam],
         responses: {
           '200': { description: 'Order details' },
+          ...standardAuthErrorResponses,
+        },
+      },
+    },
+    '/api/v1/orders/{id}/approval': {
+      patch: {
+        tags: ['Orders'],
+        summary: 'Approve or reject a customer order awaiting approval (OUTLET_ADMIN, CASHIER)',
+        security: bearerSecurity,
+        parameters: [...commonLocaleParams, idPathParam],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['decision'],
+                properties: {
+                  decision: { type: 'string', enum: ['APPROVE', 'REJECT'] },
+                  reason: { type: 'string', maxLength: 300, example: 'Out of fresh paneer today' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          '200': { description: 'Customer order approved or rejected' },
           ...standardAuthErrorResponses,
         },
       },

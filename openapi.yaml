@@ -324,6 +324,26 @@ components:
         statusLabel:
           type: string
           example: Pending
+        approvalStatus:
+          type: string
+          enum:
+            - NOT_REQUIRED
+            - PENDING_APPROVAL
+            - APPROVED
+            - REJECTED
+        approvalStatusLabel:
+          type: string
+          example: Waiting for Approval
+        approvedById:
+          type: string
+          nullable: true
+        approvedAt:
+          type: string
+          format: date-time
+          nullable: true
+        rejectionReason:
+          type: string
+          nullable: true
         channel:
           type: string
           enum:
@@ -435,7 +455,13 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
     ConflictError:
-      description: Duplicate unique key or dependent resource conflict
+      description: Duplicate unique key, email collision, or dependent resource conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    TooManyRequestsError:
+      description: Rate limit or unapproved customer order cap exceeded
       content:
         application/json:
           schema:
@@ -515,6 +541,8 @@ paths:
           $ref: "#/components/responses/UnauthorizedError"
         "403":
           $ref: "#/components/responses/ForbiddenError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
   /api/v1/auth/config:
     get:
       tags:
@@ -577,6 +605,8 @@ paths:
           $ref: "#/components/responses/NotFoundError"
         "409":
           $ref: "#/components/responses/ConflictError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
   /api/v1/auth/switch-outlet:
     post:
       tags:
@@ -610,6 +640,8 @@ paths:
           $ref: "#/components/responses/NotFoundError"
         "409": &a9
           $ref: "#/components/responses/ConflictError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
         "500": &a10
           $ref: "#/components/responses/InternalError"
   /api/v1/auth/outlets:
@@ -1337,6 +1369,15 @@ paths:
               - READY
               - COMPLETED
               - CANCELLED
+        - name: approvalStatus
+          in: query
+          schema:
+            type: string
+            enum:
+              - NOT_REQUIRED
+              - PENDING_APPROVAL
+              - APPROVED
+              - REJECTED
         - name: channel
           in: query
           schema:
@@ -1381,8 +1422,8 @@ paths:
     post:
       tags:
         - Orders
-      summary: Place a new order using menu items owned by the active outlet
-        (OUTLET_ADMIN, CASHIER)
+      summary: Place a new order (staff orders enter kitchen immediately; customer
+        orders start as PENDING_APPROVAL)
       security: *a4
       parameters: *a3
       requestBody:
@@ -1437,6 +1478,8 @@ paths:
         "403": *a7
         "404": *a8
         "409": *a9
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
         "500": *a10
   /api/v1/orders/{id}:
     get:
@@ -1451,6 +1494,44 @@ paths:
       responses:
         "200":
           description: Order details
+        "400": *a5
+        "401": *a6
+        "403": *a7
+        "404": *a8
+        "409": *a9
+        "500": *a10
+  /api/v1/orders/{id}/approval:
+    patch:
+      tags:
+        - Orders
+      summary: Approve or reject a customer order awaiting approval (OUTLET_ADMIN,
+        CASHIER)
+      security: *a4
+      parameters:
+        - *a1
+        - *a2
+        - *a11
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - decision
+              properties:
+                decision:
+                  type: string
+                  enum:
+                    - APPROVE
+                    - REJECT
+                reason:
+                  type: string
+                  maxLength: 300
+                  example: Out of fresh paneer today
+      responses:
+        "200":
+          description: Customer order approved or rejected
         "400": *a5
         "401": *a6
         "403": *a7

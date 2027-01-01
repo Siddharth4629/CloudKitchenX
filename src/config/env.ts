@@ -33,6 +33,88 @@ function isInsecureSecret(secret: string): boolean {
   );
 }
 
+export type TrustProxySetting = boolean | number | string;
+
+export function parseTrustProxy(value: string | undefined): TrustProxySetting {
+  if (value === undefined || value.trim() === '') {
+    return false;
+  }
+  const trimmed = value.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower === 'false' || lower === '0' || lower === 'no') {
+    return false;
+  }
+  if (lower === 'true') {
+    return true;
+  }
+  if (/^\d+$/.test(trimmed)) {
+    const hops = Number.parseInt(trimmed, 10);
+    return hops > 0 ? hops : false;
+  }
+  return trimmed;
+}
+
+export function parsePositiveIntEnv(value: string | undefined, defaultValue: number): number {
+  if (value === undefined || value.trim() === '') {
+    return defaultValue;
+  }
+  const parsed = Number.parseInt(value.trim(), 10);
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    return defaultValue;
+  }
+  return parsed;
+}
+
+export interface RateLimitConfig {
+  loginWindowMs: number;
+  loginMax: number;
+  loginIpMax: number;
+  signupWindowMs: number;
+  signupMax: number;
+  refreshWindowMs: number;
+  refreshMax: number;
+  registerBranchWindowMs: number;
+  registerBranchMax: number;
+  switchOutletWindowMs: number;
+  switchOutletMax: number;
+  orderWindowMs: number;
+  customerOrderMax: number;
+  staffOrderMax: number;
+}
+
+export function getRateLimitConfig(raw: NodeJS.ProcessEnv = process.env): RateLimitConfig {
+  return {
+    loginWindowMs: parsePositiveIntEnv(raw.RATE_LIMIT_LOGIN_WINDOW_MS, 15 * 60 * 1000),
+    loginMax: parsePositiveIntEnv(raw.RATE_LIMIT_LOGIN_MAX, 10),
+    loginIpMax: parsePositiveIntEnv(raw.RATE_LIMIT_LOGIN_IP_MAX, 100),
+    signupWindowMs: parsePositiveIntEnv(raw.RATE_LIMIT_SIGNUP_WINDOW_MS, 60 * 60 * 1000),
+    signupMax: parsePositiveIntEnv(raw.RATE_LIMIT_SIGNUP_MAX, 10),
+    refreshWindowMs: parsePositiveIntEnv(raw.RATE_LIMIT_REFRESH_WINDOW_MS, 15 * 60 * 1000),
+    refreshMax: parsePositiveIntEnv(raw.RATE_LIMIT_REFRESH_MAX, 60),
+    registerBranchWindowMs: parsePositiveIntEnv(
+      raw.RATE_LIMIT_REGISTER_BRANCH_WINDOW_MS,
+      60 * 60 * 1000
+    ),
+    registerBranchMax: parsePositiveIntEnv(raw.RATE_LIMIT_REGISTER_BRANCH_MAX, 10),
+    switchOutletWindowMs: parsePositiveIntEnv(
+      raw.RATE_LIMIT_SWITCH_OUTLET_WINDOW_MS,
+      15 * 60 * 1000
+    ),
+    switchOutletMax: parsePositiveIntEnv(raw.RATE_LIMIT_SWITCH_OUTLET_MAX, 30),
+    orderWindowMs: parsePositiveIntEnv(raw.RATE_LIMIT_ORDER_WINDOW_MS, 15 * 60 * 1000),
+    customerOrderMax: parsePositiveIntEnv(raw.RATE_LIMIT_CUSTOMER_ORDER_MAX, 10),
+    staffOrderMax: parsePositiveIntEnv(raw.RATE_LIMIT_STAFF_ORDER_MAX, 300),
+  };
+}
+
+export function getTrustProxySetting(raw: NodeJS.ProcessEnv = process.env): TrustProxySetting {
+  return parseTrustProxy(raw.TRUST_PROXY);
+}
+
+export function getMaxUnapprovedCustomerOrders(raw: NodeJS.ProcessEnv = process.env): number {
+  return parsePositiveIntEnv(raw.MAX_UNAPPROVED_CUSTOMER_ORDERS, 3);
+}
+
 const rawEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
@@ -44,6 +126,7 @@ const rawEnvSchema = z.object({
   DEFAULT_LOCALE: z.enum(['en', 'hi', 'gu']).default('en'),
   ALLOW_PUBLIC_BRANCH_REGISTRATION: z.string().optional(),
   DEMO_MODE: z.string().optional(),
+  TRUST_PROXY: z.string().optional(),
 });
 
 export interface AppEnv {
@@ -57,6 +140,9 @@ export interface AppEnv {
   DEFAULT_LOCALE: 'en' | 'hi' | 'gu';
   ALLOW_PUBLIC_BRANCH_REGISTRATION: boolean;
   DEMO_MODE: boolean;
+  TRUST_PROXY: TrustProxySetting;
+  RATE_LIMIT: RateLimitConfig;
+  MAX_UNAPPROVED_CUSTOMER_ORDERS: number;
 }
 
 export function parseEnv(raw: NodeJS.ProcessEnv): AppEnv {
@@ -112,6 +198,9 @@ export function parseEnv(raw: NodeJS.ProcessEnv): AppEnv {
       false
     ),
     DEMO_MODE: isProd ? false : parseBooleanEnv(data.DEMO_MODE, false),
+    TRUST_PROXY: parseTrustProxy(data.TRUST_PROXY),
+    RATE_LIMIT: getRateLimitConfig(raw),
+    MAX_UNAPPROVED_CUSTOMER_ORDERS: getMaxUnapprovedCustomerOrders(raw),
   };
 }
 

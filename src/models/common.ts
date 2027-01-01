@@ -28,6 +28,14 @@ export const ORDER_STATUSES = [
 ] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
+export const ORDER_APPROVAL_STATUSES = [
+  'NOT_REQUIRED',
+  'PENDING_APPROVAL',
+  'APPROVED',
+  'REJECTED',
+] as const;
+export type OrderApprovalStatus = (typeof ORDER_APPROVAL_STATUSES)[number];
+
 export const ORDER_CHANNELS = ['DIRECT', 'ZOMATO', 'SWIGGY', 'PHONE'] as const;
 export type OrderChannel = (typeof ORDER_CHANNELS)[number];
 

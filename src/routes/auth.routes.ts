@@ -6,13 +6,24 @@ import { createTenantContext } from '../db/tenantScope';
 import { AppError } from '../errors/AppError';
 import { SUPPORTED_LOCALES } from '../i18n/types';
 import { authenticateMiddleware } from '../middleware/auth';
+import {
+  customerSignUpRateLimiter,
+  loginEmailRateLimiter,
+  loginIpRateLimiter,
+  refreshRateLimiter,
+  registerBranchRateLimiter,
+  switchOutletRateLimiter,
+} from '../middleware/rateLimit';
 import { ROLE_PERMISSIONS, requireRoles } from '../middleware/rbac';
 import { validateBody } from '../middleware/validate';
-import { OutletDocument, OutletModel, UserDocument, UserModel } from '../models';
+import { OutletDocument, OutletModel, STAFF_ROLES, UserDocument, UserModel } from '../models';
 import { asyncHandler } from '../utils/asyncHandler';
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../utils/jwt';
 
 export const authRouter = Router();
+
+// Precomputed bcrypt hash used when no account matches to normalize login timing
+const DUMMY_PASSWORD_HASH = '$2b$10$CwTycUXWue0Thq9StjUM0uJ8u1S2Y9f/v5r.m9nG9B9zY2fW8p7eG';
 
 const loginSchema = z.object({
   outletCode: z
@@ -105,6 +116,8 @@ authRouter.get('/config', (req, res) => {
 
 authRouter.post(
   '/login',
+  loginIpRateLimiter,
+  loginEmailRateLimiter,
   validateBody(loginSchema),
   asyncHandler(async (req, res) => {
     const { outletCode, email, password } = req.body as z.infer<typeof loginSchema>;
@@ -116,6 +129,7 @@ authRouter.post(
     if (outletCode) {
       outlet = await OutletModel.findOne({ code: outletCode.toUpperCase() }).exec();
       if (!outlet) {
+        await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
         throw new AppError({
           statusCode: 401,
           code: 'INVALID_CREDENTIALS',
@@ -133,51 +147,109 @@ authRouter.post(
 
       const tenant = createTenantContext(outlet._id);
       user = await tenant.users.findOne({ email: normalizedEmail });
-    } else {
-      const candidates = await UserModel.find({ email: normalizedEmail }).limit(2).exec();
-      if (candidates.length === 0) {
+      if (!user) {
+        await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
         throw new AppError({
           statusCode: 401,
           code: 'INVALID_CREDENTIALS',
           messageKey: 'error.invalidCredentials',
         });
       }
-      if (candidates.length > 1) {
+
+      const passwordMatches = await bcrypt.compare(password, user.passwordHash);
+      if (!passwordMatches) {
         throw new AppError({
-          statusCode: 400,
-          code: 'OUTLET_REQUIRED',
-          messageKey: 'error.outletRequired',
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+          messageKey: 'error.invalidCredentials',
         });
       }
-      user = candidates[0]!;
-      outlet = await OutletModel.findById(user.outletId).exec();
-      if (!outlet || !outlet.isActive) {
+
+      if (!user.isActive) {
+        throw new AppError({
+          statusCode: 403,
+          code: 'ACCOUNT_DISABLED',
+          messageKey: 'error.accountDisabled',
+        });
+      }
+    } else {
+      const candidates = await UserModel.find({ email: normalizedEmail }).exec();
+      if (candidates.length === 0) {
+        await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+        throw new AppError({
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+          messageKey: 'error.invalidCredentials',
+        });
+      }
+
+      // Always verify passwords BEFORE revealing whether an email exists at multiple outlets
+      const matchedUsers: UserDocument[] = [];
+      for (const candidate of candidates) {
+        if (await bcrypt.compare(password, candidate.passwordHash)) {
+          matchedUsers.push(candidate);
+        }
+      }
+
+      if (matchedUsers.length === 0) {
+        throw new AppError({
+          statusCode: 401,
+          code: 'INVALID_CREDENTIALS',
+          messageKey: 'error.invalidCredentials',
+        });
+      }
+
+      const activeUsers = matchedUsers.filter((u) => u.isActive);
+      if (activeUsers.length === 0) {
+        throw new AppError({
+          statusCode: 403,
+          code: 'ACCOUNT_DISABLED',
+          messageKey: 'error.accountDisabled',
+        });
+      }
+
+      const outletIds = Array.from(new Set(activeUsers.map((u) => u.outletId.toString())));
+      const outletDocs = await OutletModel.find({ _id: { $in: outletIds } }).exec();
+      const outletMap = new Map<string, OutletDocument>(
+        outletDocs.map((o) => [o._id.toString(), o])
+      );
+      const usableMatches: Array<{ user: UserDocument; outlet: OutletDocument }> = [];
+      for (const activeUser of activeUsers) {
+        const matchedOutlet = outletMap.get(activeUser.outletId.toString());
+        if (matchedOutlet && matchedOutlet.isActive) {
+          usableMatches.push({ user: activeUser, outlet: matchedOutlet });
+        }
+      }
+
+      if (usableMatches.length === 0) {
         throw new AppError({
           statusCode: 403,
           code: 'OUTLET_INACTIVE',
           messageKey: 'error.outletInactive',
         });
       }
+
+      if (usableMatches.length === 1) {
+        user = usableMatches[0]!.user;
+        outlet = usableMatches[0]!.outlet;
+      } else {
+        // If existing data has a customer account colliding with a unique staff account,
+        // prefer the staff account so staff login is never disrupted.
+        const staffMatches = usableMatches.filter((m) => m.user.role !== 'CUSTOMER');
+        if (staffMatches.length === 1) {
+          user = staffMatches[0]!.user;
+          outlet = staffMatches[0]!.outlet;
+        } else {
+          throw new AppError({
+            statusCode: 400,
+            code: 'OUTLET_REQUIRED',
+            messageKey: 'error.outletRequired',
+          });
+        }
+      }
     }
 
-    if (!user) {
-      throw new AppError({
-        statusCode: 401,
-        code: 'INVALID_CREDENTIALS',
-        messageKey: 'error.invalidCredentials',
-      });
-    }
-
-    if (!user.isActive) {
-      throw new AppError({
-        statusCode: 403,
-        code: 'ACCOUNT_DISABLED',
-        messageKey: 'error.accountDisabled',
-      });
-    }
-
-    const passwordMatches = await bcrypt.compare(password, user.passwordHash);
-    if (!passwordMatches) {
+    if (!user || !outlet) {
       throw new AppError({
         statusCode: 401,
         code: 'INVALID_CREDENTIALS',
@@ -231,6 +303,7 @@ authRouter.get(
 
 authRouter.post(
   '/customer-signup',
+  customerSignUpRateLimiter,
   validateBody(customerSignUpSchema),
   asyncHandler(async (req, res) => {
     const input = req.body as z.infer<typeof customerSignUpSchema>;
@@ -253,6 +326,18 @@ authRouter.post(
         statusCode: 403,
         code: 'OUTLET_INACTIVE',
         messageKey: 'error.outletInactive',
+      });
+    }
+
+    const existingStaff = await UserModel.exists({
+      email: normalizedEmail,
+      role: { $in: STAFF_ROLES },
+    }).exec();
+    if (existingStaff) {
+      throw new AppError({
+        statusCode: 409,
+        code: 'EMAIL_RESERVED_FOR_STAFF',
+        messageKey: 'error.emailReservedForStaff',
       });
     }
 
@@ -307,6 +392,7 @@ authRouter.post(
   '/switch-outlet',
   authenticateMiddleware,
   requireRoles('CUSTOMER'),
+  switchOutletRateLimiter,
   validateBody(switchOutletSchema),
   asyncHandler(async (req, res) => {
     const { outletCode } = req.body as z.infer<typeof switchOutletSchema>;
@@ -366,6 +452,7 @@ authRouter.post(
 
 authRouter.post(
   '/register-branch',
+  registerBranchRateLimiter,
   (req, _res, next) => {
     if (!isPublicBranchRegistrationEnabled()) {
       next(
@@ -382,6 +469,19 @@ authRouter.post(
   validateBody(registerBranchSchema),
   asyncHandler(async (req, res) => {
     const input = req.body as z.infer<typeof registerBranchSchema>;
+    const normalizedAdminEmail = input.adminEmail.toLowerCase();
+
+    const collidingCustomer = await UserModel.exists({
+      email: normalizedAdminEmail,
+      role: 'CUSTOMER',
+    }).exec();
+    if (collidingCustomer) {
+      throw new AppError({
+        statusCode: 409,
+        code: 'CUSTOMER_EMAIL_CONFLICT',
+        messageKey: 'error.customerEmailConflict',
+      });
+    }
 
     const outlet = await OutletModel.create({
       code: input.code,
@@ -438,6 +538,7 @@ authRouter.post(
 
 authRouter.post(
   '/refresh',
+  refreshRateLimiter,
   validateBody(refreshSchema),
   asyncHandler(async (req, res) => {
     const { refreshToken } = req.body as z.infer<typeof refreshSchema>;
