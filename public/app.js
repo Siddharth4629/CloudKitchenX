@@ -15,52 +15,52 @@ const OUTLETS = [
 
 const UI_STRINGS = {
   en: {
-    heroBadge: 'Multi-Tenant Kitchen OS',
-    heroEyebrow: '12 BRANCHES · ONE SHARED DATABASE',
-    heroHeadline: 'Every outlet isolated. Every kitchen in sync.',
+    heroBadge: 'Enterprise Operations Console',
+    heroEyebrow: '12 OUTLETS · STRICT TENANT ISOLATION',
+    heroHeadline: 'Branch-scoped kitchen operations, secured by JWT.',
     heroCopy:
-      'Sign in to any branch across India with strict JWT tenant boundaries, role-based access control, and instant English, Hindi, and Gujarati localization.',
-    metricOutlets: 'Active Outlets',
-    metricRoles: 'RBAC Roles',
-    metricLangs: 'Languages',
-    checkHealthBtn: 'Check API & DB Status',
-    backHome: '← Landing Page',
-    openDocs: 'Open Swagger Docs →',
-    openDocsShort: 'Swagger / OpenAPI',
-    loginTitle: 'Sign in to your outlet',
-    loginHint: 'Choose a branch and role preset below — demo credentials fill automatically.',
-    outletLabel: 'Cloud Kitchen Branch',
-    quickRoleLabel: 'Quick Role Preset',
+      'Sign in to any of the 12 cloud-kitchen outlets across India. Every session enforces strict tenant boundaries, role-based permissions, and live English, Hindi, and Gujarati localization.',
+    pillar1: 'Zero cross-branch reads, mutations, or ID leaks (HTTP 403 / 404)',
+    pillar2: '4-role RBAC across Admin, Manager, Kitchen Staff, and Cashier',
+    pillar3: 'Full Accept-Language localization in English, Hindi, and Gujarati',
+    checkHealthBtn: 'Verify API & MongoDB',
+    backHome: '← Overview',
+    openDocs: 'Swagger Docs →',
+    openDocsShort: 'OpenAPI / Swagger',
+    loginTitle: 'Sign in to branch console',
+    loginHint: 'Select an outlet and role preset below — demo credentials populate automatically.',
+    outletLabel: 'Cloud Kitchen Outlet',
+    quickRoleLabel: 'Role Preset',
     roleAdmin: 'Admin',
     roleManager: 'Manager',
     roleChef: 'Kitchen',
     roleCashier: 'Cashier',
     emailLabel: 'Work Email',
     passwordLabel: 'Password',
-    signInBtn: 'Sign In to Console',
-    activeBranchLabel: 'ACTIVE BRANCH',
+    signInBtn: 'Sign In',
+    activeBranchLabel: 'ACTIVE TENANT',
     logout: 'Sign Out',
     tabOrders: 'Orders & Kitchen',
-    tabMenu: 'Menu & Categories',
+    tabMenu: 'Menu Catalog',
     tabInventory: 'Inventory',
-    tabStaff: 'Branch Staff',
-    testIsolationBtn: '🛡️ Test Isolation',
-    refreshBtn: '↻ Refresh',
+    tabStaff: 'Team & Roles',
+    testIsolationBtn: 'Verify Isolation',
+    refreshBtn: 'Refresh',
     isolationVerifiedTitle: 'Tenant Isolation Verified (HTTP 403)',
     kpiOrders: 'Branch Orders',
     kpiMenuItems: 'Menu Items',
     kpiCategories: 'Categories',
     kpiLowStock: 'Low Stock Alerts',
-    placeOrderTitle: 'Quick POS Order',
-    posTag: 'Server-Calculated Total',
+    placeOrderTitle: 'Create Order (POS)',
+    posTag: 'Server-Priced',
     customerNameLabel: 'Customer Name',
-    channelLabel: 'Order Channel',
+    channelLabel: 'Channel',
     quantityLabel: 'Quantity',
     selectItemLabel: 'Menu Item',
-    notesLabel: 'Kitchen Notes (Optional)',
+    notesLabel: 'Kitchen Notes',
     estimatedTotal: 'Estimated Total',
-    createOrderBtn: 'Place Order',
-    ordersListTitle: 'Live Kitchen Orders',
+    createOrderBtn: 'Submit Order',
+    ordersListTitle: 'Kitchen Order Queue',
     allStatuses: 'All Statuses',
     menuItemsTitle: 'Branch Menu Catalog',
     allCategories: 'All Categories',
@@ -70,45 +70,51 @@ const UI_STRINGS = {
     priceRupeesLabel: 'Price (₹)',
     dietaryLabel: 'Dietary',
     prepMinsLabel: 'Prep Time (min)',
-    saveItemBtn: 'Save Menu Item',
-    inventoryTitle: 'Branch Inventory & Stock',
+    saveItemBtn: 'Save Item',
+    inventoryTitle: 'Branch Inventory',
     lowStockOnlyLabel: 'Low Stock Only',
     staffTitle: 'Branch Team & Roles',
-    addStaffBtn: '+ Add Staff',
+    addStaffBtn: '+ Add Member',
     staffNameLabel: 'Full Name',
     roleLabel: 'Role',
     preferredLangLabel: 'Preferred Language',
-    saveStaffBtn: 'Create Staff',
-    emptyState: 'No records found for this branch.',
+    saveStaffBtn: 'Create Member',
+    emptyState: 'No matching records found for this branch.',
     available: 'Available',
     unavailable: 'Unavailable',
-    toggleAvailability: 'Toggle Stock',
+    toggleAvailability: 'Toggle Availability',
     lowStock: 'Low Stock',
     inStock: 'Healthy',
-    stockUnit: 'In stock',
-    reorderAt: 'Reorder at',
     nextStatus: 'Move to',
     cancelOrder: 'Cancel',
-    restockPlus5: '+5',
-    consumeMinus1: '-1',
     deleteStaff: 'Remove',
+    colSku: 'SKU',
+    colItem: 'Item',
+    colStock: 'Stock Level',
+    colReorder: 'Reorder At',
+    colStatus: 'Status',
+    colActions: 'Actions',
+    colMember: 'Member',
+    colRole: 'Role',
+    colLocale: 'Locale',
+    searchPlaceholder: 'Search current view...',
   },
   hi: {
-    heroBadge: 'मल्टी-टेनेंट किचन ओएस',
-    heroEyebrow: '12 शाखाएँ · एक साझा डेटाबेस',
-    heroHeadline: 'हर आउटलेट सुरक्षित। हर किचन सिंक में।',
+    heroBadge: 'एंटरप्राइज ऑपरेशंस कंसोल',
+    heroEyebrow: '12 आउटलेट्स · सख्त टेनेंट आइसोलेशन',
+    heroHeadline: 'JWT से सुरक्षित शाखा-आधारित किचन संचालन।',
     heroCopy:
-      'सख्त JWT टेनेंट आइसोलेशन, भूमिका-आधारित अनुमतियों और अंग्रेज़ी, हिन्दी व गुजराती सपोर्ट के साथ किसी भी शाखा में साइन इन करें।',
-    metricOutlets: 'सक्रिय आउटलेट',
-    metricRoles: 'RBAC भूमिकाएँ',
-    metricLangs: 'भाषाएँ',
-    checkHealthBtn: 'API और DB स्थिति जांचें',
-    backHome: '← लैंडिंग पेज',
-    openDocs: 'स्वैगर डॉक्स खोलें →',
-    openDocsShort: 'स्वैगर / OpenAPI',
-    loginTitle: 'अपने आउटलेट में साइन इन करें',
-    loginHint: 'नीचे शाखा और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
-    outletLabel: 'क्लाउड किचन शाखा',
+      'भारत के किसी भी 12 क्लाउड-किचन आउटलेट में साइन इन करें। प्रत्येक सत्र सख्त टेनेंट सीमा, भूमिका अनुमतियाँ और अंग्रेज़ी, हिन्दी व गुजराती सपोर्ट लागू करता है।',
+    pillar1: 'अन्य शाखा का डेटा पढ़ना या बदलना पूरी तरह अवरुद्ध (HTTP 403 / 404)',
+    pillar2: 'एडमिन, मैनेजर, किचन स्टाफ और कैशियर के लिए 4-रोल RBAC',
+    pillar3: 'अंग्रेज़ी, हिन्दी और गुजराती में पूर्ण Accept-Language लोकलाइज़ेशन',
+    checkHealthBtn: 'API और MongoDB जांचें',
+    backHome: '← होम',
+    openDocs: 'स्वैगर डॉक्स →',
+    openDocsShort: 'OpenAPI / स्वैगर',
+    loginTitle: 'शाखा कंसोल में साइन इन करें',
+    loginHint: 'नीचे आउटलेट और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
+    outletLabel: 'क्लाउड किचन आउटलेट',
     quickRoleLabel: 'भूमिका प्रीसेट',
     roleAdmin: 'एडमिन',
     roleManager: 'मैनेजर',
@@ -116,30 +122,30 @@ const UI_STRINGS = {
     roleCashier: 'कैशियर',
     emailLabel: 'कार्य ईमेल',
     passwordLabel: 'पासवर्ड',
-    signInBtn: 'कंसोल में साइन इन करें',
-    activeBranchLabel: 'सक्रिय शाखा',
+    signInBtn: 'साइन इन करें',
+    activeBranchLabel: 'सक्रिय टेनेंट',
     logout: 'साइन आउट',
     tabOrders: 'ऑर्डर और किचन',
-    tabMenu: 'मेन्यू और श्रेणियाँ',
+    tabMenu: 'मेन्यू कैटलॉग',
     tabInventory: 'इन्वेंट्री',
-    tabStaff: 'शाखा स्टाफ',
-    testIsolationBtn: '🛡️ आइसोलेशन जांचें',
-    refreshBtn: '↻ रीफ्रेश',
+    tabStaff: 'टीम और भूमिकाएँ',
+    testIsolationBtn: 'आइसोलेशन जांचें',
+    refreshBtn: 'रीफ्रेश',
     isolationVerifiedTitle: 'टेनेंट आइसोलेशन सत्यापित (HTTP 403)',
     kpiOrders: 'शाखा ऑर्डर',
     kpiMenuItems: 'मेन्यू आइटम',
     kpiCategories: 'श्रेणियाँ',
     kpiLowStock: 'कम स्टॉक अलर्ट',
-    placeOrderTitle: 'त्वरित POS ऑर्डर',
-    posTag: 'सर्वर-गणित कुल',
+    placeOrderTitle: 'ऑर्डर बनाएं (POS)',
+    posTag: 'सर्वर-गणित',
     customerNameLabel: 'ग्राहक का नाम',
-    channelLabel: 'ऑर्डर चैनल',
+    channelLabel: 'चैनल',
     quantityLabel: 'मात्रा',
     selectItemLabel: 'मेन्यू आइटम',
-    notesLabel: 'किचन नोट्स (वैकल्पिक)',
+    notesLabel: 'किचन नोट्स',
     estimatedTotal: 'अनुमानित कुल',
-    createOrderBtn: 'ऑर्डर बनाएं',
-    ordersListTitle: 'लाइव किचन ऑर्डर',
+    createOrderBtn: 'ऑर्डर सबमिट करें',
+    ordersListTitle: 'किचन ऑर्डर कतार',
     allStatuses: 'सभी स्थितियाँ',
     menuItemsTitle: 'शाखा मेन्यू कैटलॉग',
     allCategories: 'सभी श्रेणियाँ',
@@ -149,76 +155,82 @@ const UI_STRINGS = {
     priceRupeesLabel: 'मूल्य (₹)',
     dietaryLabel: 'आहार प्रकार',
     prepMinsLabel: 'तैयारी समय (मिनट)',
-    saveItemBtn: 'मेन्यू आइटम सहेजें',
-    inventoryTitle: 'शाखा इन्वेंट्री और स्टॉक',
+    saveItemBtn: 'आइटम सहेजें',
+    inventoryTitle: 'शाखा इन्वेंट्री',
     lowStockOnlyLabel: 'केवल कम स्टॉक',
     staffTitle: 'शाखा टीम और भूमिकाएँ',
-    addStaffBtn: '+ स्टाफ जोड़ें',
+    addStaffBtn: '+ सदस्य जोड़ें',
     staffNameLabel: 'पूरा नाम',
     roleLabel: 'भूमिका',
     preferredLangLabel: 'पसंदीदा भाषा',
-    saveStaffBtn: 'स्टाफ बनाएं',
+    saveStaffBtn: 'सदस्य बनाएं',
     emptyState: 'इस शाखा के लिए कोई रिकॉर्ड नहीं मिला।',
     available: 'उपलब्ध',
     unavailable: 'अनुपलब्ध',
-    toggleAvailability: 'स्थिति बदलें',
+    toggleAvailability: 'उपलब्धता बदलें',
     lowStock: 'कम स्टॉक',
     inStock: 'पर्याप्त',
-    stockUnit: 'स्टॉक',
-    reorderAt: 'रीऑर्डर स्तर',
     nextStatus: 'आगे बढ़ाएं',
     cancelOrder: 'रद्द करें',
-    restockPlus5: '+5',
-    consumeMinus1: '-1',
     deleteStaff: 'हटाएं',
+    colSku: 'SKU',
+    colItem: 'आइटम',
+    colStock: 'स्टॉक स्तर',
+    colReorder: 'रीऑर्डर स्तर',
+    colStatus: 'स्थिति',
+    colActions: 'क्रियाएँ',
+    colMember: 'सदस्य',
+    colRole: 'भूमिका',
+    colLocale: 'भाषा',
+    searchPlaceholder: 'खोजें...',
   },
   gu: {
-    heroBadge: 'મલ્ટી-ટેનન્ટ કિચન OS',
-    heroEyebrow: '12 શાખાઓ · એક સહિયારો ડેટાબેઝ',
-    heroHeadline: 'દરેક આઉટલેટ સુરક્ષિત. દરેક કિચન સિંકમાં.',
+    heroBadge: 'એન્ટરપ્રાઇઝ ઓપરેશન્સ કન્સોલ',
+    heroEyebrow: '12 આઉટલેટ્સ · સખત ટેનન્ટ આઇસોલેશન',
+    heroHeadline: 'JWT થી સુરક્ષિત શાખા-આધારિત કિચન સંચાલન.',
     heroCopy:
-      'સખત JWT ટેનન્ટ આઇસોલેશન, રોલ-આધારિત પરવાનગીઓ અને અંગ્રેજી, હિન્દી અને ગુજરાતી ભાષા સપોર્ટ સાથે કોઈપણ શાખામાં સાઇન ઇન કરો.',
-    metricOutlets: 'સક્રિય આઉટલેટ્સ',
-    metricRoles: 'RBAC ભૂમિકાઓ',
-    metricLangs: 'ભાષાઓ',
-    checkHealthBtn: 'API અને DB સ્થિતિ તપાસો',
-    backHome: '← લેન્ડિંગ પેજ',
-    openDocs: 'સ્વેગર ડોક્સ ખોલો →',
-    openDocsShort: 'સ્વેગર / OpenAPI',
-    loginTitle: 'તમારા આઉટલેટમાં સાઇન ઇન કરો',
-    loginHint: 'નીચે શાખા અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
-    outletLabel: 'ક્લાઉડ કિચન શાખા',
-    quickRoleLabel: 'ઝડપી ભૂમિકા',
+      'ભારતના કોઈપણ 12 ક્લાઉડ-કિચન આઉટલેટમાં સાઇન ઇન કરો. દરેક સત્ર સખત ટેનન્ટ સીમા, રોલ-આધારિત પરવાનગીઓ અને અંગ્રેજી, હિન્દી તથા ગુજરાતી સપોર્ટ લાગુ કરે છે.',
+    pillar1: 'અન્ય શાખાનો ડેટા વાંચવો કે બદલવો સંપૂર્ણ અવરોધિત (HTTP 403 / 404)',
+    pillar2: 'એડમિન, મેનેજર, કિચન સ્ટાફ અને કેશિયર માટે 4-રોલ RBAC',
+    pillar3: 'અંગ્રેજી, હિન્દી અને ગુજરાતીમાં સંપૂર્ણ Accept-Language સપોર્ટ',
+    checkHealthBtn: 'API અને MongoDB તપાસો',
+    backHome: '← હોમ',
+    openDocs: 'સ્વેગર ડોક્સ →',
+    openDocsShort: 'OpenAPI / સ્વેગર',
+    loginTitle: 'શાખા કન્સોલમાં સાઇન ઇન કરો',
+    loginHint: 'નીચે આઉટલેટ અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
+    outletLabel: 'ક્લાઉડ કિચન આઉટલેટ',
+    quickRoleLabel: 'ભૂમિકા પ્રીસેટ',
     roleAdmin: 'એડમિન',
     roleManager: 'મેનેજર',
     roleChef: 'કિચન',
     roleCashier: 'કેશિયર',
     emailLabel: 'કાર્ય ઇમેઇલ',
     passwordLabel: 'પાસવર્ડ',
-    signInBtn: 'કન્સોલમાં સાઇન ઇન કરો',
-    activeBranchLabel: 'સક્રિય શાખા',
+    signInBtn: 'સાઇન ઇન કરો',
+    activeBranchLabel: 'સક્રિય ટેનન્ટ',
     logout: 'સાઇન આઉટ',
     tabOrders: 'ઓર્ડર્સ અને કિચન',
-    tabMenu: 'મેનુ અને કેટેગરીઝ',
+    tabMenu: 'મેનુ કેટલોગ',
     tabInventory: 'ઇન્વેન્ટરી',
-    tabStaff: 'શાખા સ્ટાફ',
-    testIsolationBtn: '🛡️ આઇસોલેશન તપાસો',
-    refreshBtn: '↻ રિફ્રેશ',
+    tabStaff: 'ટીમ અને ભૂમિકાઓ',
+    testIsolationBtn: 'આઇસોલેશન તપાસો',
+    refreshBtn: 'રિફ્રેશ',
     isolationVerifiedTitle: 'ટેનન્ટ આઇસોલેશન ચકાસાયેલ (HTTP 403)',
     kpiOrders: 'શાખા ઓર્ડર્સ',
     kpiMenuItems: 'મેનુ આઇટમ્સ',
     kpiCategories: 'કેટેગરીઝ',
     kpiLowStock: 'ઓછા સ્ટોક એલર્ટ',
-    placeOrderTitle: 'ઝડપી POS ઓર્ડર',
-    posTag: 'સર્વર-ગણતરી કુલ',
+    placeOrderTitle: 'નવો ઓર્ડર (POS)',
+    posTag: 'સર્વર-ગણતરી',
     customerNameLabel: 'ગ્રાહકનું નામ',
-    channelLabel: 'ઓર્ડર ચેનલ',
+    channelLabel: 'ચેનલ',
     quantityLabel: 'જથ્થો',
     selectItemLabel: 'મેનુ આઇટમ',
-    notesLabel: 'કિચન નોંધ (વૈકલ્પિક)',
+    notesLabel: 'કિચન નોંધ',
     estimatedTotal: 'અંદાજિત કુલ',
-    createOrderBtn: 'ઓર્ડર મૂકો',
-    ordersListTitle: 'લાઇવ કિચન ઓર્ડર્સ',
+    createOrderBtn: 'ઓર્ડર સબમિટ કરો',
+    ordersListTitle: 'કિચન ઓર્ડર કતાર',
     allStatuses: 'બધી સ્થિતિઓ',
     menuItemsTitle: 'શાખા મેનુ કેટલોગ',
     allCategories: 'બધી કેટેગરીઝ',
@@ -228,28 +240,34 @@ const UI_STRINGS = {
     priceRupeesLabel: 'કિંમત (₹)',
     dietaryLabel: 'આહાર પ્રકાર',
     prepMinsLabel: 'તૈયારી સમય (મિનિટ)',
-    saveItemBtn: 'મેનુ આઇટમ સાચવો',
-    inventoryTitle: 'શાખા ઇન્વેન્ટરી અને સ્ટોક',
+    saveItemBtn: 'આઇટમ સાચવો',
+    inventoryTitle: 'શાખા ઇન્વેન્ટરી',
     lowStockOnlyLabel: 'ફક્ત ઓછો સ્ટોક',
     staffTitle: 'શાખા ટીમ અને ભૂમિકાઓ',
-    addStaffBtn: '+ સ્ટાફ ઉમેરો',
+    addStaffBtn: '+ સભ્ય ઉમેરો',
     staffNameLabel: 'પૂરું નામ',
     roleLabel: 'ભૂમિકા',
     preferredLangLabel: 'પસંદગીની ભાષા',
-    saveStaffBtn: 'સ્ટાફ બનાવો',
+    saveStaffBtn: 'સભ્ય બનાવો',
     emptyState: 'આ શાખા માટે કોઈ રેકોર્ડ મળ્યો નથી.',
     available: 'ઉપલબ્ધ',
     unavailable: 'અનુપલબ્ધ',
-    toggleAvailability: 'સ્થિતિ બદલો',
+    toggleAvailability: 'ઉપલબ્ધતા બદલો',
     lowStock: 'ઓછો સ્ટોક',
     inStock: 'પૂરતો સ્ટોક',
-    stockUnit: 'સ્ટોક',
-    reorderAt: 'રીઓર્ડર સ્તર',
     nextStatus: 'આગળ વધારો',
     cancelOrder: 'રદ કરો',
-    restockPlus5: '+5',
-    consumeMinus1: '-1',
     deleteStaff: 'દૂર કરો',
+    colSku: 'SKU',
+    colItem: 'આઇટમ',
+    colStock: 'સ્ટોક સ્તર',
+    colReorder: 'રીઓર્ડર સ્તર',
+    colStatus: 'સ્થિતિ',
+    colActions: 'ક્રિયાઓ',
+    colMember: 'સભ્ય',
+    colRole: 'ભૂમિકા',
+    colLocale: 'ભાષા',
+    searchPlaceholder: 'શોધો...',
   },
 };
 
@@ -266,6 +284,7 @@ const state = {
   activeTab: 'orders',
   selectedRolePreset: 'admin',
   selectedCategoryId: '',
+  searchQuery: '',
   token: null,
   user: null,
   outlet: null,
@@ -301,6 +320,20 @@ function initialsOf(name) {
     .toUpperCase();
 }
 
+function updateHeaderTitle() {
+  const titleMap = {
+    orders: 'tabOrders',
+    menu: 'tabMenu',
+    inventory: 'tabInventory',
+    staff: 'tabStaff',
+  };
+  document.getElementById('pageTitle').textContent = t(titleMap[state.activeTab] || 'tabOrders');
+  if (state.outlet && state.user) {
+    document.getElementById('breadcrumbText').textContent =
+      `CloudKitchenX / ${state.outlet.code} / ${state.user.role}`;
+  }
+}
+
 function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -309,22 +342,9 @@ function applyTranslations() {
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === state.locale);
   });
+  const searchInput = document.getElementById('globalSearchInput');
+  if (searchInput) searchInput.placeholder = t('searchPlaceholder');
   updateHeaderTitle();
-}
-
-function updateHeaderTitle() {
-  const titleMap = {
-    orders: 'tabOrders',
-    menu: 'tabMenu',
-    inventory: 'tabInventory',
-    staff: 'tabStaff',
-  };
-  const titleEl = document.getElementById('pageTitle');
-  if (titleEl) titleEl.textContent = t(titleMap[state.activeTab] || 'tabOrders');
-  if (state.outlet && state.user) {
-    document.getElementById('pageSubtitle').textContent =
-      `${state.outlet.name} (${state.outlet.code}) · ${state.user.email}`;
-  }
 }
 
 async function apiFetch(path, options = {}) {
@@ -342,7 +362,6 @@ async function apiFetch(path, options = {}) {
     const errCode = (body && body.error && body.error.code) || 'ERROR';
     const err = new Error(`[${errCode}] ${errMsg}`);
     err.status = res.status;
-    err.payload = body;
     throw err;
   }
   return body;
@@ -358,8 +377,9 @@ function updateOrderPreview() {
   const itemId = document.getElementById('orderMenuItemSelect').value;
   const qty = Math.max(1, Number(document.getElementById('orderQtyInput').value || 1));
   const found = state.menuItems.find((i) => i.id === itemId);
-  const total = found ? found.pricePaise * qty : 0;
-  document.getElementById('orderTotalPreview').textContent = formatRupees(total);
+  document.getElementById('orderTotalPreview').textContent = formatRupees(
+    found ? found.pricePaise * qty : 0
+  );
 }
 
 function renderCategoryChips() {
@@ -405,6 +425,7 @@ async function loadMenu() {
   const params = new URLSearchParams({ limit: '50' });
   if (dietary) params.set('dietaryType', dietary);
   if (state.selectedCategoryId) params.set('categoryId', state.selectedCategoryId);
+  if (state.searchQuery) params.set('search', state.searchQuery);
 
   const [catRes, itemRes] = await Promise.all([
     apiFetch('/api/v1/categories?limit=50'),
@@ -441,17 +462,17 @@ async function loadMenu() {
     card.innerHTML = `
       <div class="row-between">
         <strong>${item.name}</strong>
-        <span class="price-tag">${formatRupees(item.pricePaise)}</span>
+        <span class="price-tag tabular">${formatRupees(item.pricePaise)}</span>
       </div>
       <div class="meta-line">${item.description || ''}</div>
       <div class="row-between">
-        <span class="chip chip-info">${item.dietaryLabel}</span>
-        <span class="chip ${item.isAvailable ? 'chip-ok' : 'chip-danger'}">
+        <span class="tag tag-info">${item.dietaryLabel}</span>
+        <span class="tag ${item.isAvailable ? 'tag-ok' : 'tag-danger'}">
           ${item.isAvailable ? t('available') : t('unavailable')}
         </span>
       </div>
       <div class="row-between">
-        <span class="meta-line">${item.sku} · ${item.prepTimeMins} min</span>
+        <span class="mono">${item.sku} · ${item.prepTimeMins}m</span>
       </div>
     `;
 
@@ -493,6 +514,7 @@ async function loadOrders() {
   const statusFilter = document.getElementById('orderStatusFilter').value;
   const params = new URLSearchParams({ limit: '25' });
   if (statusFilter) params.set('status', statusFilter);
+  if (state.searchQuery) params.set('search', state.searchQuery);
 
   const res = await apiFetch(`/api/v1/orders?${params.toString()}`);
   document.getElementById('kpiOrdersVal').textContent = String(res.meta.total);
@@ -514,32 +536,32 @@ async function loadOrders() {
     card.className = 'entity-card';
     const nextStep = NEXT_ORDER_STEP[order.status];
     const itemsText = order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ');
-    const chipClass =
+    const tagClass =
       order.status === 'COMPLETED'
-        ? 'chip-ok'
+        ? 'tag-ok'
         : order.status === 'CANCELLED'
-          ? 'chip-danger'
-          : 'chip-warn';
+          ? 'tag-danger'
+          : 'tag-warn';
 
     const stepIndex = ORDER_STEPS.indexOf(order.status);
     const stepBars = ORDER_STEPS.map((_s, idx) => {
-      if (order.status === 'CANCELLED') return '<span class="order-step-dot cancel"></span>';
-      if (order.status === 'COMPLETED') return '<span class="order-step-dot complete"></span>';
-      return `<span class="order-step-dot ${idx <= stepIndex ? 'done' : ''}"></span>`;
+      if (order.status === 'CANCELLED') return '<span class="step-seg cancel"></span>';
+      if (order.status === 'COMPLETED') return '<span class="step-seg complete"></span>';
+      return `<span class="step-seg ${idx <= stepIndex ? 'done' : ''}"></span>`;
     }).join('');
 
     card.innerHTML = `
       <div class="row-between">
         <div>
-          <strong>${order.orderNumber}</strong>
-          <span class="meta-line"> · ${order.customerName} (${order.channel})</span>
+          <strong class="mono">${order.orderNumber}</strong>
+          <span class="meta-line"> · ${order.customerName} · ${order.channel}</span>
         </div>
-        <span class="chip ${chipClass}">${order.statusLabel}</span>
+        <span class="tag ${tagClass}">${order.statusLabel}</span>
       </div>
       <div class="order-steps">${stepBars}</div>
       <div class="row-between">
         <span class="meta-line">${itemsText}</span>
-        <span class="price-tag">${formatRupees(order.totalPaise)}</span>
+        <span class="price-tag tabular">${formatRupees(order.totalPaise)}</span>
       </div>
     `;
 
@@ -583,74 +605,100 @@ async function transitionOrder(orderId, status) {
 }
 
 async function loadInventory() {
-  const listEl = document.getElementById('inventoryList');
-  listEl.innerHTML = '';
+  const container = document.getElementById('inventoryContainer');
+  container.innerHTML = '';
   const lowOnly = document.getElementById('lowStockFilter').checked;
+  const params = new URLSearchParams({ limit: '50' });
+  if (lowOnly) params.set('lowStockOnly', 'true');
+  if (state.searchQuery) params.set('search', state.searchQuery);
+
   try {
-    const res = await apiFetch(`/api/v1/inventory?limit=50${lowOnly ? '&lowStockOnly=true' : ''}`);
+    const res = await apiFetch(`/api/v1/inventory?${params.toString()}`);
     const lowCount = res.data.filter((i) => i.isLowStock).length;
     document.getElementById('kpiLowStockVal').textContent = String(lowCount);
     document.getElementById('badgeLowStock').textContent = String(lowCount);
 
     if (res.data.length === 0) {
-      listEl.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+      container.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
       return;
     }
 
     const canManage =
       state.user && ['OUTLET_ADMIN', 'KITCHEN_MANAGER'].includes(state.user.role);
 
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>${t('colSku')}</th>
+          <th>${t('colItem')}</th>
+          <th>${t('colStock')}</th>
+          <th>${t('colReorder')}</th>
+          <th>${t('colStatus')}</th>
+          ${canManage ? `<th>${t('colActions')}</th>` : ''}
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector('tbody');
     res.data.forEach((item) => {
       const ratio = Math.min(100, Math.round((item.stockQty / Math.max(item.reorderLevel * 3, 1)) * 100));
-      const card = document.createElement('div');
-      card.className = 'entity-card';
-      card.innerHTML = `
-        <div class="row-between">
-          <div>
-            <strong>${item.name}</strong>
-            <span class="meta-line"> · ${item.sku}</span>
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="mono">${item.sku}</td>
+        <td><strong>${item.name}</strong></td>
+        <td>
+          <div class="stock-meter">
+            <span class="tabular"><strong>${item.stockQty}</strong> ${item.unit}</span>
+            <div class="progress-track">
+              <div class="progress-fill ${item.isLowStock ? 'low' : 'ok'}" style="width:${ratio}%"></div>
+            </div>
           </div>
-          <span class="chip ${item.isLowStock ? 'chip-danger' : 'chip-ok'}">
+        </td>
+        <td class="tabular meta-line">${item.reorderLevel} ${item.unit}</td>
+        <td>
+          <span class="tag ${item.isLowStock ? 'tag-danger' : 'tag-ok'}">
             ${item.isLowStock ? t('lowStock') : t('inStock')}
           </span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill ${item.isLowStock ? 'low' : 'ok'}" style="width: ${ratio}%"></div>
-        </div>
-        <div class="row-between">
-          <span class="meta-line">${t('stockUnit')}: <strong>${item.stockQty} ${item.unit}</strong> · ${t('reorderAt')}: ${item.reorderLevel} ${item.unit}</span>
-          <div class="head-actions"></div>
-        </div>
+        </td>
       `;
 
       if (canManage) {
-        const actions = card.querySelector('.head-actions');
+        const td = document.createElement('td');
+        const actions = document.createElement('div');
+        actions.className = 'head-actions';
+
         const minusBtn = document.createElement('button');
         minusBtn.type = 'button';
-        minusBtn.className = 'btn btn-secondary btn-sm';
-        minusBtn.textContent = t('consumeMinus1');
+        minusBtn.className = 'btn btn-secondary btn-sm tabular';
+        minusBtn.textContent = '-1';
         minusBtn.addEventListener('click', () =>
           adjustStock(item.id, Math.max(0, Number((item.stockQty - 1).toFixed(2))))
         );
 
         const plusBtn = document.createElement('button');
         plusBtn.type = 'button';
-        plusBtn.className = 'btn btn-primary btn-sm';
-        plusBtn.textContent = t('restockPlus5');
+        plusBtn.className = 'btn btn-primary btn-sm tabular';
+        plusBtn.textContent = '+5';
         plusBtn.addEventListener('click', () =>
           adjustStock(item.id, Number((item.stockQty + 5).toFixed(2)))
         );
 
         actions.appendChild(minusBtn);
         actions.appendChild(plusBtn);
+        td.appendChild(actions);
+        tr.appendChild(td);
       }
-
-      listEl.appendChild(card);
+      tbody.appendChild(tr);
     });
+
+    container.appendChild(table);
   } catch (err) {
     document.getElementById('kpiLowStockVal').textContent = '—';
     document.getElementById('badgeLowStock').textContent = '—';
-    listEl.innerHTML = `<div class="empty-box">${err.message}</div>`;
+    container.innerHTML = `<div class="empty-box">${err.message}</div>`;
   }
 }
 
@@ -668,32 +716,54 @@ async function adjustStock(itemId, nextQty) {
 }
 
 async function loadStaff() {
-  const listEl = document.getElementById('staffList');
-  listEl.innerHTML = '';
+  const container = document.getElementById('staffContainer');
+  container.innerHTML = '';
   const isAdmin = state.user && state.user.role === 'OUTLET_ADMIN';
   document.getElementById('toggleAddStaffBtn').classList.toggle('hidden', !isAdmin);
 
+  const params = new URLSearchParams({ limit: '50' });
+  if (state.searchQuery) params.set('search', state.searchQuery);
+
   try {
-    const res = await apiFetch('/api/v1/staff?limit=50');
+    const res = await apiFetch(`/api/v1/staff?${params.toString()}`);
+    if (res.data.length === 0) {
+      container.innerHTML = `<div class="empty-box">${t('emptyState')}</div>`;
+      return;
+    }
+
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>${t('colMember')}</th>
+          <th>${t('colRole')}</th>
+          <th>${t('colLocale')}</th>
+          <th>${t('colActions')}</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector('tbody');
     res.data.forEach((member) => {
-      const card = document.createElement('div');
-      card.className = 'entity-card';
-      card.innerHTML = `
-        <div class="row-between">
-          <div class="brand-row">
-            <div class="avatar">${initialsOf(member.name)}</div>
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div class="cell-member">
+            <div class="avatar light">${initialsOf(member.name)}</div>
             <div>
               <strong>${member.name}</strong>
               <div class="meta-line">${member.email}</div>
             </div>
           </div>
-        </div>
-        <div class="row-between">
-          <span class="chip chip-info">${member.role}</span>
-          <span class="meta-line">${member.preferredLocale.toUpperCase()}</span>
-        </div>
+        </td>
+        <td><span class="tag tag-info">${member.role}</span></td>
+        <td class="mono">${member.preferredLocale.toUpperCase()}</td>
+        <td></td>
       `;
 
+      const actionTd = tr.querySelector('td:last-child');
       if (isAdmin && member.id !== state.user.id) {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
@@ -708,12 +778,16 @@ async function loadStaff() {
             showToast(err.message, true);
           }
         });
-        card.querySelector('.row-between:last-child').appendChild(delBtn);
+        actionTd.appendChild(delBtn);
+      } else {
+        actionTd.innerHTML = '<span class="meta-line">—</span>';
       }
-      listEl.appendChild(card);
+      tbody.appendChild(tr);
     });
+
+    container.appendChild(table);
   } catch (err) {
-    listEl.innerHTML = `<div class="empty-box">${err.message}</div>`;
+    container.innerHTML = `<div class="empty-box">${err.message}</div>`;
   }
 }
 
@@ -787,6 +861,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  let searchTimer = null;
+  document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.searchQuery = e.target.value.trim();
+      void refreshDashboard();
+    }, 250);
+  });
+
   document.getElementById('healthCheckBtn').addEventListener('click', async () => {
     try {
       const res = await apiFetch('/api/v1/health?checkDb=true');
@@ -812,6 +895,8 @@ document.addEventListener('DOMContentLoaded', () => {
       state.user = res.data.user;
       state.outlet = res.data.outlet;
       state.selectedCategoryId = '';
+      state.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
       setLoggedIn(true);
       switchTab('orders');
       showToast(res.message);
@@ -847,7 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     } catch (err) {
       document.getElementById('isolationResultText').textContent =
-        `Sent header X-Outlet-Id: 000000000000000000000000 → Blocked: ${err.message}`;
+        `X-Outlet-Id: 000000000000000000000000  →  ${err.message}`;
       document.getElementById('isolationResult').classList.remove('hidden');
     }
   });

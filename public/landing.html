@@ -3,35 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CloudKitchenX — Multi-Tenant Food & Beverage API Platform</title>
+    <title>CloudKitchenX — Enterprise Multi-Tenant Kitchen API</title>
     <link rel="stylesheet" href="/ui/landing.css" />
   </head>
   <body>
     <!-- ==================== NAVIGATION ==================== -->
-    <header class="nav-wrap">
+    <header class="navbar">
       <div class="container nav-inner">
         <a href="/" class="brand">
-          <span class="brand-mark">CK</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </span>
           <span class="brand-text">
             <strong>CloudKitchenX</strong>
-            <small data-i18n="brandSub">Multi-Tenant Kitchen API</small>
+            <small data-i18n="brandSub">Multi-Tenant API Platform</small>
           </span>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-          <a href="#features" data-i18n="navArchitecture">Architecture</a>
-          <a href="#outlets" data-i18n="navOutlets">12 Outlets</a>
-          <a href="#playground" data-i18n="navLiveApi">Live API</a>
-          <a href="/docs" target="_blank" rel="noopener" data-i18n="navDocs">Swagger Docs</a>
+          <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+          <a href="#rbac" data-i18n="navRbac">RBAC Matrix</a>
+          <a href="#outlets" data-i18n="navOutlets">12 Branches</a>
+          <a href="#diagnostics" data-i18n="navLiveApi">Live API</a>
+          <a href="/docs" target="_blank" rel="noopener" data-i18n="navDocs">API Reference</a>
         </nav>
 
         <div class="nav-actions">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
-            <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+          <div class="segmented-control" role="group" aria-label="Language">
+            <button type="button" class="seg-btn active" data-lang="en">EN</button>
+            <button type="button" class="seg-btn" data-lang="hi">हिन्दी</button>
+            <button type="button" class="seg-btn" data-lang="gu">ગુજરાતી</button>
           </div>
-          <a href="/ui" class="btn btn-primary" data-i18n="launchConsole">Launch Console →</a>
+          <a href="/ui" class="btn btn-primary" data-i18n="launchConsole">Open Console</a>
         </div>
       </div>
     </header>
@@ -40,78 +47,100 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="status-pill" id="liveStatusPill">
-            <span class="dot" id="statusDot"></span>
-            <span id="liveStatusText" data-i18n="checkingStatus">Checking live MongoDB & API status...</span>
+          <div class="status-badge" id="liveStatusPill">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="liveStatusText" data-i18n="checkingStatus">Checking live database and API status...</span>
           </div>
 
-          <h1 data-i18n="heroTitle">One shared database. Twelve completely isolated cloud kitchens.</h1>
+          <h1 data-i18n="heroTitle">Multi-tenant cloud kitchen infrastructure, isolated by design.</h1>
           <p class="hero-lead" data-i18n="heroDesc">
-            CloudKitchenX is a multi-tenant Food &amp; Beverage REST API engineered with strict per-branch data boundaries, JWT role-based permissions, OpenAPI 3.0 documentation, and native English, Hindi, and Gujarati localization from day one.
+            A production-grade Food &amp; Beverage REST API serving 12 cloud-kitchen outlets on a shared MongoDB database — with strict per-branch query scoping, JWT role-based permissions, OpenAPI 3.0 documentation, and native English, Hindi, and Gujarati localization.
           </p>
 
-          <div class="hero-cta">
-            <a href="/ui" class="btn btn-primary btn-lg" data-i18n="ctaConsole">Open Operations Console</a>
-            <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg" data-i18n="ctaSwagger">
-              Explore Swagger UI
+          <div class="hero-actions">
+            <a href="/ui" class="btn btn-primary btn-lg">
+              <span data-i18n="ctaConsole">Launch Operations Console</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline btn-lg" data-i18n="ctaSwagger">
+              View OpenAPI / Swagger
             </a>
           </div>
 
-          <div class="hero-stats">
-            <div>
-              <strong>12</strong>
-              <span data-i18n="statOutlets">Cloud Kitchens</span>
+          <div class="kpi-row">
+            <div class="kpi-item">
+              <strong class="tabular">12</strong>
+              <span data-i18n="statOutlets">Isolated Outlets</span>
             </div>
-            <div>
-              <strong>35/35</strong>
+            <div class="kpi-item">
+              <strong class="tabular">35 / 35</strong>
               <span data-i18n="statTests">Automated Tests</span>
             </div>
-            <div>
-              <strong>4</strong>
+            <div class="kpi-item">
+              <strong class="tabular">4</strong>
               <span data-i18n="statRoles">RBAC Roles</span>
             </div>
-            <div>
-              <strong>3</strong>
-              <span data-i18n="statLocales">Locales (EN/HI/GU)</span>
+            <div class="kpi-item">
+              <strong class="tabular">3</strong>
+              <span data-i18n="statLocales">Supported Locales</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="terminal-card">
-            <div class="terminal-bar">
-              <span class="t-dot red"></span>
-              <span class="t-dot yellow"></span>
-              <span class="t-dot green"></span>
-              <span class="terminal-title">Tenant Isolation Pipeline</span>
+        <div class="hero-card-wrap">
+          <div class="pipeline-card">
+            <div class="pipeline-header">
+              <div class="pipeline-title-group">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Tenant Isolation Pipeline</span>
+              </div>
+              <span class="badge badge-ok">Enforced</span>
             </div>
-            <div class="pipeline-steps">
-              <div class="pipe-step">
-                <span class="pipe-badge">1</span>
-                <div>
-                  <strong data-i18n="pipe1Title">Signed JWT Claims</strong>
-                  <p data-i18n="pipe1Desc">Extracts userId, role &amp; outletId exclusively from verified token.</p>
+
+            <div class="pipeline-list">
+              <div class="pipe-row">
+                <span class="pipe-num">01</span>
+                <div class="pipe-content">
+                  <div class="pipe-top">
+                    <strong data-i18n="pipe1Title">Verified JWT Claims</strong>
+                    <code class="method-pill">Bearer JWT</code>
+                  </div>
+                  <p data-i18n="pipe1Desc">Extracts userId, role, and outletId exclusively from cryptographically signed access tokens.</p>
                 </div>
               </div>
-              <div class="pipe-step">
-                <span class="pipe-badge">2</span>
-                <div>
-                  <strong data-i18n="pipe2Title">Cross-Tenant Override Guard</strong>
-                  <p data-i18n="pipe2Desc">Forged X-Outlet-Id headers or query overrides return HTTP 403 immediately.</p>
+
+              <div class="pipe-row">
+                <span class="pipe-num">02</span>
+                <div class="pipe-content">
+                  <div class="pipe-top">
+                    <strong data-i18n="pipe2Title">Cross-Tenant Override Guard</strong>
+                    <code class="method-pill warn">HTTP 403</code>
+                  </div>
+                  <p data-i18n="pipe2Desc">Rejects mismatched outletId values in headers, query strings, or request payloads immediately.</p>
                 </div>
               </div>
-              <div class="pipe-step">
-                <span class="pipe-badge">3</span>
-                <div>
-                  <strong data-i18n="pipe3Title">TenantRepository Auto-Scoping</strong>
-                  <p data-i18n="pipe3Desc">Every MongoDB read, write, update &amp; delete binds { outletId } automatically.</p>
+
+              <div class="pipe-row">
+                <span class="pipe-num">03</span>
+                <div class="pipe-content">
+                  <div class="pipe-top">
+                    <strong data-i18n="pipe3Title">Repository Auto-Scoping</strong>
+                    <code class="method-pill">outletId</code>
+                  </div>
+                  <p data-i18n="pipe3Desc">Every MongoDB read, count, create, update, and delete unconditionally injects the active tenant filter.</p>
                 </div>
               </div>
-              <div class="pipe-step ok">
-                <span class="pipe-badge">✓</span>
-                <div>
-                  <strong data-i18n="pipe4Title">Zero Cross-Branch Leakage</strong>
-                  <p data-i18n="pipe4Desc">Foreign IDs always return localized 404 NOT_FOUND without leaking existence.</p>
+
+              <div class="pipe-row highlight">
+                <span class="pipe-num ok">04</span>
+                <div class="pipe-content">
+                  <div class="pipe-top">
+                    <strong data-i18n="pipe4Title">Non-Leaking Cross-Branch Lookups</strong>
+                    <code class="method-pill ok">HTTP 404</code>
+                  </div>
+                  <p data-i18n="pipe4Desc">Requests targeting foreign branch IDs return localized 404 NOT_FOUND without disclosing existence.</p>
                 </div>
               </div>
             </div>
@@ -120,91 +149,197 @@
       </div>
     </section>
 
-    <!-- ==================== ARCHITECTURE FEATURES ==================== -->
-    <section id="features" class="section">
+    <!-- ==================== ARCHITECTURE ==================== -->
+    <section id="architecture" class="section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="featEyebrow">STAGE 2 · API &amp; DATA LAYER</span>
-          <h2 data-i18n="featTitle">Engineered for multi-tenant reliability from day one</h2>
-          <p class="section-sub" data-i18n="featSub">
-            Every layer — database migrations, validation, authentication, localization, and API docs — works together seamlessly.
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="featEyebrow">CORE ARCHITECTURE</span>
+          <h2 data-i18n="featTitle">Built for strict multi-tenant data governance</h2>
+          <p class="section-desc" data-i18n="featSub">
+            Schema-level validation, tenant-first compound indexes, role-based access control, and day-one localization engineered as a cohesive backend layer.
           </p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card">
-            <div class="feat-icon">🔒</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
             <h3 data-i18n="f1Title">4-Layer Tenant Isolation</h3>
             <p data-i18n="f1Desc">
-              Immutable outletId fields, MongoDB $jsonSchema validation, tenant-first compound indexes, and automated repository scoping proven across all 12 branches.
+              Immutable outletId schema constraints, MongoDB $jsonSchema validators, compound indexes, and TenantRepository query binding proven across all 12 branches.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feat-icon">🛡️</div>
-            <h3 data-i18n="f2Title">JWT Auth &amp; 4-Role RBAC</h3>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f2Title">JWT Authentication &amp; RBAC</h3>
             <p data-i18n="f2Desc">
-              Strict access/refresh token separation with granular permissions for Outlet Admin, Kitchen Manager, Kitchen Staff, and Cashier roles.
+              Strict tokenType separation between access and refresh tokens with granular permissions across Outlet Admin, Kitchen Manager, Kitchen Staff, and Cashier roles.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feat-icon">🌐</div>
-            <h3 data-i18n="f3Title">English, Hindi &amp; Gujarati i18n</h3>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f3Title">Day-One EN / HI / GU Localization</h3>
             <p data-i18n="f3Desc">
-              Zero hard-coded user-facing strings. Every error, validation rule, dietary badge, menu item, and order status responds in EN, HI, or GU.
+              Zero hard-coded user-facing strings. Every error envelope, validation message, dietary badge, menu item, and order status responds in English, Hindi, or Gujarati.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feat-icon">📘</div>
-            <h3 data-i18n="f4Title">Complete OpenAPI 3.0 &amp; Pagination</h3>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f4Title">OpenAPI 3.0 &amp; Postman Ready</h3>
             <p data-i18n="f4Desc">
-              Interactive Swagger UI, exported openapi.yaml, Zod input validation, consistent error responses, and full pagination metadata on every collection.
+              Interactive Swagger UI at /docs, exported openapi.yaml, importable Postman v2.1 collection, Zod request validation, and standardized pagination metadata.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 12-OUTLET NETWORK DIRECTORY ==================== -->
-    <section id="outlets" class="section section-tinted">
+    <!-- ==================== RBAC MATRIX ==================== -->
+    <section id="rbac" class="section section-muted">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="outletsEyebrow">12 SEEDED CLOUD KITCHENS</span>
-          <h2 data-i18n="outletsTitle">Jump straight into any branch console</h2>
-          <p class="section-sub" data-i18n="outletsSub">
-            Click any outlet below to open the operations console pre-configured for that branch's isolated workspace.
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="rbacEyebrow">ACCESS CONTROL</span>
+          <h2 data-i18n="rbacTitle">Role-based permission matrix</h2>
+          <p class="section-desc" data-i18n="rbacSub">
+            Every protected endpoint checks both tenant ownership and fine-grained role capabilities before executing a query.
           </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="colCapability">API Capability</th>
+                <th>OUTLET_ADMIN</th>
+                <th>KITCHEN_MANAGER</th>
+                <th>KITCHEN_STAFF</th>
+                <th>CASHIER</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="capStaff">Staff Directory &amp; Management</strong> <code>/api/v1/staff</code></td>
+                <td><span class="perm-yes">Read &amp; Write</span></td>
+                <td><span class="perm-no">—</span></td>
+                <td><span class="perm-no">—</span></td>
+                <td><span class="perm-no">—</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="capMenu">Menu Categories &amp; Items</strong> <code>/api/v1/menu-items</code></td>
+                <td><span class="perm-yes">Read &amp; Write</span></td>
+                <td><span class="perm-yes">Read &amp; Write</span></td>
+                <td><span class="perm-read">Read Only</span></td>
+                <td><span class="perm-read">Read Only</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="capOrders">Order Placement (POS)</strong> <code>POST /api/v1/orders</code></td>
+                <td><span class="perm-yes">Allowed</span></td>
+                <td><span class="perm-read">Read Only</span></td>
+                <td><span class="perm-read">Read Only</span></td>
+                <td><span class="perm-yes">Allowed</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="capKitchen">Kitchen Order Transitions</strong> <code>PATCH /orders/:id/status</code></td>
+                <td><span class="perm-yes">Allowed</span></td>
+                <td><span class="perm-yes">Allowed</span></td>
+                <td><span class="perm-yes">Allowed</span></td>
+                <td><span class="perm-no">—</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="capInventory">Branch Inventory &amp; Restock</strong> <code>/api/v1/inventory</code></td>
+                <td><span class="perm-yes">Read &amp; Write</span></td>
+                <td><span class="perm-yes">Read &amp; Write</span></td>
+                <td><span class="perm-read">Read Only</span></td>
+                <td><span class="perm-no">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12-OUTLET DIRECTORY ==================== -->
+    <section id="outlets" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow" data-i18n="outletsEyebrow">12-BRANCH NETWORK</span>
+            <h2 data-i18n="outletsTitle">Launch directly into any isolated outlet</h2>
+            <p class="section-desc" data-i18n="outletsSub">
+              Select a branch below to open the Operations Console pre-configured for that outlet's credentials and locale.
+            </p>
+          </div>
+          <div class="filter-pills" id="localeFilterPills">
+            <button type="button" class="filter-pill active" data-filter="ALL" data-i18n="filterAll">All (12)</button>
+            <button type="button" class="filter-pill" data-filter="GU">Gujarati (4)</button>
+            <button type="button" class="filter-pill" data-filter="HI">Hindi (3)</button>
+            <button type="button" class="filter-pill" data-filter="EN">English (5)</button>
+          </div>
         </div>
 
         <div id="outletsGrid" class="outlets-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== LIVE API PREVIEW ==================== -->
-    <section id="playground" class="section">
+    <!-- ==================== LIVE DIAGNOSTICS ==================== -->
+    <section id="diagnostics" class="section section-muted">
       <div class="container">
-        <div class="playground-card">
-          <div class="playground-left">
-            <span class="eyebrow" data-i18n="playEyebrow">LIVE DIAGNOSTICS</span>
-            <h2 data-i18n="playTitle">Test localized API responses live</h2>
-            <p class="section-sub" data-i18n="playSub">
-              Call the live backend with Accept-Language headers in English, Hindi, or Gujarati and inspect the real JSON payload.
+        <div class="diag-panel">
+          <div class="diag-controls">
+            <span class="eyebrow" data-i18n="playEyebrow">LIVE API INSPECTOR</span>
+            <h2 data-i18n="playTitle">Inspect localized payloads in real time</h2>
+            <p class="section-desc" data-i18n="playSub">
+              Query the running Express + MongoDB server with different Accept-Language headers to verify response envelopes and error formatting.
             </p>
-            <div class="play-buttons">
-              <button type="button" class="btn btn-primary" data-probe="en">GET /health (EN)</button>
-              <button type="button" class="btn btn-secondary" data-probe="hi">GET /health (हिन्दी)</button>
-              <button type="button" class="btn btn-secondary" data-probe="gu">GET /health (ગુજરાતી)</button>
-              <button type="button" class="btn btn-secondary" data-probe="404">GET /404 Error Format</button>
+
+            <div class="probe-list">
+              <button type="button" class="probe-btn active" data-probe="en">
+                <span class="http-verb get">GET</span>
+                <span>/api/v1/health?checkDb=true</span>
+                <span class="probe-lang">EN</span>
+              </button>
+              <button type="button" class="probe-btn" data-probe="hi">
+                <span class="http-verb get">GET</span>
+                <span>/api/v1/health?checkDb=true</span>
+                <span class="probe-lang">HI</span>
+              </button>
+              <button type="button" class="probe-btn" data-probe="gu">
+                <span class="http-verb get">GET</span>
+                <span>/api/v1/health?checkDb=true</span>
+                <span class="probe-lang">GU</span>
+              </button>
+              <button type="button" class="probe-btn" data-probe="404">
+                <span class="http-verb err">GET</span>
+                <span>/api/v1/non-existent-demo</span>
+                <span class="probe-lang">404</span>
+              </button>
             </div>
           </div>
-          <div class="playground-right">
-            <div class="code-head">
-              <span id="probeEndpointLabel">GET /api/v1/health?checkDb=true</span>
-              <span id="probeStatusBadge" class="http-badge">HTTP 200</span>
+
+          <div class="code-window">
+            <div class="code-header">
+              <code id="probeEndpointLabel">GET /api/v1/health?checkDb=true</code>
+              <span id="probeStatusBadge" class="status-code ok">200 OK</span>
             </div>
-            <pre id="probeOutput" class="code-block">{}</pre>
+            <pre id="probeOutput" class="code-body">{}</pre>
           </div>
         </div>
       </div>
@@ -213,9 +348,9 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
       <div class="container footer-inner">
-        <div>
+        <div class="footer-brand">
           <strong>CloudKitchenX</strong>
-          <p data-i18n="footerTag">Multi-tenant REST API — Food &amp; Beverage (Stage 2)</p>
+          <span data-i18n="footerTag">Multi-Tenant Food &amp; Beverage REST API Platform</span>
         </div>
         <div class="footer-links">
           <a href="/ui" data-i18n="footerConsole">Operations Console</a>
