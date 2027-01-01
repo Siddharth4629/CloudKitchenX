@@ -35,6 +35,7 @@
 
   "auth.loginSuccess": "लॉग इन सफल रहा।",
   "auth.registerSuccess": "खाता सफलतापूर्वक बनाया गया।",
+  "auth.branchRegistered": "नई क्लाउड-किचन शाखा सफलतापूर्वक पंजीकृत हो गई।",
   "auth.refreshSuccess": "एक्सेस टोकन सफलतापूर्वक रीफ्रेश हो गया।",
   "auth.profileFetched": "प्रमाणित उपयोगकर्ता प्रोफ़ाइल प्राप्त हुई।",
 

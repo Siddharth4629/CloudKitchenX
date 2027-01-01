@@ -35,6 +35,7 @@
 
   "auth.loginSuccess": "Logged in successfully.",
   "auth.registerSuccess": "Account created successfully.",
+  "auth.branchRegistered": "New cloud-kitchen branch registered successfully.",
   "auth.refreshSuccess": "Access token refreshed successfully.",
   "auth.profileFetched": "Authenticated user profile retrieved.",
 

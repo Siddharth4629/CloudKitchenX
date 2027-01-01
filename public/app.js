@@ -31,9 +31,24 @@ const UI_STRINGS = {
     loginHint: 'Select an outlet and role preset below — demo credentials populate automatically.',
     signInTab: 'Sign In',
     signUpTab: 'Sign Up',
+    branchTab: 'New Branch',
     signUpTitle: 'Create branch account',
     signUpHint: 'Register a new team member under any of the 12 isolated outlets.',
     signUpBtn: 'Create Account',
+    registerBranchTitle: 'Register as a new branch',
+    registerBranchHint: 'Launch a new isolated cloud-kitchen outlet with its own Outlet Admin workspace.',
+    branchCodeLabel: 'Branch Code',
+    branchNameLabel: 'Branch Name',
+    cityLabel: 'City',
+    stateLabel: 'State',
+    addressLabel: 'Branch Address',
+    phoneLabel: 'Phone',
+    defaultLangLabel: 'Default Language',
+    branchAdminSection: 'Initial Outlet Admin',
+    adminNameLabel: 'Admin Full Name',
+    adminEmailLabel: 'Admin Email',
+    registerBranchBtn: 'Register Branch & Sign In',
+    registerNewBranchOption: '+ Register as a new branch...',
     outletLabel: 'Cloud Kitchen Outlet',
     quickRoleLabel: 'Select Role',
     roleAdminFull: 'Outlet Admin (OUTLET_ADMIN)',
@@ -123,9 +138,24 @@ const UI_STRINGS = {
     loginHint: 'नीचे आउटलेट और भूमिका चुनें — डेमो क्रेडेंशियल अपने आप भर जाएंगे।',
     signInTab: 'साइन इन',
     signUpTab: 'साइन अप',
+    branchTab: 'नई शाखा',
     signUpTitle: 'शाखा खाता बनाएं',
     signUpHint: '12 आइसोलेटेड आउटलेट्स में से किसी के अंतर्गत नया सदस्य पंजीकृत करें।',
     signUpBtn: 'खाता बनाएं',
+    registerBranchTitle: 'नई शाखा के रूप में पंजीकरण करें',
+    registerBranchHint: 'अपने अलग आउटलेट एडमिन वर्कस्पेस के साथ एक नई क्लाउड-किचन शाखा शुरू करें।',
+    branchCodeLabel: 'शाखा कोड',
+    branchNameLabel: 'शाखा का नाम',
+    cityLabel: 'शहर',
+    stateLabel: 'राज्य',
+    addressLabel: 'शाखा का पता',
+    phoneLabel: 'फ़ोन नंबर',
+    defaultLangLabel: 'डिफ़ॉल्ट भाषा',
+    branchAdminSection: 'प्रारंभिक आउटलेट एडमिन',
+    adminNameLabel: 'एडमिन का पूरा नाम',
+    adminEmailLabel: 'एडमिन ईमेल',
+    registerBranchBtn: 'शाखा पंजीकृत करें और साइन इन करें',
+    registerNewBranchOption: '+ नई शाखा के रूप में पंजीकरण करें...',
     outletLabel: 'क्लाउड किचन आउटलेट',
     quickRoleLabel: 'भूमिका चुनें',
     roleAdminFull: 'आउटलेट एडमिन (OUTLET_ADMIN)',
@@ -215,9 +245,24 @@ const UI_STRINGS = {
     loginHint: 'નીચે આઉટલેટ અને ભૂમિકા પસંદ કરો — ડેમો વિગતો આપમેળે ભરાઈ જશે.',
     signInTab: 'સાઇન ઇન',
     signUpTab: 'સાઇન અપ',
+    branchTab: 'નવી શાખા',
     signUpTitle: 'શાખા ખાતું બનાવો',
     signUpHint: '12 આઇસોલેટેડ આઉટલેટ્સમાંથી કોઈપણ હેઠળ નવો સભ્ય નોંધાવો.',
     signUpBtn: 'ખાતું બનાવો',
+    registerBranchTitle: 'નવી શાખા તરીકે નોંધણી કરો',
+    registerBranchHint: 'પોતાના અલગ આઉટલેટ એડમિન વર્કસ્પેસ સાથે નવી ક્લાઉડ-કિચન શાખા શરૂ કરો.',
+    branchCodeLabel: 'શાખા કોડ',
+    branchNameLabel: 'શાખાનું નામ',
+    cityLabel: 'શહેર',
+    stateLabel: 'રાજ્ય',
+    addressLabel: 'શાખાનું સરનામું',
+    phoneLabel: 'ફોન નંબર',
+    defaultLangLabel: 'ડિફોલ્ટ ભાષા',
+    branchAdminSection: 'પ્રારંભિક આઉટલેટ એડમિન',
+    adminNameLabel: 'એડમિનનું પૂરું નામ',
+    adminEmailLabel: 'એડમિન ઇમેઇલ',
+    registerBranchBtn: 'શાખા નોંધો અને સાઇન ઇન કરો',
+    registerNewBranchOption: '+ નવી શાખા તરીકે નોંધણી કરો...',
     outletLabel: 'ક્લાઉડ કિચન આઉટલેટ',
     quickRoleLabel: 'ભૂમિકા પસંદ કરો',
     roleAdminFull: 'આઉટલેટ એડમિન (OUTLET_ADMIN)',
@@ -310,6 +355,7 @@ const state = {
   token: null,
   user: null,
   outlet: null,
+  outlets: OUTLETS.slice(),
   categories: [],
   menuItems: [],
 };
@@ -368,6 +414,59 @@ function applyTheme() {
   });
 }
 
+function populateOutletSelects(preferredCode) {
+  const outletSelect = document.getElementById('outletSelect');
+  const regOutletSelect = document.getElementById('regOutletSelect');
+  const prevLogin = preferredCode || outletSelect.value;
+  const prevReg = preferredCode || regOutletSelect.value;
+
+  [outletSelect, regOutletSelect].forEach((sel) => {
+    sel.innerHTML = '';
+    state.outlets.forEach((o) => {
+      const opt = document.createElement('option');
+      opt.value = o.code;
+      opt.textContent = o.label;
+      sel.appendChild(opt);
+    });
+    const addOpt = document.createElement('option');
+    addOpt.value = '__NEW_BRANCH__';
+    addOpt.textContent = t('registerNewBranchOption');
+    sel.appendChild(addOpt);
+  });
+
+  if (prevLogin && state.outlets.some((o) => o.code === prevLogin)) {
+    outletSelect.value = prevLogin;
+  }
+  if (prevReg && state.outlets.some((o) => o.code === prevReg)) {
+    regOutletSelect.value = prevReg;
+  }
+  syncPresetEmail();
+}
+
+async function fetchLiveOutlets(preferredCode) {
+  try {
+    const res = await apiFetch('/api/v1/auth/outlets');
+    if (Array.isArray(res.data) && res.data.length > 0) {
+      state.outlets = res.data.map((o) => ({
+        code: o.code,
+        label: `${o.code} · ${o.city} — ${o.name.replace(/^CloudKitchenX\s*/i, '')}`,
+      }));
+    }
+  } catch {
+    // Keep fallback list if offline
+  }
+  populateOutletSelects(preferredCode);
+}
+
+function setAuthMode(mode) {
+  document.querySelectorAll('.auth-tab').forEach((tBtn) => {
+    tBtn.classList.toggle('active', tBtn.getAttribute('data-auth-mode') === mode);
+  });
+  document.getElementById('signInPane').classList.toggle('hidden', mode !== 'signin');
+  document.getElementById('signUpPane').classList.toggle('hidden', mode !== 'signup');
+  document.getElementById('branchPane').classList.toggle('hidden', mode !== 'branch');
+}
+
 function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -378,6 +477,9 @@ function applyTranslations() {
   });
   const searchInput = document.getElementById('globalSearchInput');
   if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+  document.querySelectorAll('option[value="__NEW_BRANCH__"]').forEach((opt) => {
+    opt.textContent = t('registerNewBranchOption');
+  });
   applyTheme();
   updateHeaderTitle();
 }
@@ -863,32 +965,65 @@ function setLoggedIn(loggedIn) {
 document.addEventListener('DOMContentLoaded', () => {
   const outletSelect = document.getElementById('outletSelect');
   const regOutletSelect = document.getElementById('regOutletSelect');
-  OUTLETS.forEach((o) => {
-    const opt1 = document.createElement('option');
-    opt1.value = o.code;
-    opt1.textContent = o.label;
-    outletSelect.appendChild(opt1);
-
-    const opt2 = document.createElement('option');
-    opt2.value = o.code;
-    opt2.textContent = o.label;
-    regOutletSelect.appendChild(opt2);
-  });
   const preselectedOutlet = new URLSearchParams(window.location.search).get('outlet');
-  if (preselectedOutlet && OUTLETS.some((o) => o.code === preselectedOutlet)) {
-    outletSelect.value = preselectedOutlet;
-    regOutletSelect.value = preselectedOutlet;
-  }
-  outletSelect.addEventListener('change', syncPresetEmail);
+  populateOutletSelects(preselectedOutlet);
+  void fetchLiveOutlets(preselectedOutlet);
+
+  outletSelect.addEventListener('change', () => {
+    if (outletSelect.value === '__NEW_BRANCH__') {
+      outletSelect.value = state.outlets[0] ? state.outlets[0].code : '';
+      setAuthMode('branch');
+      return;
+    }
+    syncPresetEmail();
+  });
+
+  regOutletSelect.addEventListener('change', () => {
+    if (regOutletSelect.value === '__NEW_BRANCH__') {
+      regOutletSelect.value = state.outlets[0] ? state.outlets[0].code : '';
+      setAuthMode('branch');
+    }
+  });
 
   document.querySelectorAll('.auth-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      const mode = tab.getAttribute('data-auth-mode');
-      document.querySelectorAll('.auth-tab').forEach((tBtn) => tBtn.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById('signInPane').classList.toggle('hidden', mode !== 'signin');
-      document.getElementById('signUpPane').classList.toggle('hidden', mode !== 'signup');
+      setAuthMode(tab.getAttribute('data-auth-mode') || 'signin');
     });
+  });
+
+  document.getElementById('registerBranchForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch('/api/v1/auth/register-branch', {
+        method: 'POST',
+        body: JSON.stringify({
+          code: document.getElementById('branchCodeInput').value.trim().toUpperCase(),
+          name: document.getElementById('branchNameInput').value.trim(),
+          city: document.getElementById('branchCityInput').value.trim(),
+          state: document.getElementById('branchStateInput').value.trim(),
+          address: document.getElementById('branchAddressInput').value.trim(),
+          phone: document.getElementById('branchPhoneInput').value.trim(),
+          defaultLocale: document.getElementById('branchLocaleSelect').value,
+          adminName: document.getElementById('branchAdminNameInput').value.trim(),
+          adminEmail: document.getElementById('branchAdminEmailInput').value.trim(),
+          adminPassword: document.getElementById('branchAdminPasswordInput').value,
+        }),
+      });
+      state.token = res.data.accessToken;
+      state.user = res.data.user;
+      state.outlet = res.data.outlet;
+      state.selectedCategoryId = '';
+      state.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      e.target.reset();
+      await fetchLiveOutlets(res.data.outlet.code);
+      setLoggedIn(true);
+      switchTab('orders');
+      showToast(res.message);
+      await refreshDashboard();
+    } catch (err) {
+      showToast(err.message, true);
+    }
   });
 
   document.getElementById('registerForm').addEventListener('submit', async (e) => {

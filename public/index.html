@@ -81,9 +81,10 @@
 
       <div class="auth-panel">
         <div class="auth-card">
-          <div class="auth-mode-tabs" role="tablist">
+          <div class="auth-mode-tabs cols-3" role="tablist">
             <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signInTab">Sign In</button>
             <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="signUpTab">Sign Up</button>
+            <button type="button" class="auth-tab" data-auth-mode="branch" data-i18n="branchTab">New Branch</button>
           </div>
 
           <div id="signInPane">
@@ -164,6 +165,79 @@
 
               <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="signUpBtn">
                 Create Account
+              </button>
+            </form>
+          </div>
+
+          <div id="branchPane" class="hidden">
+            <h2 data-i18n="registerBranchTitle">Register as a new branch</h2>
+            <p class="subcopy" data-i18n="registerBranchHint">
+              Launch a new isolated cloud-kitchen outlet with its own Outlet Admin workspace.
+            </p>
+
+            <form id="registerBranchForm" class="auth-form compact">
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="branchCodeLabel">Branch Code</span>
+                  <input id="branchCodeInput" type="text" required placeholder="CKX-RJT-13" />
+                </label>
+                <label class="field">
+                  <span data-i18n="branchNameLabel">Branch Name</span>
+                  <input id="branchNameInput" type="text" required placeholder="CloudKitchenX Rajkot" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="cityLabel">City</span>
+                  <input id="branchCityInput" type="text" required placeholder="Rajkot" />
+                </label>
+                <label class="field">
+                  <span data-i18n="stateLabel">State</span>
+                  <input id="branchStateInput" type="text" required placeholder="Gujarat" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span data-i18n="addressLabel">Branch Address</span>
+                <input id="branchAddressInput" type="text" required placeholder="150 Feet Ring Road, Rajkot" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="phoneLabel">Phone</span>
+                  <input id="branchPhoneInput" type="text" required placeholder="+91-281-4001-0113" />
+                </label>
+                <label class="field">
+                  <span data-i18n="defaultLangLabel">Default Language</span>
+                  <select id="branchLocaleSelect">
+                    <option value="en">English (en)</option>
+                    <option value="hi">हिन्दी (hi)</option>
+                    <option value="gu">ગુજરાતી (gu)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-divider" data-i18n="branchAdminSection">Initial Outlet Admin</div>
+
+              <label class="field">
+                <span data-i18n="adminNameLabel">Admin Full Name</span>
+                <input id="branchAdminNameInput" type="text" required placeholder="Karan Mehta" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="adminEmailLabel">Admin Email</span>
+                  <input id="branchAdminEmailInput" type="email" required placeholder="admin@rajkot.local" />
+                </label>
+                <label class="field">
+                  <span data-i18n="passwordLabel">Password</span>
+                  <input id="branchAdminPasswordInput" type="password" minlength="8" required placeholder="Min 8 chars" />
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg full-btn" data-i18n="registerBranchBtn">
+                Register Branch &amp; Sign In
               </button>
             </form>
           </div>

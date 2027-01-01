@@ -15,6 +15,7 @@ import {
   MenuItemModel,
   OrderModel,
   OutletModel,
+  UserModel,
 } from '../src/models';
 
 describe('Day 4 Final Audit: Edge Cases, Cross-Tenant Mutations, Pagination & Artifact Parity', () => {
@@ -227,6 +228,48 @@ describe('Day 4 Final Audit: Edge Cases, Cross-Tenant Mutations, Pagination & Ar
       hasNext: false,
       hasPrev: true,
     });
+  });
+
+  it('registers a brand-new branch with its own isolated OUTLET_ADMIN workspace and blocks cross-branch access', async () => {
+    const regRes = await request(app)
+      .post('/api/v1/auth/register-branch')
+      .set('Accept-Language', 'gu')
+      .send({
+        code: 'CKX-RJT-99',
+        name: 'CloudKitchenX Rajkot Test',
+        city: 'Rajkot',
+        state: 'Gujarat',
+        address: '150 Feet Ring Road, Rajkot 360005',
+        phone: '+91-281-4001-0199',
+        defaultLocale: 'gu',
+        adminName: 'Rajkot Test Admin',
+        adminEmail: 'admin@ckx-rjt-99.cloudkitchenx.local',
+        adminPassword: 'CloudKitchen@123',
+      });
+
+    expect(regRes.status).toBe(201);
+    expect(regRes.body.data.outlet.code).toBe('CKX-RJT-99');
+    expect(regRes.body.data.user.role).toBe('OUTLET_ADMIN');
+    const newBranchToken = regRes.body.data.accessToken as string;
+    const newBranchId = regRes.body.data.outlet.id as string;
+
+    try {
+      // New branch must see zero categories/items from the other 12 outlets
+      const catsRes = await request(app)
+        .get('/api/v1/categories')
+        .set('Authorization', `Bearer ${newBranchToken}`);
+      expect(catsRes.status).toBe(200);
+      expect(catsRes.body.data).toHaveLength(0);
+
+      // New branch cannot read Outlet 2's menu item
+      const foreignItem = await request(app)
+        .get(`/api/v1/menu-items/${o2SeedItemId}`)
+        .set('Authorization', `Bearer ${newBranchToken}`);
+      expect(foreignItem.status).toBe(404);
+    } finally {
+      await UserModel.deleteMany({ outletId: newBranchId });
+      await OutletModel.deleteOne({ _id: newBranchId });
+    }
   });
 
   it('confirms exported openapi.yaml and Postman collection exist and match current spec', () => {

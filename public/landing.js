@@ -204,9 +204,28 @@ const LANDING_STRINGS = {
   },
 };
 
+let liveOutlets = OUTLETS.slice();
 let currentLocale = 'en';
 let activeOutletFilter = 'ALL';
 let currentTheme = localStorage.getItem('ckx-theme') === 'dark' ? 'dark' : 'light';
+
+async function loadLiveOutlets() {
+  try {
+    const res = await fetch('/api/v1/auth/outlets');
+    const body = await res.json();
+    if (res.ok && Array.isArray(body.data) && body.data.length > 0) {
+      liveOutlets = body.data.map((o) => ({
+        code: o.code,
+        name: o.name.replace(/^CloudKitchenX\s*/i, ''),
+        city: `${o.city}, ${o.state}`,
+        locale: String(o.defaultLocale || 'en').toUpperCase(),
+      }));
+      renderOutlets();
+    }
+  } catch {
+    // Keep default list
+  }
+}
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', currentTheme);
@@ -234,8 +253,8 @@ function renderOutlets() {
   grid.innerHTML = '';
   const list =
     activeOutletFilter === 'ALL'
-      ? OUTLETS
-      : OUTLETS.filter((o) => o.locale === activeOutletFilter);
+      ? liveOutlets
+      : liveOutlets.filter((o) => o.locale === activeOutletFilter);
 
   list.forEach((o) => {
     const a = document.createElement('a');
@@ -349,5 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   applyLocale();
+  void loadLiveOutlets();
   void runProbe('en');
 });

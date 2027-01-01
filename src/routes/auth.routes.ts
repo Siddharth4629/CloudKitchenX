@@ -28,6 +28,25 @@ const registerSchema = z.object({
   preferredLocale: z.enum(SUPPORTED_LOCALES).default('en'),
 });
 
+const registerBranchSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .min(3)
+    .max(32)
+    .regex(/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/),
+  name: z.string().trim().min(2).max(120),
+  city: z.string().trim().min(2).max(80),
+  state: z.string().trim().min(2).max(80),
+  address: z.string().trim().min(5).max(255),
+  phone: z.string().trim().min(7).max(24),
+  defaultLocale: z.enum(SUPPORTED_LOCALES).default('en'),
+  adminName: z.string().trim().min(2).max(120),
+  adminEmail: z.string().trim().email().max(160),
+  adminPassword: z.string().min(8).max(128),
+});
+
 const refreshSchema = z.object({
   refreshToken: z.string().trim().min(1),
 });
@@ -183,6 +202,85 @@ authRouter.post(
         accessToken: signAccessToken(claims),
         refreshToken: signRefreshToken(claims),
         user: formatUser(user),
+        outlet: formatOutlet(outlet),
+      },
+      meta: {
+        locale: req.locale,
+        requestId: req.requestId,
+      },
+    });
+  })
+);
+
+authRouter.get(
+  '/outlets',
+  asyncHandler(async (req, res) => {
+    const outlets = await OutletModel.find({ isActive: true })
+      .sort({ code: 1 })
+      .exec();
+
+    res.status(200).json({
+      success: true,
+      message: req.t('common.fetched'),
+      data: outlets.map(formatOutlet),
+      meta: {
+        total: outlets.length,
+        locale: req.locale,
+        requestId: req.requestId,
+      },
+    });
+  })
+);
+
+authRouter.post(
+  '/register-branch',
+  validateBody(registerBranchSchema),
+  asyncHandler(async (req, res) => {
+    const input = req.body as z.infer<typeof registerBranchSchema>;
+
+    const outlet = await OutletModel.create({
+      code: input.code,
+      name: input.name,
+      city: input.city,
+      state: input.state,
+      address: input.address,
+      phone: input.phone,
+      defaultLocale: input.defaultLocale,
+      timezone: 'Asia/Kolkata',
+      isActive: true,
+    });
+
+    const tenant = createTenantContext(outlet._id);
+    const passwordHash = await bcrypt.hash(input.adminPassword, 10);
+
+    let adminUser: UserDocument;
+    try {
+      adminUser = await tenant.users.create({
+        name: input.adminName,
+        email: input.adminEmail.toLowerCase(),
+        passwordHash,
+        role: 'OUTLET_ADMIN',
+        preferredLocale: input.defaultLocale,
+        isActive: true,
+      });
+    } catch (err) {
+      await OutletModel.deleteOne({ _id: outlet._id }).exec();
+      throw err;
+    }
+
+    const claims = {
+      userId: adminUser._id.toString(),
+      outletId: outlet._id.toString(),
+      role: adminUser.role,
+    };
+
+    res.status(201).json({
+      success: true,
+      message: req.t('auth.branchRegistered'),
+      data: {
+        accessToken: signAccessToken(claims),
+        refreshToken: signRefreshToken(claims),
+        user: formatUser(adminUser),
         outlet: formatOutlet(outlet),
       },
       meta: {
