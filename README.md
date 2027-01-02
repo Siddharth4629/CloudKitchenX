@@ -152,7 +152,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 ```
 
 ## Deploy on Vercel
-CloudKitchenX includes a ready-to-use Vercel serverless wrapper ([api/index.ts](api/index.ts)) and [vercel.json](vercel.json):
+CloudKitchenX includes a ready-to-use Vercel serverless wrapper ([api/index.js](api/index.js)) and [vercel.json](vercel.json):
 1. Import the GitHub repository into [Vercel](https://vercel.com/new).
 2. Set the required Environment Variables in **Project Settings → Environment Variables**:
    - `NODE_ENV=production`

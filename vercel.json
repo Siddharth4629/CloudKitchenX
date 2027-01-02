@@ -1,17 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "buildCommand": "npm run build && node -e \"require('fs').mkdirSync('dist-static',{recursive:true})\"",
+  "outputDirectory": "dist-static",
   "functions": {
-    "api/index.ts": {
-      "includeFiles": "{public/**,node_modules/swagger-ui-dist/**}",
+    "api/index.js": {
+      "includeFiles": "{dist/**,public/**,node_modules/swagger-ui-dist/**}",
       "maxDuration": 30
     }
   },
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/api/index.ts"
+      "destination": "/api"
     }
   ]
 }
