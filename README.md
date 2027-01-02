@@ -151,5 +151,18 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
   -d '{"email":"admin@ckx-amd-01.cloudkitchenx.local","password":"CloudKitchen@123"}'
 ```
 
+## Deploy on Vercel
+CloudKitchenX includes a ready-to-use Vercel serverless wrapper ([api/index.ts](api/index.ts)) and [vercel.json](vercel.json):
+1. Import the GitHub repository into [Vercel](https://vercel.com/new).
+2. Set the required Environment Variables in **Project Settings → Environment Variables**:
+   - `NODE_ENV=production`
+   - `MONGODB_URI` (MongoDB Atlas connection string with `/cloudkitchenx`)
+   - `JWT_ACCESS_SECRET` (random 32+ character secret)
+   - `JWT_REFRESH_SECRET` (different random 32+ character secret)
+   - `TRUST_PROXY=1`
+   - `DEFAULT_LOCALE=en`
+   - `ALLOW_PUBLIC_BRANCH_REGISTRATION=false` (or `true` to enable Register Outlet)
+3. Deploy — `/`, `/ui`, `/docs`, `/openapi.yaml`, and `/api/v1/*` will all be live under your `.vercel.app` URL.
+
 ## License
 Licensed under the [MIT License](LICENSE).
